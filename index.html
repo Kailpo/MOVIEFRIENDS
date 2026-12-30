@@ -824,9 +824,86 @@
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .rating-badge.gold { background: linear-gradient(135deg, #fde68a 0%, #d97706 100%); color: #1c1002; }
-    .rating-badge.emerald { background: #16a34a; color: #ffffff; }
-    .rating-badge.neutral { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; }
+    .rating-badge,
+    .badge-pill.rating-pill {
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      overflow: hidden;
+      letter-spacing: 0.01em;
+    }
+    .badge-pill.rating-pill { position: relative; }
+    .rating-badge::before,
+    .badge-pill.rating-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 46% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .rating-badge.rating-red,
+    .badge-pill.rating-pill.rating-red {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.88) 0%, rgba(220, 38, 38, 0.84) 55%, rgba(153, 27, 27, 0.9) 100%);
+      border: 1px solid rgba(253, 164, 175, 0.6);
+      color: #fff1f2;
+      text-shadow: 0 1px 4px rgba(69, 10, 10, 0.55);
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.42), 0 0 16px rgba(244, 63, 94, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .rating-badge.rating-gray,
+    .badge-pill.rating-pill.rating-gray {
+      background: linear-gradient(135deg, rgba(241, 245, 249, 0.86) 0%, rgba(203, 213, 225, 0.78) 55%, rgba(148, 163, 184, 0.82) 100%);
+      border: 1px solid rgba(248, 250, 252, 0.72);
+      color: #0f172a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.45), 0 0 14px rgba(226, 232, 240, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    .rating-badge.rating-green,
+    .badge-pill.rating-pill.rating-green {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.9) 0%, rgba(16, 185, 129, 0.86) 55%, rgba(4, 120, 87, 0.9) 100%);
+      border: 1px solid rgba(167, 243, 208, 0.65);
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(2, 44, 34, 0.5);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.44), 0 0 18px rgba(52, 211, 153, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+    }
+    .rating-badge.rating-purple,
+    .badge-pill.rating-pill.rating-purple {
+      background: linear-gradient(135deg, rgba(216, 180, 254, 0.92) 0%, rgba(147, 51, 234, 0.88) 52%, rgba(91, 33, 182, 0.92) 100%);
+      border: 1px solid rgba(233, 213, 255, 0.72);
+      color: #faf5ff;
+      text-shadow: 0 1px 6px rgba(46, 16, 101, 0.55);
+      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.5), 0 0 22px rgba(192, 132, 252, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .rating-badge.rating-gold,
+    .badge-pill.rating-pill.rating-gold {
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.96) 0%, rgba(250, 204, 21, 0.94) 48%, rgba(217, 119, 6, 0.95) 100%);
+      border: 1px solid rgba(254, 249, 195, 0.88);
+      color: #291502;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.58), 0 0 26px rgba(253, 224, 71, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .rating-badge.rating-gold::after,
+    .badge-pill.rating-pill.rating-gold::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -65%;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-24deg);
+      animation: ratingGoldSheen 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ratingGoldSheen {
+      0%, 62% { left: -65%; opacity: 0; }
+      74% { opacity: 1; }
+      100% { left: 135%; opacity: 0; }
+    }
+    .rating-badge.rating-neutral,
+    .badge-pill.rating-pill.rating-neutral {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+    }
 
     .suggested-tag {
       position: absolute;
@@ -2408,7 +2485,7 @@
               <div class="hero-card-overlay">
                 <div class="stage-top-badges">
                   <span class="badge-pill">${m.suggested_by ? `От: ${escapeHtml(m.suggested_by)}` : "Выбор клуба"}</span>
-                  ${m.rating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(m.rating)}</span>` : ""}
+                  ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}">★ ${escapeHtml(m.rating)}</span>` : ""}
                 </div>
                 <div>
                   <h3 class="hero-card-title">${escapeHtml(m.title)}</h3>
@@ -2503,15 +2580,24 @@
       }, { passive: true });
     })();
 
+    function parseRatingValue(rating) {
+      const match = String(rating || "").replace(",", ".").match(/\d+(?:\.\d+)?/);
+      return match ? parseFloat(match[0]) : NaN;
+    }
+
+    function getRatingTierClass(rating) {
+      const num = parseRatingValue(rating);
+      if (isNaN(num)) return "rating-neutral";
+      if (num >= 10) return "rating-gold";
+      if (num >= 9) return "rating-purple";
+      if (num >= 7) return "rating-green";
+      if (num >= 5) return "rating-gray";
+      return "rating-red";
+    }
+
     function renderRatingBadge(rating) {
       if (!rating) return "";
-      const num = parseFloat(String(rating).replace(",", "."));
-      let cls = "neutral";
-      if (!isNaN(num)) {
-        if (num >= 8.5) cls = "gold";
-        else if (num >= 7.0) cls = "emerald";
-      }
-      return `<span class="rating-badge ${cls}">★ ${escapeHtml(rating)}</span>`;
+      return `<span class="rating-badge ${getRatingTierClass(rating)}">★ ${escapeHtml(rating)}</span>`;
     }
 
     function renderPosterCardHtml(m) {
@@ -2582,7 +2668,7 @@
     function sortMovieList(list, mode) {
       const copy = [...list];
       if (mode === "rating") {
-        copy.sort((a, b) => (parseFloat(String(b.rating || 0).replace(",", ".")) || 0) - (parseFloat(String(a.rating || 0).replace(",", ".")) || 0));
+        copy.sort((a, b) => (parseRatingValue(b.rating) || 0) - (parseRatingValue(a.rating) || 0));
       } else if (mode === "title") {
         copy.sort((a, b) => (a.title || "").localeCompare(b.title || "", "ru"));
       }
@@ -2648,7 +2734,7 @@
               <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ")}</div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                ${m.rating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+                ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 9px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
                 ${m.suggested_by ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;">${escapeHtml(m.suggested_by)}</span>` : ""}
               </div>
             </div>
@@ -2670,7 +2756,7 @@
               <div style="font-size:15px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12.5px; color:var(--text-secondary);">${[m.year, m.genre, m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${m.rating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(m.rating)}</span>` : `<span class="badge-pill">—</span>`}
+            ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}">★ ${escapeHtml(m.rating)}</span>` : `<span class="badge-pill">—</span>`}
           </div>
         `;
       }).join("");
@@ -2680,7 +2766,7 @@
       document.getElementById("friends-stats-grid").innerHTML = friends.map(name => {
         const byFriend = movies.filter(m => (m.suggested_by || "").trim().toLowerCase() === name.toLowerCase());
         const watchedCount = byFriend.filter(m => m.status === "watched").length;
-        const ratings = byFriend.map(m => parseFloat(String(m.rating || "").replace(",", "."))).filter(n => !isNaN(n) && n > 0);
+        const ratings = byFriend.map(m => parseRatingValue(m.rating)).filter(n => !isNaN(n) && n > 0);
         const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : "—";
         const initial = name.charAt(0).toUpperCase();
 
@@ -2759,7 +2845,7 @@
               <div style="font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12px; color:var(--text-secondary);">${[m.year, m.genre, m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${m.rating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+            ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(m.rating)}</span>` : ""}
           </div>
         `;
       }).join("");
@@ -2839,7 +2925,7 @@
               <h3 style="font-size:26px; font-weight:700; color:#fff; line-height:1.2;">${escapeHtml(m.title)}</h3>
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--text-secondary);">
                 <span>${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ") || "Кино"}</span>
-                ${m.rating ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+                ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 10px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
               </div>
             </div>
 
