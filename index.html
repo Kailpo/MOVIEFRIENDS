@@ -856,6 +856,327 @@
     .admin-stat-tile { padding: 14px 16px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
     .hero-empty-card { max-width: 440px; margin: 135px auto 0; padding: 28px 24px; border-radius: 24px; background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); text-align: center; }
     .btn-sm { height: 34px; padding: 0 13px; font-size: 12.5px; }
+    /* PATCH_V2_2_SOCIAL_RATINGS_POLLS_REALTIME */
+    /* v2.2: Dual ratings, Quick Watched toggle, Personal Scores, Friends Ratings, Live Polls */
+    .dual-rating-stack {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .dual-rating-stack .rating-badge {
+      position: static;
+      top: auto;
+      left: auto;
+    }
+    .rating-badge.world-pill {
+      background: rgba(6, 15, 36, 0.84);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      color: #cfe4ff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      backdrop-filter: blur(10px);
+    }
+    .rating-cnt {
+      font-size: 10.5px;
+      opacity: 0.82;
+      font-weight: 600;
+      margin-left: 2px;
+    }
+    .watched-quick-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(165, 212, 255, 0.28);
+      background: rgba(5, 12, 30, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(219, 234, 254, 0.78);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.82;
+      transition: transform 0.22s var(--ease-luxury), background 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+    }
+    .poster-card:hover .watched-quick-btn,
+    .watched-quick-btn.is-watched {
+      opacity: 1;
+    }
+    .watched-quick-btn:hover {
+      transform: scale(1.1);
+      background: rgba(56, 189, 248, 0.26);
+      border-color: rgba(125, 211, 252, 0.72);
+      color: #ffffff;
+    }
+    .watched-quick-btn.is-watched {
+      background: rgba(16, 185, 129, 0.88);
+      border-color: rgba(167, 243, 208, 0.85);
+      color: #022c22;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.44);
+    }
+    .watched-quick-btn.is-watched:hover {
+      background: rgba(52, 211, 153, 0.96);
+      color: #022c22;
+    }
+    .watched-count-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 12, 30, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      font-size: 11px;
+      font-weight: 700;
+      color: #a7f3d0;
+      pointer-events: none;
+    }
+
+    /* Social Ratings inside Movie Detail Modal */
+    .detail-social-box {
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(5, 12, 30, 0.62);
+      border: 1px solid rgba(165, 212, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .detail-social-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .score-picker {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 520px) {
+      .score-picker { grid-template-columns: repeat(5, 1fr); }
+    }
+    .score-btn {
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(160, 205, 255, 0.2);
+      background: rgba(8, 17, 39, 0.82);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .score-btn:hover {
+      border-color: rgba(125, 211, 252, 0.65);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .score-btn.active {
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.36);
+    }
+    .score-btn.active.high {
+      background: linear-gradient(135deg, #fde68a, #d97706);
+      border-color: #fef08a;
+      color: #1c1002;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.42);
+    }
+    .friends-ratings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .friend-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(14, 28, 60, 0.5);
+      border: 1px solid rgba(165, 212, 255, 0.12);
+    }
+    .friend-rating-row.is-me {
+      border-color: rgba(56, 189, 248, 0.44);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .friend-rating-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .friend-mini-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .friend-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .friend-score-pill.gold {
+      background: linear-gradient(135deg, #fde68a, #d97706);
+      border-color: transparent;
+      color: #1c1002;
+    }
+    .friend-score-pill.emerald {
+      background: #16a34a;
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .friend-score-pill.watched-only {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #6ee7b7;
+    }
+
+    /* Live Poll Widget on Home */
+    .live-poll-section {
+      margin-bottom: 52px;
+      padding: 24px 26px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(14, 28, 62, 0.72) 0%, rgba(8, 17, 39, 0.84) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 22px 54px rgba(2, 6, 18, 0.62);
+    }
+    .live-poll-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .live-poll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .poll-option-card {
+      position: relative;
+      display: flex;
+      gap: 13px;
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(5, 12, 30, 0.68);
+      border: 1px solid rgba(165, 212, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.24s var(--ease-luxury), border-color 0.24s ease, background 0.24s ease;
+    }
+    .poll-option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.5);
+      background: rgba(14, 28, 60, 0.78);
+    }
+    .poll-option-card.voted {
+      border-color: rgba(56, 189, 248, 0.78);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.24), rgba(5, 12, 30, 0.82));
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.2);
+    }
+    .poll-option-card.leading {
+      border-color: rgba(250, 204, 21, 0.52);
+    }
+    .poll-option-poster {
+      position: relative;
+      width: 56px;
+      height: 86px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #08132c;
+      border: 1px solid rgba(165, 212, 255, 0.2);
+    }
+    .poll-option-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .poll-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .poll-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8);
+      transition: width 0.45s var(--ease-luxury);
+    }
+    .poll-option-card.leading .poll-progress-fill {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+    }
+    .poll-voters-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .poll-candidate-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(5, 12, 30, 0.6);
+      border: 1px solid rgba(165, 212, 255, 0.15);
+      cursor: pointer;
+    }
+    .poll-candidate-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+    }
+    @media (max-width: 860px) {
+      .live-poll-section { padding: 18px 16px; }
+      .live-poll-grid { grid-template-columns: 1fr; }
+    }
 
     .suggested-tag {
       position: absolute;
@@ -1731,6 +2052,7 @@
         </div>
       </div>
 
+      <div id="live-poll-container"></div>
       <div id="shelves-container"></div>
     </section>
 
@@ -1825,6 +2147,7 @@
       <div class="modal-tabs" style="margin-bottom:22px;">
         <button class="modal-tab-btn active" id="admtab-moderation" onclick="setAdminTab('moderation')">Модерация</button>
         <button class="modal-tab-btn" id="admtab-hero" onclick="setAdminTab('hero')">Афиша (Смотрим)</button>
+        <button class="modal-tab-btn" id="admtab-polls" onclick="setAdminTab('polls')">Голосование</button>
         <button class="modal-tab-btn" id="admtab-profiles" onclick="setAdminTab('profiles')">Участники и роли</button>
         <button class="modal-tab-btn" id="admtab-tools" onclick="setAdminTab('tools')">Бэкап и база</button>
       </div>
@@ -2058,6 +2381,9 @@
     const POSTERS_BUCKET = "posters";
 
     const PROFILES_TABLE = "profiles";
+    const MOVIE_RATINGS_TABLE = "movie_ratings";
+    const POLLS_TABLE = "polls";
+    const POLL_VOTES_TABLE = "poll_votes";
     const MOVIES_SELECT_COLS = "id, title, year, genre, genres, description, rating, imdb_rating, kp_rating, world_rating, hype_score, suggest_comment, poster_url, suggested_by, status, created_at";
     const GENRE_OPTIONS = ["Фантастика", "Драма", "Триллер", "Комедия", "Боевик", "Детектив", "Приключения", "Фэнтези", "Криминал", "Мелодрама", "Ужасы", "Анимация", "История", "Биография", "Военный", "Документальный"];
     const STATUS_META = {
@@ -2080,6 +2406,13 @@
     let currentProfile = null;
     let profilesList = [];
     let authModalTab = "login";
+    let movieRatings = [];
+    let activePolls = [];
+    let pollVotes = [];
+    let currentDetailMovieId = null;
+    let realtimeChannel = null;
+    let realtimeReloadTimer = null;
+    let realtimeStatus = "connecting";
 
     function isAdmin() {
       return Boolean(currentProfile && currentProfile.role === "admin");
@@ -2115,6 +2448,39 @@
         } catch (e) {}
       }
       await loadMoviesFromSupabase(false);
+    }
+
+    async function loadSocialDataFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const [ratingsRes, pollsRes, votesRes, profilesRes] = await Promise.all([
+          supabaseClient.from(MOVIE_RATINGS_TABLE).select("id, movie_id, member_name, user_id, score, watched, created_at"),
+          supabaseClient.from(POLLS_TABLE).select("*").order("created_at", { ascending: false }).limit(15),
+          supabaseClient.from(POLL_VOTES_TABLE).select("id, poll_id, movie_id, user_id, member_name, created_at"),
+          supabaseClient.from(PROFILES_TABLE).select("id, display_name, role, avatar_url, created_at").order("created_at", { ascending: true })
+        ]);
+        if (!ratingsRes.error && Array.isArray(ratingsRes.data)) {
+          movieRatings = ratingsRes.data;
+        }
+        if (!pollsRes.error && Array.isArray(pollsRes.data)) {
+          activePolls = pollsRes.data;
+        }
+        if (!votesRes.error && Array.isArray(votesRes.data)) {
+          pollVotes = votesRes.data;
+        }
+        if (!profilesRes.error && Array.isArray(profilesRes.data) && profilesRes.data.length) {
+          profilesList = profilesRes.data;
+        }
+      } catch (e) {
+        // Graceful fallback if social tables are not yet migrated
+      }
+    }
+
+    function getProfileNameByUserId(userId) {
+      if (!userId) return "";
+      if (currentUser && currentUser.id === userId) return getCurrentDisplayName();
+      const p = profilesList.find(x => x.id === userId);
+      return p && p.display_name ? p.display_name.trim() : "";
     }
 
     async function handleAuthSession(session, reloadMovies = false) {
@@ -2359,20 +2725,49 @@
       }
     }
 
+    function scheduleRealtimeSync(includeMovies = true) {
+      if (realtimeReloadTimer) clearTimeout(realtimeReloadTimer);
+      realtimeReloadTimer = setTimeout(async () => {
+        realtimeReloadTimer = null;
+        if (includeMovies) {
+          await loadMoviesFromSupabase(false);
+        } else {
+          await loadSocialDataFromSupabase();
+          renderAll();
+        }
+      }, 180);
+    }
+
     function setupRealtimeSubscription() {
       if (!supabaseClient) return;
       try {
-        supabaseClient
-          .channel("moviefriends-realtime")
+        if (realtimeChannel) {
+          try { supabaseClient.removeChannel(realtimeChannel); } catch (e) {}
+        }
+        realtimeStatus = "connecting";
+        realtimeChannel = supabaseClient
+          .channel("moviefriends-realtime-v22")
           .on("postgres_changes", { event: "*", schema: "public", table: MOVIES_TABLE }, () => {
-            loadMoviesFromSupabase(false);
+            scheduleRealtimeSync(true);
           })
-          .subscribe();
+          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_RATINGS_TABLE }, () => {
+            scheduleRealtimeSync(false);
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: POLLS_TABLE }, () => {
+            scheduleRealtimeSync(false);
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: POLL_VOTES_TABLE }, () => {
+            scheduleRealtimeSync(false);
+          })
+          .subscribe(status => {
+            if (status === "SUBSCRIBED") realtimeStatus = "online";
+            else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") realtimeStatus = "offline";
+            updateCloudUI();
+          });
       } catch (e) {
-        // Graceful fallback if realtime is disabled in project settings
+        realtimeStatus = "offline";
       }
     }
-
     function loadUiConfig() {
       try {
         const raw = JSON.parse(localStorage.getItem(UI_CONFIG_KEY) || "null");
@@ -2701,6 +3096,7 @@
         if (error) throw error;
 
         movies = Array.isArray(data) ? data : [];
+        await loadSocialDataFromSupabase();
         supabaseState = { connected: true, error: "" };
         updateAuthUI();
         renderAll();
@@ -2801,7 +3197,7 @@
         if (pill) { pill.className = "status-pill ok"; statusText.textContent = "Подключено (таблица пуста)"; }
       } else if (supabaseState.connected) {
         banner.classList.remove("visible");
-        if (pill) { pill.className = "status-pill ok"; statusText.textContent = "Подключено к облаку (Realtime)"; }
+        if (pill) { pill.className = "status-pill ok"; statusText.textContent = realtimeStatus === "online" ? "Подключено к облаку (Realtime: онлайн)" : "Подключено к облаку"; }
       }
     }
 
@@ -2862,18 +3258,28 @@
       }
 
       if (heroIndex >= lineup.length) heroIndex = 0;
-      const key = lineup.map(m => `${m.id}:${m.title}:${m.poster_url || ""}:${getDisplayRating(m)}:${m.status}:${m.suggested_by || ""}:${formatGenresCompact(m, 3)}`).join("|");
+      const key = lineup.map(m => {
+        const club = getEffectiveClubRating(m);
+        const world = getWorldRatingValue(m);
+        return `${m.id}:${m.title}:${m.poster_url || ""}:${club ? club.text + "/" + club.count : ""}:${world}:${m.status}:${m.suggested_by || ""}:${formatGenresCompact(m, 3)}`;
+      }).join("|");
 
       if (key !== lastHeroKey) {
         lastHeroKey = key;
         track.innerHTML = lineup.map((m, idx) => {
           const pos = computeCircularPos(idx, heroIndex, lineup.length);
           const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
-          const dispRating = getDisplayRating(m);
+          const club = getEffectiveClubRating(m);
+          const world = getWorldRatingValue(m);
           const posterHtml = hasPoster
             ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" draggable="false" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)};"></div>`
             : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)};"></div>`;
+
+          const ratingPills = [
+            club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
+            world ? `<span class="badge-pill" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""
+          ].filter(Boolean).join("");
 
           return `
             <article class="hero-card" data-idx="${idx}" data-id="${escapeHtml(m.id)}" data-pos="${pos}">
@@ -2881,7 +3287,7 @@
               <div class="hero-card-overlay">
                 <div class="stage-top-badges">
                   <span class="badge-pill">${m.suggested_by ? `От: ${escapeHtml(m.suggested_by)}` : "Выбор клуба"}</span>
-                  ${dispRating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(dispRating)}</span>` : ""}
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">${ratingPills}</div>
                 </div>
                 <div>
                   <h3 class="hero-card-title">${escapeHtml(m.title)}</h3>
@@ -2903,7 +3309,6 @@
         updateHeroPositions();
       }
     }
-
     (function initHeroDragAndSwipe() {
       const stage = document.getElementById("hero-stage");
       let isMouseDown = false;
@@ -2981,12 +3386,177 @@
       return match ? parseFloat(match[0]) : NaN;
     }
 
-    function getDisplayRating(m) {
-      if (!m) return "";
-      return m.rating || m.world_rating || m.imdb_rating || m.kp_rating || "";
+    function getMovieRatingsList(movieId) {
+      return movieRatings.filter(r => r.movie_id === movieId);
     }
 
-    function renderRatingBadge(rating) {
+    function getClubRatingStats(movieId) {
+      const rows = getMovieRatingsList(movieId);
+      const scored = rows.filter(r => r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0);
+      const watchedCount = rows.filter(r => Boolean(r.watched) || (r.score !== null && Number(r.score) > 0)).length;
+      if (!scored.length) {
+        return { avg: NaN, avgText: "", count: 0, watchedCount };
+      }
+      const sum = scored.reduce((acc, r) => acc + Number(r.score), 0);
+      const avg = Number((sum / scored.length).toFixed(1));
+      return { avg, avgText: avg.toFixed(1), count: scored.length, watchedCount };
+    }
+
+    function getEffectiveClubRating(m) {
+      if (!m) return null;
+      const stats = getClubRatingStats(m.id);
+      if (stats.count > 0) {
+        return { value: stats.avg, text: stats.avgText, count: stats.count, isLive: true };
+      }
+      const manual = parseRatingValue(m.rating);
+      if (!isNaN(manual) && manual > 0) {
+        return { value: manual, text: String(m.rating).trim(), count: 0, isLive: false };
+      }
+      return null;
+    }
+
+    function getWorldRatingValue(m) {
+      if (!m) return "";
+      const wr = parseRatingValue(m.world_rating);
+      if (!isNaN(wr) && wr > 0) return wr.toFixed(1);
+      const vals = [parseRatingValue(m.imdb_rating), parseRatingValue(m.kp_rating)].filter(n => !isNaN(n) && n > 0);
+      if (!vals.length) return "";
+      return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+    }
+
+    function getDisplayRating(m) {
+      if (!m) return "";
+      const club = getEffectiveClubRating(m);
+      if (club) return club.text;
+      return getWorldRatingValue(m);
+    }
+
+    function getMyMovieRatingRow(movieId) {
+      if (!currentUser) return null;
+      const byUid = movieRatings.find(r => r.movie_id === movieId && r.user_id && r.user_id === currentUser.id);
+      if (byUid) return byUid;
+      const myName = getCurrentDisplayName().toLowerCase();
+      if (!myName) return null;
+      return movieRatings.find(r => r.movie_id === movieId && !r.user_id && (r.member_name || "").trim().toLowerCase() === myName) || null;
+    }
+
+    function isWatchedByMe(movieId) {
+      const row = getMyMovieRatingRow(movieId);
+      return Boolean(row && (row.watched || (row.score !== null && Number(row.score) > 0)));
+    }
+
+    async function upsertMyMovieReaction(movieId, { score, watched }) {
+      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+      if (!currentUser) {
+        showToast("Войдите в аккаунт, чтобы ставить оценки и отмечать просмотр");
+        openAuthModal();
+        return;
+      }
+      const displayName = getCurrentDisplayName() || "Участник";
+      const existing = getMyMovieRatingRow(movieId);
+      const snapshot = movieRatings.map(r => ({ ...r }));
+      const cleanScore = (score !== null && score !== undefined && !isNaN(Number(score)) && Number(score) > 0)
+        ? Number(score)
+        : null;
+      const finalWatched = cleanScore !== null ? true : Boolean(watched);
+
+      // Optimistic local update
+      if (existing) {
+        existing.score = cleanScore;
+        existing.watched = finalWatched;
+        existing.member_name = displayName;
+        existing.user_id = currentUser.id;
+      } else {
+        movieRatings.push({
+          id: "temp_" + Date.now(),
+          movie_id: movieId,
+          user_id: currentUser.id,
+          member_name: displayName,
+          score: cleanScore,
+          watched: finalWatched,
+          created_at: new Date().toISOString()
+        });
+      }
+      renderAll();
+
+      try {
+        let saved = null;
+        if (existing && !String(existing.id).startsWith("temp_")) {
+          const { data, error } = await supabaseClient
+            .from(MOVIE_RATINGS_TABLE)
+            .update({
+              score: cleanScore,
+              watched: finalWatched,
+              member_name: displayName,
+              user_id: currentUser.id
+            })
+            .eq("id", existing.id)
+            .select("id, movie_id, member_name, user_id, score, watched, created_at")
+            .single();
+          if (error) throw error;
+          saved = data;
+        } else {
+          const { data, error } = await supabaseClient
+            .from(MOVIE_RATINGS_TABLE)
+            .insert([{
+              movie_id: movieId,
+              user_id: currentUser.id,
+              member_name: displayName,
+              score: cleanScore,
+              watched: finalWatched
+            }])
+            .select("id, movie_id, member_name, user_id, score, watched, created_at")
+            .single();
+          if (error) throw error;
+          saved = data;
+        }
+        if (saved) {
+          movieRatings = movieRatings.filter(r =>
+            r.id !== saved.id &&
+            !(String(r.id).startsWith("temp_") && r.movie_id === movieId && r.user_id === currentUser.id)
+          );
+          movieRatings.push(saved);
+        }
+        renderAll();
+      } catch (err) {
+        movieRatings = snapshot;
+        renderAll();
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    async function toggleMyWatchedQuick(event, movieId) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (!currentUser) {
+        showToast("Войдите в аккаунт, чтобы отмечать просмотренные фильмы");
+        openAuthModal();
+        return;
+      }
+      const existing = getMyMovieRatingRow(movieId);
+      const currentlyWatched = Boolean(existing && (existing.watched || (existing.score !== null && Number(existing.score) > 0)));
+      const nextWatched = !currentlyWatched;
+      const nextScore = nextWatched ? (existing && existing.score ? Number(existing.score) : null) : null;
+      await upsertMyMovieReaction(movieId, { score: nextScore, watched: nextWatched });
+      showToast(nextWatched ? "Отмечено: «Я смотрел»" : "Отметка «Я смотрел» снята");
+    }
+
+    async function setMyMovieScore(movieId, scoreValue) {
+      if (!currentUser) {
+        showToast("Войдите в аккаунт, чтобы поставить оценку");
+        openAuthModal();
+        return;
+      }
+      const existing = getMyMovieRatingRow(movieId);
+      const currentScore = existing && existing.score !== null ? Number(existing.score) : null;
+      const nextScore = (scoreValue === null || currentScore === Number(scoreValue)) ? null : Number(scoreValue);
+      await upsertMyMovieReaction(movieId, { score: nextScore, watched: true });
+      showToast(nextScore !== null ? `Ваша оценка: ${nextScore}/10` : "Оценка сброшена (отметка просмотра сохранена)");
+    }
+
+    function renderRatingBadge(rating, count = 0) {
       if (!rating) return "";
       const num = parseRatingValue(rating);
       let cls = "neutral";
@@ -2994,16 +3564,37 @@
         if (num >= 8.5) cls = "gold";
         else if (num >= 7.0) cls = "emerald";
       }
-      return `<span class="rating-badge ${cls}">★ ${escapeHtml(rating)}</span>`;
+      const cntHtml = count > 0 ? `<span class="rating-cnt">(${count})</span>` : "";
+      return `<span class="rating-badge ${cls}" title="Клубный рейтинг">★ ${escapeHtml(rating)}${cntHtml}</span>`;
+    }
+
+    function renderDualRatingStack(m) {
+      const club = getEffectiveClubRating(m);
+      const world = getWorldRatingValue(m);
+      const badges = [];
+      if (club) {
+        badges.push(renderRatingBadge(club.text, club.count));
+      }
+      if (world) {
+        badges.push(`<span class="rating-badge world-pill" title="Внешний рейтинг (IMDb / КП)">🌍 ${escapeHtml(world)}</span>`);
+      }
+      if (!badges.length && m.hype_score) {
+        badges.push(`<span class="rating-badge hype" title="Ожидания компании">🔥 ${escapeHtml(m.hype_score)}/10</span>`);
+      }
+      if (!badges.length) return "";
+      return `<div class="dual-rating-stack">${badges.join("")}</div>`;
     }
 
     function renderPosterCardHtml(m) {
       const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
       const genresCompact = formatGenresCompact(m, 3);
-      const dispRating = getDisplayRating(m);
-      const topBadge = dispRating
-        ? renderRatingBadge(dispRating)
-        : (m.hype_score ? `<span class="rating-badge hype">🔥 ${escapeHtml(m.hype_score)}/10</span>` : "");
+      const dualBadges = renderDualRatingStack(m);
+      const stats = getClubRatingStats(m.id);
+      const watchedMe = isWatchedByMe(m.id);
+      const eyeIcon = watchedMe
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
       const fallbackHtml = `
         <div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; ${hasPoster ? "display:none;" : ""}">
           <div class="poster-fallback-title">${escapeHtml(m.title)}</div>
@@ -3019,7 +3610,9 @@
           <div class="poster-frame">
             ${imgHtml}
             ${fallbackHtml}
-            ${topBadge}
+            ${dualBadges}
+            <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (нажмите, чтобы снять)" : "Отметить «Я смотрел»"}" aria-label="Я смотрел">${eyeIcon}</button>
+            ${stats.watchedCount > 0 ? `<span class="watched-count-pill" title="Отметили «Я смотрел»">👁 ${stats.watchedCount}</span>` : ""}
             ${m.suggested_by ? `<span class="suggested-tag">${escapeHtml(m.suggested_by)}</span>` : ""}
           </div>
           <div class="card-caption">
@@ -3030,6 +3623,256 @@
       `;
     }
 
+    function getActivePoll() {
+      return activePolls.find(p => p && p.is_active) || null;
+    }
+
+    function getPollCandidateMovies(poll) {
+      if (!poll) return [];
+      const votesForPoll = pollVotes.filter(v => v.poll_id === poll.id);
+      const votedIds = new Set(votesForPoll.map(v => v.movie_id));
+      if (Array.isArray(poll.movie_ids) && poll.movie_ids.length) {
+        const idSet = new Set(poll.movie_ids);
+        votedIds.forEach(id => idSet.add(id));
+        return movies.filter(m => idSet.has(m.id));
+      }
+      const planned = movies.filter(m => m.status === "planned");
+      const base = planned.length ? planned : movies.filter(m => m.status === "suggested");
+      const baseIds = new Set(base.map(m => m.id));
+      const extra = movies.filter(m => votedIds.has(m.id) && !baseIds.has(m.id));
+      return [...base, ...extra];
+    }
+
+    function getMyVoteForPoll(pollId) {
+      if (!currentUser) return null;
+      const byUid = pollVotes.find(v => v.poll_id === pollId && v.user_id && v.user_id === currentUser.id);
+      if (byUid) return byUid;
+      const myName = getCurrentDisplayName().toLowerCase();
+      if (!myName) return null;
+      return pollVotes.find(v => v.poll_id === pollId && !v.user_id && (v.member_name || "").trim().toLowerCase() === myName) || null;
+    }
+
+    async function castPollVote(pollId, movieId) {
+      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+      if (!currentUser) {
+        showToast("Войдите в аккаунт, чтобы проголосовать");
+        openAuthModal();
+        return;
+      }
+      const displayName = getCurrentDisplayName() || "Участник";
+      const existing = getMyVoteForPoll(pollId);
+      const snapshot = pollVotes.map(v => ({ ...v }));
+      const isRemoving = Boolean(existing && existing.movie_id === movieId);
+
+      // Optimistic update
+      if (isRemoving) {
+        pollVotes = pollVotes.filter(v => v.id !== existing.id);
+      } else if (existing) {
+        existing.movie_id = movieId;
+        existing.member_name = displayName;
+        existing.user_id = currentUser.id;
+      } else {
+        pollVotes.push({
+          id: "temp_vote_" + Date.now(),
+          poll_id: pollId,
+          movie_id: movieId,
+          user_id: currentUser.id,
+          member_name: displayName,
+          created_at: new Date().toISOString()
+        });
+      }
+      renderLivePollWidget();
+      if (currentView === "admin") renderAdminView();
+
+      try {
+        if (isRemoving && !String(existing.id).startsWith("temp_vote_")) {
+          const { error } = await supabaseClient.from(POLL_VOTES_TABLE).delete().eq("id", existing.id);
+          if (error) throw error;
+          showToast("Ваш голос снят");
+        } else if (existing && !String(existing.id).startsWith("temp_vote_")) {
+          const { data, error } = await supabaseClient
+            .from(POLL_VOTES_TABLE)
+            .update({ movie_id: movieId, member_name: displayName, user_id: currentUser.id })
+            .eq("id", existing.id)
+            .select("id, poll_id, movie_id, user_id, member_name, created_at")
+            .single();
+          if (error) throw error;
+          pollVotes = pollVotes.filter(v => v.id !== data.id);
+          pollVotes.push(data);
+          showToast("Голос обновлён!");
+        } else {
+          const { data, error } = await supabaseClient
+            .from(POLL_VOTES_TABLE)
+            .insert([{ poll_id: pollId, movie_id: movieId, user_id: currentUser.id, member_name: displayName }])
+            .select("id, poll_id, movie_id, user_id, member_name, created_at")
+            .single();
+          if (error) throw error;
+          pollVotes = pollVotes.filter(v =>
+            v.id !== data.id &&
+            !(String(v.id).startsWith("temp_vote_") && v.poll_id === pollId && v.user_id === currentUser.id)
+          );
+          pollVotes.push(data);
+          showToast("Ваш голос учтён!");
+        }
+        renderLivePollWidget();
+        if (currentView === "admin") renderAdminView();
+      } catch (err) {
+        pollVotes = snapshot;
+        renderLivePollWidget();
+        if (currentView === "admin") renderAdminView();
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    function renderLivePollWidget() {
+      const host = document.getElementById("live-poll-container");
+      if (!host) return;
+      const poll = getActivePoll();
+      if (!poll) {
+        host.innerHTML = "";
+        return;
+      }
+      const candidates = getPollCandidateMovies(poll);
+      if (!candidates.length) {
+        host.innerHTML = "";
+        return;
+      }
+      const votesForPoll = pollVotes.filter(v => v.poll_id === poll.id);
+      const totalVotes = votesForPoll.length;
+      const myVote = getMyVoteForPoll(poll.id);
+
+      const countsMap = new Map();
+      const votersMap = new Map();
+      votesForPoll.forEach(v => {
+        countsMap.set(v.movie_id, (countsMap.get(v.movie_id) || 0) + 1);
+        const list = votersMap.get(v.movie_id) || [];
+        const nm = getProfileNameByUserId(v.user_id) || v.member_name || "Участник";
+        list.push(nm);
+        votersMap.set(v.movie_id, list);
+      });
+
+      const maxVotes = Math.max(0, ...candidates.map(m => countsMap.get(m.id) || 0));
+      const sortedCandidates = [...candidates].sort((a, b) => (countsMap.get(b.id) || 0) - (countsMap.get(a.id) || 0));
+
+      host.innerHTML = `
+        <section class="live-poll-section">
+          <div class="live-poll-head">
+            <div>
+              <div class="eyebrow"><span class="pulse-dot"></span> LIVE ГОЛОСОВАНИЕ КЛУБА</div>
+              <h2 class="shelf-title" style="margin-top:4px;">${escapeHtml(poll.title || "Выбираем фильм на вечер")}</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="badge-pill">🗳 Голосов: ${totalVotes}</span>
+              ${isAdmin() ? `<button type="button" class="btn-ghost btn-sm" onclick="switchView('admin'); setAdminTab('polls');">Управление</button>` : ""}
+            </div>
+          </div>
+          <div class="live-poll-grid">
+            ${sortedCandidates.map(m => {
+              const cnt = countsMap.get(m.id) || 0;
+              const pct = totalVotes > 0 ? Math.round((cnt / totalVotes) * 100) : 0;
+              const isMine = Boolean(myVote && myVote.movie_id === m.id);
+              const isLeader = maxVotes > 0 && cnt === maxVotes;
+              const voters = votersMap.get(m.id) || [];
+              const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+              const thumb = hasPoster
+                ? `<img src="${escapeHtml(m.poster_url)}" alt="" onerror="this.style.display='none';" />`
+                : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:4px;"></div>`;
+              const world = getWorldRatingValue(m);
+              return `
+                <div class="poll-option-card ${isMine ? "voted" : ""} ${isLeader ? "leading" : ""}" onclick="castPollVote('${escapeJsAttr(poll.id)}', '${escapeJsAttr(m.id)}')">
+                  <div class="poll-option-poster" onclick="event.stopPropagation(); openDetailModal('${escapeJsAttr(m.id)}')" title="Открыть карточку фильма">${thumb}</div>
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                      <div style="font-size:15px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${isLeader ? "🏆 " : ""}${escapeHtml(m.title)}</div>
+                      <span style="font-size:13px; font-weight:800; color:${isLeader ? "#fde047" : "#7dd3fc"}; flex-shrink:0;">${cnt} (${pct}%)</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      ${[m.year, formatGenresCompact(m, 2), world ? ("🌍 " + world) : ""].filter(Boolean).map(escapeHtml).join(" • ")}
+                    </div>
+                    <div class="poll-progress-track"><div class="poll-progress-fill" style="width:${pct}%;"></div></div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto;">
+                      <div class="poll-voters-text">${voters.length ? escapeHtml(voters.join(", ")) : "Пока без голосов"}</div>
+                      <span class="genre-chip-readonly" style="font-size:11px; padding:2px 9px; ${isMine ? "background:rgba(56,189,248,0.28); color:#fff; border-color:#7dd3fc;" : ""}">${isMine ? "✓ Ваш голос" : "Голосовать"}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    async function adminCreatePoll(e) {
+      e.preventDefault();
+      if (!isAdmin() || !supabaseClient) return;
+      const titleInp = document.getElementById("adm-poll-title");
+      const title = (titleInp ? titleInp.value.trim() : "") || "Киновечер • Голосование";
+      const checkedIds = Array.from(document.querySelectorAll("input[name='adm-poll-movie']:checked")).map(el => el.value);
+      if (checkedIds.length < 2) {
+        return showToast("Выберите минимум 2 фильма для голосования", true);
+      }
+      const btn = document.getElementById("adm-poll-create-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "Запуск..."; }
+      try {
+        // Deactivate currently active polls first
+        const curActive = activePolls.filter(p => p.is_active);
+        for (const p of curActive) {
+          await supabaseClient.from(POLLS_TABLE).update({ is_active: false }).eq("id", p.id);
+        }
+        let res = await supabaseClient
+          .from(POLLS_TABLE)
+          .insert([{ title, is_active: true, movie_ids: checkedIds }])
+          .select()
+          .single();
+        if (res.error && String(res.error.message || "").toLowerCase().includes("movie_ids")) {
+          res = await supabaseClient
+            .from(POLLS_TABLE)
+            .insert([{ title, is_active: true }])
+            .select()
+            .single();
+        }
+        if (res.error) throw res.error;
+        await loadSocialDataFromSupabase();
+        renderAll();
+        showToast(`Голосование «${title}» запущено!`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "▶ Запустить голосование"; }
+      }
+    }
+
+    async function adminClosePoll(pollId, promoteWinner = false) {
+      if (!isAdmin() || !supabaseClient) return;
+      try {
+        let winnerMovie = null;
+        if (promoteWinner) {
+          const votesForPoll = pollVotes.filter(v => v.poll_id === pollId);
+          const tally = new Map();
+          votesForPoll.forEach(v => tally.set(v.movie_id, (tally.get(v.movie_id) || 0) + 1));
+          let bestId = null;
+          let bestCnt = 0;
+          tally.forEach((cnt, mid) => {
+            if (cnt > bestCnt) { bestCnt = cnt; bestId = mid; }
+          });
+          if (bestId) {
+            winnerMovie = movies.find(m => m.id === bestId) || null;
+            if (winnerMovie) {
+              await updateMovieInSupabase(winnerMovie.id, { status: "watching" });
+            }
+          }
+        }
+        const { error } = await supabaseClient.from(POLLS_TABLE).update({ is_active: false }).eq("id", pollId);
+        if (error) throw error;
+        await loadSocialDataFromSupabase();
+        renderAll();
+        if (winnerMovie) showToast(`Голосование завершено! «${winnerMovie.title}» вынесен на главную афишу.`);
+        else showToast("Голосование завершено");
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
     function openProposalsTab(statusFilter) {
       proposalsStatusFilter = statusFilter || "planned";
       switchView("proposals");
@@ -3144,14 +3987,24 @@
 
     function renderRatingView() {
       const publicMovies = movies.filter(m => m.status !== "pending");
-      const ranked = sortMovieList(publicMovies, "rating");
+      const ranked = [...publicMovies].sort((a, b) => {
+        const ca = getEffectiveClubRating(a);
+        const cb = getEffectiveClubRating(b);
+        const va = ca ? ca.value : 0;
+        const vb = cb ? cb.value : 0;
+        if (vb !== va) return vb - va;
+        const wa = parseRatingValue(getWorldRatingValue(a)) || 0;
+        const wb = parseRatingValue(getWorldRatingValue(b)) || 0;
+        return wb - wa;
+      });
       const top3 = ranked.slice(0, 3);
       const rest = ranked.slice(3);
 
       const podiumEl = document.getElementById("rating-podium");
       podiumEl.innerHTML = top3.length ? top3.map((m, i) => {
         const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
-        const dispRating = getDisplayRating(m);
+        const club = getEffectiveClubRating(m);
+        const world = getWorldRatingValue(m);
         const thumb = hasPoster
           ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none';" />`
           : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:8px;"></div>`;
@@ -3162,8 +4015,9 @@
             <div style="min-width:0; flex:1;">
               <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, formatGenresCompact(m, 2)].filter(Boolean).map(escapeHtml).join(" • ")}</div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                ${dispRating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;">★ ${escapeHtml(dispRating)}</span>` : ""}
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${club ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : ""}
+                ${world ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""}
                 ${m.suggested_by ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;">${escapeHtml(m.suggested_by)}</span>` : ""}
               </div>
             </div>
@@ -3174,7 +4028,8 @@
       const listEl = document.getElementById("rating-list");
       listEl.innerHTML = rest.map((m, i) => {
         const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
-        const dispRating = getDisplayRating(m);
+        const club = getEffectiveClubRating(m);
+        const world = getWorldRatingValue(m);
         const thumb = hasPoster
           ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" />`
           : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:4px;"></div>`;
@@ -3186,17 +4041,44 @@
               <div style="font-size:15px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12.5px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${dispRating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(dispRating)}</span>` : `<span class="badge-pill">—</span>`}
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              ${club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : `<span class="badge-pill">—</span>`}
+              ${world ? `<span class="badge-pill" style="font-size:11.5px;" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""}
+            </div>
           </div>
         `;
       }).join("");
 
-      const friends = getAllFriends();
+      const friendsSet = new Set(getAllFriends().map(f => f.toLowerCase()));
+      const friends = [...getAllFriends()];
+      profilesList.forEach(p => {
+        const nm = (p.display_name || "").trim();
+        if (nm && !friendsSet.has(nm.toLowerCase())) {
+          friendsSet.add(nm.toLowerCase());
+          friends.push(nm);
+        }
+      });
+      movieRatings.forEach(r => {
+        const nm = (getProfileNameByUserId(r.user_id) || r.member_name || "").trim();
+        if (nm && !friendsSet.has(nm.toLowerCase())) {
+          friendsSet.add(nm.toLowerCase());
+          friends.push(nm);
+        }
+      });
+
       document.getElementById("friends-stats-grid").innerHTML = friends.map(name => {
-        const byFriend = publicMovies.filter(m => (m.suggested_by || "").trim().toLowerCase() === name.toLowerCase());
-        const watchedCount = byFriend.filter(m => m.status === "watched").length;
-        const ratings = byFriend.map(m => parseRatingValue(getDisplayRating(m))).filter(n => !isNaN(n) && n > 0);
-        const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : "—";
+        const lower = name.toLowerCase();
+        const byFriend = publicMovies.filter(m => (m.suggested_by || "").trim().toLowerCase() === lower);
+        const friendRatings = movieRatings.filter(r => {
+          const rName = (getProfileNameByUserId(r.user_id) || r.member_name || "").trim().toLowerCase();
+          return rName === lower;
+        });
+        const personalWatchedCount = friendRatings.filter(r => r.watched || (r.score !== null && Number(r.score) > 0)).length;
+        const watchedCount = personalWatchedCount > 0 ? personalWatchedCount : byFriend.filter(m => m.status === "watched").length;
+        const personalScores = friendRatings.map(r => Number(r.score)).filter(n => !isNaN(n) && n > 0);
+        const fallbackScores = byFriend.map(m => parseRatingValue(getDisplayRating(m))).filter(n => !isNaN(n) && n > 0);
+        const scoresToUse = personalScores.length ? personalScores : fallbackScores;
+        const avg = scoresToUse.length ? (scoresToUse.reduce((a, b) => a + b, 0) / scoresToUse.length).toFixed(1) : "—";
         const initial = name.charAt(0).toUpperCase();
 
         return `
@@ -3205,17 +4087,17 @@
               <div class="friend-avatar">${escapeHtml(initial)}</div>
               <div>
                 <div style="font-size:16px; font-weight:700; color:#fff;">${escapeHtml(name)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">Участник клуба</div>
+                <div style="font-size:12px; color:var(--text-muted);">${personalScores.length ? `Оценок: ${personalScores.length}` : "Участник клуба"}</div>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; padding-top:8px; border-top:1px solid rgba(165,212,255,0.1);">
               <div>
                 <div style="font-size:16px; font-weight:800; color:#fff;">${byFriend.length}</div>
-                <div style="font-size:11px; color:var(--text-muted);">Фильмов</div>
+                <div style="font-size:11px; color:var(--text-muted);">Предложил</div>
               </div>
               <div>
                 <div style="font-size:16px; font-weight:800; color:#6ee7b7;">${watchedCount}</div>
-                <div style="font-size:11px; color:var(--text-muted);">Смотрели</div>
+                <div style="font-size:11px; color:var(--text-muted);">Смотрел</div>
               </div>
               <div>
                 <div style="font-size:16px; font-weight:800; color:#fde047;">${avg}</div>
@@ -3328,6 +4210,7 @@
       isDetailEditing = false;
       const m = movies.find(x => x.id === id);
       if (!m) return;
+      currentDetailMovieId = id;
       if (startEdit && isAdmin()) renderDetailEditMode(id);
       else renderDetailViewMode(m);
       document.getElementById("detail-modal").classList.add("open");
@@ -3335,7 +4218,88 @@
 
     function closeDetailModal() {
       isDetailEditing = false;
+      currentDetailMovieId = null;
       document.getElementById("detail-modal").classList.remove("open");
+    }
+
+    function refreshOpenDetailModalIfNeeded() {
+      const modal = document.getElementById("detail-modal");
+      if (!modal || !modal.classList.contains("open") || isDetailEditing || !currentDetailMovieId) return;
+      const m = movies.find(x => x.id === currentDetailMovieId);
+      if (!m) return;
+      const card = modal.querySelector(".modal-card");
+      const prevScroll = card ? card.scrollTop : 0;
+      renderDetailViewMode(m);
+      if (card) card.scrollTop = prevScroll;
+    }
+
+    function renderDetailSocialSection(m) {
+      const myRow = getMyMovieRatingRow(m.id);
+      const myWatched = Boolean(myRow && (myRow.watched || (myRow.score !== null && Number(myRow.score) > 0)));
+      const myScore = myRow && myRow.score !== null && Number(myRow.score) > 0 ? Number(myRow.score) : null;
+      const stats = getClubRatingStats(m.id);
+      const rows = getMovieRatingsList(m.id)
+        .filter(r => r.watched || (r.score !== null && Number(r.score) > 0))
+        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+
+      const myControlsHtml = currentUser ? `
+        <div class="detail-social-head">
+          <div style="font-size:13px; font-weight:700; color:#e0f2fe;">Моя отметка и оценка</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="chip ${myWatched ? "active" : ""}" style="height:31px; font-size:12px;" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')">
+              ${myWatched ? "✓ Я смотрел" : "👁 Я смотрел"}
+            </button>
+            ${myScore !== null ? `<button type="button" class="btn-ghost btn-sm" style="height:31px; font-size:11.5px;" onclick="setMyMovieScore('${escapeJsAttr(m.id)}', null)">Сбросить</button>` : ""}
+          </div>
+        </div>
+        <div class="score-picker">
+          ${Array.from({ length: 10 }, (_, i) => i + 1).map(n => {
+            const isAct = myScore !== null && Math.round(myScore) === n;
+            return `<button type="button" class="score-btn ${isAct ? "active" : ""} ${isAct && n >= 8 ? "high" : ""}" onclick="setMyMovieScore('${escapeJsAttr(m.id)}', ${n})">${n}</button>`;
+          }).join("")}
+        </div>
+      ` : `
+        <div class="detail-social-head">
+          <span style="font-size:13px; color:var(--text-secondary);">Войдите в клуб, чтобы поставить оценку (1–10) или отметить просмотр.</span>
+          <button type="button" class="btn-primary btn-sm" onclick="openAuthModal()">Войти</button>
+        </div>
+      `;
+
+      const friendsListHtml = rows.length ? `
+        <div style="border-top:1px solid rgba(165,212,255,0.12); padding-top:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:700; color:var(--text-secondary); letter-spacing:0.05em; text-transform:uppercase;">Оценки друзей (${rows.length})</span>
+            ${stats.count > 0 ? `<span style="font-size:12.5px; font-weight:700; color:#fde047;">Средняя клуба: ★ ${stats.avgText}</span>` : ""}
+          </div>
+          <div class="friends-ratings-list">
+            ${rows.map(r => {
+              const isMe = Boolean(currentUser && ((r.user_id && r.user_id === currentUser.id) || (!r.user_id && (r.member_name || "").trim().toLowerCase() === getCurrentDisplayName().toLowerCase())));
+              const name = getProfileNameByUserId(r.user_id) || r.member_name || "Участник";
+              const sc = r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0 ? Number(r.score) : null;
+              let pillHtml = `<span class="friend-score-pill watched-only">✓ Смотрел</span>`;
+              if (sc !== null) {
+                const cls = sc >= 8.5 ? "gold" : (sc >= 7.0 ? "emerald" : "");
+                pillHtml = `<span class="friend-score-pill ${cls}">★ ${Number.isInteger(sc) ? sc : sc.toFixed(1)}/10</span>`;
+              }
+              return `
+                <div class="friend-rating-row ${isMe ? "is-me" : ""}">
+                  <div class="friend-rating-left">
+                    <div class="friend-mini-ava">${escapeHtml(name.charAt(0).toUpperCase())}</div>
+                    <span style="font-size:13.5px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(name)}${isMe ? " (Вы)" : ""}</span>
+                  </div>
+                  ${pillHtml}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : `
+        <div style="border-top:1px solid rgba(165,212,255,0.1); padding-top:8px; font-size:12.5px; color:var(--text-muted);">
+          Друзья пока не оценили этот фильм — будьте первым!
+        </div>
+      `;
+
+      return `<div class="detail-social-box">${myControlsHtml}${friendsListHtml}</div>`;
     }
 
     function renderDetailViewMode(m) {
@@ -3343,6 +4307,10 @@
       const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
       const genresList = getMovieGenres(m);
       const statusBadge = (STATUS_META[m.status] && STATUS_META[m.status].badge) || m.status;
+      const club = getEffectiveClubRating(m);
+      const world = getWorldRatingValue(m);
+      const stats = getClubRatingStats(m.id);
+
       const posterHtml = hasPoster
         ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
            <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div></div>`
@@ -3350,11 +4318,12 @@
 
       const isWatched = m.status === "watched";
       const ratingsHtml = [
-        m.rating ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(m.rating)}</span>` : "",
-        m.world_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 Мир: ${escapeHtml(m.world_rating)}</span>` : "",
+        club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
+        world ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 Мир: ${escapeHtml(world)}</span>` : "",
         m.imdb_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)}</span>` : "",
         m.kp_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">КП ${escapeHtml(m.kp_rating)}</span>` : "",
-        m.hype_score ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Ожидания: ${escapeHtml(m.hype_score)}/10</span>` : ""
+        m.hype_score ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Ожидания: ${escapeHtml(m.hype_score)}/10</span>` : "",
+        stats.watchedCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#a7f3d0;">👁 Смотрели: ${stats.watchedCount}</span>` : ""
       ].filter(Boolean).join("");
 
       document.getElementById("detail-content").innerHTML = `
@@ -3378,23 +4347,24 @@
 
             <p style="font-size:14.5px; color:#cbd5e1; line-height:1.62; white-space:pre-line;">${escapeHtml(m.description || "Описание пока не добавлено.")}</p>
 
+            ${renderDetailSocialSection(m)}
+
             ${isAdmin() ? `
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="chip ${isWatched ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeJsAttr(m.id)}')">
-                  ${isWatched ? "✓ Просмотрено (вернуть в планы)" : "◷ Отметить просмотренным"}
-                </button>
-                ${m.status !== "watching" ? `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching', true)">▶ На афишу</button>` : `<button type="button" class="chip active" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned', true)">▶ Убрать с афиши</button>`}
-              </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:10px;">
-                <button type="button" class="btn-primary" onclick="renderDetailEditMode('${escapeJsAttr(m.id)}')">✎ Редактировать</button>
-                <button type="button" class="btn-danger" id="detail-delete-btn" onclick="handleDeleteClick('${escapeJsAttr(m.id)}')">Удалить</button>
-              </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="chip ${isWatched ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeJsAttr(m.id)}')">
+                ${isWatched ? "✓ Просмотрено клубом (вернуть в планы)" : "◷ Отметить просмотренным клубом"}
+              </button>
+              ${m.status !== "watching" ? `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching', true)">▶ На афишу</button>` : `<button type="button" class="chip active" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned', true)">▶ Убрать с афиши</button>`}
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:10px;">
+              <button type="button" class="btn-primary" onclick="renderDetailEditMode('${escapeJsAttr(m.id)}')">✎ Редактировать</button>
+              <button type="button" class="btn-danger" id="detail-delete-btn" onclick="handleDeleteClick('${escapeJsAttr(m.id)}')">Удалить</button>
+            </div>
             ` : ""}
           </div>
         </div>
       `;
     }
-
     async function toggleMovieStatusQuick(id) {
       if (!isAdmin()) return showToast("Только для администратора", true);
       const m = movies.find(x => x.id === id);
@@ -3876,7 +4846,10 @@
         exported_at: new Date().toISOString(),
         project: "MOVIEFRIENDS",
         movies,
-        profiles: profilesList
+        profiles: profilesList,
+        movie_ratings: movieRatings,
+        polls: activePolls,
+        poll_votes: pollVotes
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3910,7 +4883,7 @@
         <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#fff;">${counts.planned}</div><div style="font-size:12px; color:var(--text-secondary);">В планах</div></div>
         <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#6ee7b7;">${counts.watched}</div><div style="font-size:12px; color:var(--text-secondary);">Просмотрено</div></div>
       `;
-      ["moderation", "hero", "profiles", "tools"].forEach(t => {
+      ["moderation", "hero", "polls", "profiles", "tools"].forEach(t => {
         const b = document.getElementById(`admtab-${t}`);
         if (b) b.classList.toggle("active", adminActiveTab === t);
       });
@@ -3980,6 +4953,75 @@
             </div>
           </div>
         `;
+      } else if (adminActiveTab === "polls") {
+        const activePoll = getActivePoll();
+        const pool = movies.filter(m => m.status === "planned" || m.status === "suggested");
+        const pastPolls = activePolls.filter(p => !p.is_active).slice(0, 5);
+        let activeHtml = `<div class="settings-section"><div class="settings-section-title">Активное голосование</div><div style="color:var(--text-muted); font-size:13.5px;">Сейчас нет активного голосования. Запустите новое ниже — оно мгновенно появится на главной странице у всех участников.</div></div>`;
+        if (activePoll) {
+          const cands = getPollCandidateMovies(activePoll);
+          const votes = pollVotes.filter(v => v.poll_id === activePoll.id);
+          const tally = new Map();
+          votes.forEach(v => tally.set(v.movie_id, (tally.get(v.movie_id) || 0) + 1));
+          const rankedCands = [...cands].sort((a, b) => (tally.get(b.id) || 0) - (tally.get(a.id) || 0));
+          activeHtml = `
+            <div class="settings-section">
+              <div class="settings-section-title">Активно сейчас: ${escapeHtml(activePoll.title || "Голосование")}</div>
+              <div class="settings-section-sub">Всего голосов: ${votes.length} • Обновляется в реальном времени</div>
+              <div class="rank-list" style="margin-bottom:16px;">
+                ${rankedCands.map((m, idx) => `
+                  <div class="rank-row" style="cursor:default;">
+                    <div class="rank-num">#${idx + 1}</div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:14.5px; font-weight:700; color:#fff;">${escapeHtml(m.title)}</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(m.suggested_by || "—")}</div>
+                    </div>
+                    <span class="badge-pill rating-pill">${tally.get(m.id) || 0} гол.</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" onclick="adminClosePoll('${escapeJsAttr(activePoll.id)}', true)">🏆 Завершить и вынести лидера на афишу</button>
+                <button type="button" class="btn-danger" onclick="adminClosePoll('${escapeJsAttr(activePoll.id)}', false)">Закрыть без переноса</button>
+              </div>
+            </div>
+          `;
+        }
+        box.innerHTML = `
+          ${activeHtml}
+          <div class="settings-section">
+            <div class="settings-section-title">Запустить новое голосование</div>
+            <div class="settings-section-sub">Выберите фильмы из «В планах» и «Предложенных» — участники смогут голосовать на главной в реальном времени.</div>
+            <form onsubmit="adminCreatePoll(event)">
+              <div class="form-field">
+                <label class="form-label">Заголовок голосования</label>
+                <input type="text" id="adm-poll-title" class="form-input" value="Киновечер • Выбираем фильм" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Кандидаты (отметьте минимум 2 фильма)</label>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:8px; max-height:260px; overflow-y:auto; padding-right:4px;">
+                  ${pool.length ? pool.map(m => `
+                    <label class="poll-candidate-check">
+                      <input type="checkbox" name="adm-poll-movie" value="${escapeHtml(m.id)}" ${m.status === "planned" ? "checked" : ""} />
+                      <span style="font-size:13px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</span>
+                    </label>
+                  `).join("") : `<div style="color:var(--text-muted); font-size:13px;">Нет фильмов со статусом «В планах» или «Предложенные».</div>`}
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" id="adm-poll-create-btn">▶ Запустить голосование</button>
+            </form>
+          </div>
+          ${pastPolls.length ? `
+          <div class="settings-section">
+            <div class="settings-section-title">Недавние завершённые голосования</div>
+            <div class="rank-list" style="margin-bottom:0;">
+              ${pastPolls.map(p => {
+                const cnt = pollVotes.filter(v => v.poll_id === p.id).length;
+                return `<div class="rank-row" style="cursor:default;"><div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#fff;">${escapeHtml(p.title || "Голосование")}</div><div style="font-size:12px; color:var(--text-secondary);">Завершено • голосов: ${cnt}</div></div></div>`;
+              }).join("")}
+            </div>
+          </div>` : ""}
+        `;
       } else if (adminActiveTab === "profiles") {
         box.innerHTML = `
           <div class="settings-section">
@@ -4047,11 +5089,13 @@
       updateCloudUI();
       updateAuthUI();
       renderHeroStage();
+      renderLivePollWidget();
       renderShelves();
       renderProposalsView();
       renderWatchedView();
       renderRatingView();
       if (currentView === "admin" || isAdmin()) renderAdminView();
+      refreshOpenDetailModalIfNeeded();
     }
 
     function renderBottomBaubles() {
