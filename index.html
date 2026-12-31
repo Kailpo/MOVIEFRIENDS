@@ -1178,6 +1178,135 @@
       .live-poll-grid { grid-template-columns: 1fr; }
     }
 
+    /* PATCH_V2_2_1_VOTES_PROFILES_RATINGS_FIX */
+    /* v2.2.1: On-card flame vote button +1 animation, compact watched pill, profile aliases, admin status box */
+    .watched-quick-btn {
+      width: auto !important;
+      min-width: 34px;
+      height: 32px !important;
+      padding: 0 9px;
+      border-radius: 9999px !important;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .vote-quick-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 5;
+      height: 32px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      background: rgba(5, 12, 30, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-luxury), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+    }
+    .vote-quick-btn:hover {
+      transform: scale(1.07);
+      border-color: rgba(251, 191, 36, 0.78);
+      background: rgba(245, 158, 11, 0.24);
+      color: #ffffff;
+    }
+    .vote-quick-btn.is-voted {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      border-color: rgba(254, 240, 138, 0.9);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5), 0 0 16px rgba(234, 88, 12, 0.35);
+    }
+    .vote-quick-btn.pop {
+      animation: voteBtnPop 0.38s var(--ease-luxury);
+    }
+    @keyframes voteBtnPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+    .vote-burst-fx {
+      position: fixed;
+      z-index: 420;
+      pointer-events: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fde047;
+      text-shadow: 0 2px 12px rgba(234, 88, 12, 0.85), 0 0 18px rgba(251, 191, 36, 0.75);
+      transform: translate(-50%, -50%);
+      animation: voteFloatUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes voteFloatUp {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.72); }
+      20% { opacity: 1; transform: translate(-50%, -75%) scale(1.16); }
+      100% { opacity: 0; transform: translate(-50%, -215%) scale(0.95); }
+    }
+    .rating-badge.world-pill {
+      background: rgba(8, 19, 44, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+    }
+    .admin-status-box {
+      margin-top: auto;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-status-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+    .alias-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .alias-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      color: #bae6fd;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .alias-chip button {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 1px;
+    }
+    .alias-chip button:hover { color: #ffffff; }
+
     .suggested-tag {
       position: absolute;
       bottom: 12px;
@@ -2078,6 +2207,7 @@
         <select class="sort-select" id="proposals-sort" onchange="renderProposalsView()">
           <option value="newest">Сначала новые</option>
           <option value="hype">По ожиданиям</option>
+          <option value="votes">По голосам 🔥</option>
           <option value="rating">По рейтингу</option>
           <option value="title">По названию</option>
         </select>
@@ -2230,7 +2360,7 @@
 
             <div id="add-admin-ratings-wrap" class="form-grid" style="display:none;">
               <div class="form-field">
-                <label class="form-label">Клубный рейтинг</label>
+                <label class="form-label">Заметка / старый рейтинг (клубный считается авто)</label>
                 <input type="text" id="add-rating" class="form-input" placeholder="8.5" />
               </div>
               <div class="form-grid" style="gap:8px;">
@@ -2382,6 +2512,7 @@
 
     const PROFILES_TABLE = "profiles";
     const MOVIE_RATINGS_TABLE = "movie_ratings";
+    const MOVIE_VOTES_TABLE = "movie_votes";
     const POLLS_TABLE = "polls";
     const POLL_VOTES_TABLE = "poll_votes";
     const MOVIES_SELECT_COLS = "id, title, year, genre, genres, description, rating, imdb_rating, kp_rating, world_rating, hype_score, suggest_comment, poster_url, suggested_by, status, created_at";
@@ -2407,6 +2538,8 @@
     let profilesList = [];
     let authModalTab = "login";
     let movieRatings = [];
+    let movieVotes = [];
+    const voteInFlight = new Set();
     let activePolls = [];
     let pollVotes = [];
     let currentDetailMovieId = null;
@@ -2450,30 +2583,98 @@
       await loadMoviesFromSupabase(false);
     }
 
+    async function fetchProfilesSafe() {
+      if (!supabaseClient) return [];
+      let res = await supabaseClient
+        .from(PROFILES_TABLE)
+        .select("id, display_name, role, avatar_url, aliases, created_at")
+        .order("created_at", { ascending: true });
+      if (res.error && String(res.error.message || "").toLowerCase().includes("aliases")) {
+        res = await supabaseClient
+          .from(PROFILES_TABLE)
+          .select("id, display_name, role, avatar_url, created_at")
+          .order("created_at", { ascending: true });
+      }
+      if (!res.error && Array.isArray(res.data)) {
+        return res.data.map(p => ({ ...p, aliases: Array.isArray(p.aliases) ? p.aliases : [] }));
+      }
+      return [];
+    }
+
     async function loadSocialDataFromSupabase() {
       if (!supabaseClient) return;
       try {
-        const [ratingsRes, pollsRes, votesRes, profilesRes] = await Promise.all([
+        const [ratingsRes, votesCardRes, pollsRes, votesPollRes, profilesData] = await Promise.all([
           supabaseClient.from(MOVIE_RATINGS_TABLE).select("id, movie_id, member_name, user_id, score, watched, created_at"),
+          supabaseClient.from(MOVIE_VOTES_TABLE).select("id, movie_id, user_id, member_name, created_at"),
           supabaseClient.from(POLLS_TABLE).select("*").order("created_at", { ascending: false }).limit(15),
           supabaseClient.from(POLL_VOTES_TABLE).select("id, poll_id, movie_id, user_id, member_name, created_at"),
-          supabaseClient.from(PROFILES_TABLE).select("id, display_name, role, avatar_url, created_at").order("created_at", { ascending: true })
+          fetchProfilesSafe()
         ]);
         if (!ratingsRes.error && Array.isArray(ratingsRes.data)) {
           movieRatings = ratingsRes.data;
         }
+        if (!votesCardRes.error && Array.isArray(votesCardRes.data)) {
+          movieVotes = votesCardRes.data;
+        }
         if (!pollsRes.error && Array.isArray(pollsRes.data)) {
           activePolls = pollsRes.data;
         }
-        if (!votesRes.error && Array.isArray(votesRes.data)) {
-          pollVotes = votesRes.data;
+        if (!votesPollRes.error && Array.isArray(votesPollRes.data)) {
+          pollVotes = votesPollRes.data;
         }
-        if (!profilesRes.error && Array.isArray(profilesRes.data) && profilesRes.data.length) {
-          profilesList = profilesRes.data;
+        if (Array.isArray(profilesData) && profilesData.length) {
+          profilesList = profilesData;
+          if (currentUser) {
+            const mine = profilesList.find(p => p.id === currentUser.id);
+            if (mine) currentProfile = mine;
+          }
         }
       } catch (e) {
         // Graceful fallback if social tables are not yet migrated
       }
+    }
+
+    function getProfileAllNames(profile) {
+      if (!profile) return [];
+      const out = [];
+      const seen = new Set();
+      const add = s => {
+        const clean = String(s || "").trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(clean);
+        }
+      };
+      add(profile.display_name);
+      if (Array.isArray(profile.aliases)) profile.aliases.forEach(add);
+      return out;
+    }
+
+    function findProfileByNameOrId(name, userId) {
+      if (userId) {
+        const byId = profilesList.find(p => p.id === userId);
+        if (byId) return byId;
+        if (currentProfile && currentProfile.id === userId) return currentProfile;
+      }
+      const clean = String(name || "").trim().toLowerCase();
+      if (!clean) return null;
+      const pool = [...profilesList];
+      if (currentProfile && !pool.some(p => p.id === currentProfile.id)) pool.push(currentProfile);
+      for (const p of pool) {
+        if (getProfileAllNames(p).some(n => n.toLowerCase() === clean)) {
+          return p;
+        }
+      }
+      return null;
+    }
+
+    function resolveCanonicalMemberName(name, userId) {
+      const p = findProfileByNameOrId(name, userId);
+      if (p && p.display_name) return p.display_name.trim();
+      return String(name || "").trim();
     }
 
     function getProfileNameByUserId(userId) {
@@ -2483,26 +2684,70 @@
       return p && p.display_name ? p.display_name.trim() : "";
     }
 
+    function getNamesMatchingCanonical(canonicalName) {
+      const clean = String(canonicalName || "").trim();
+      const set = new Set();
+      if (!clean) return set;
+      set.add(clean.toLowerCase());
+      const p = findProfileByNameOrId(clean, null);
+      if (p) {
+        getProfileAllNames(p).forEach(n => set.add(n.toLowerCase()));
+      }
+      return set;
+    }
+
+    function getUnclaimedLegacyNames() {
+      const claimed = new Set();
+      const pool = [...profilesList];
+      if (currentProfile && !pool.some(p => p.id === currentProfile.id)) pool.push(currentProfile);
+      pool.forEach(p => getProfileAllNames(p).forEach(n => claimed.add(n.toLowerCase())));
+
+      const seen = new Set();
+      const out = [];
+      const consider = raw => {
+        const clean = String(raw || "").trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (claimed.has(key) || seen.has(key)) return;
+        seen.add(key);
+        out.push(clean);
+      };
+      CORE_FRIENDS.forEach(consider);
+      customFriends.forEach(consider);
+      movies.forEach(m => consider(m.suggested_by));
+      movieRatings.forEach(r => { if (!r.user_id) consider(r.member_name); });
+      return out;
+    }
     async function handleAuthSession(session, reloadMovies = false) {
       currentUser = session && session.user ? session.user : null;
       if (currentUser && supabaseClient) {
         try {
-          const { data } = await supabaseClient
+          let res = await supabaseClient
             .from(PROFILES_TABLE)
-            .select("id, display_name, role, avatar_url, created_at")
+            .select("id, display_name, role, avatar_url, aliases, created_at")
             .eq("id", currentUser.id)
             .maybeSingle();
-          currentProfile = data || {
-            id: currentUser.id,
-            display_name: (currentUser.user_metadata && currentUser.user_metadata.display_name) || currentUser.email.split("@")[0],
-            role: "user"
-          };
+          if (res.error && String(res.error.message || "").toLowerCase().includes("aliases")) {
+            res = await supabaseClient
+              .from(PROFILES_TABLE)
+              .select("id, display_name, role, avatar_url, created_at")
+              .eq("id", currentUser.id)
+              .maybeSingle();
+          }
+          const data = res.data;
+          currentProfile = data
+            ? { ...data, aliases: Array.isArray(data.aliases) ? data.aliases : [] }
+            : {
+                id: currentUser.id,
+                display_name: (currentUser.user_metadata && currentUser.user_metadata.display_name) || currentUser.email.split("@")[0],
+                role: "user",
+                aliases: []
+              };
         } catch (e) {
-          currentProfile = { id: currentUser.id, display_name: currentUser.email.split("@")[0], role: "user" };
+          currentProfile = { id: currentUser.id, display_name: currentUser.email.split("@")[0], role: "user", aliases: [] };
         }
       } else {
         currentProfile = null;
-        profilesList = [];
       }
       updateAuthUI();
       if (isAdmin()) loadProfilesForAdmin();
@@ -2511,19 +2756,20 @@
     }
 
     async function loadProfilesForAdmin() {
-      if (!supabaseClient || !isAdmin()) return;
+      if (!supabaseClient) return;
       try {
-        const { data, error } = await supabaseClient
-          .from(PROFILES_TABLE)
-          .select("id, display_name, role, avatar_url, created_at")
-          .order("created_at", { ascending: true });
-        if (!error && Array.isArray(data)) {
+        const data = await fetchProfilesSafe();
+        if (Array.isArray(data) && data.length) {
           profilesList = data;
+          if (currentUser) {
+            const mine = profilesList.find(p => p.id === currentUser.id);
+            if (mine) currentProfile = mine;
+          }
           if (currentView === "admin") renderAdminView();
+          renderRatingView();
         }
       } catch (e) {}
     }
-
     function updateAuthUI() {
       const btn = document.getElementById("header-auth-btn");
       const navAdmin = document.getElementById("nav-admin-btn");
@@ -2594,6 +2840,9 @@
       if (!box) return;
       if (currentUser) {
         const name = getCurrentDisplayName();
+        const myAliases = (currentProfile && Array.isArray(currentProfile.aliases) ? currentProfile.aliases : [])
+          .filter(a => a && a.toLowerCase() !== name.toLowerCase());
+        const unclaimed = getUnclaimedLegacyNames();
         box.innerHTML = `
           <div class="eyebrow" style="margin-bottom:6px;">ПРОФИЛЬ УЧАСТНИКА</div>
           <h3 style="font-size:22px; font-weight:700; margin-bottom:14px;">${escapeHtml(name)}</h3>
@@ -2605,9 +2854,25 @@
             <div class="form-field">
               <label class="form-label">Отображаемое имя в клубе</label>
               <input type="text" id="profile-display-name" class="form-input" value="${escapeHtml(name)}" required />
+              <span style="font-size:11.5px; color:var(--text-muted);">При смене ника старое имя автоматически сохраняется в связке — профиль не задвоится.</span>
             </div>
+            ${unclaimed.length ? `
+            <div class="form-field">
+              <label class="form-label">Связать с моим старым именем из клуба (опционально)</label>
+              <select id="profile-claim-alias" class="form-select">
+                <option value="">— Не привязывать —</option>
+                ${unclaimed.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("")}
+              </select>
+            </div>` : ""}
+            ${myAliases.length ? `
+            <div class="form-field">
+              <label class="form-label">Привязанные прошлые имена (объединены с этим профилем)</label>
+              <div class="alias-chips-row">
+                ${myAliases.map(a => `<span class="alias-chip">${escapeHtml(a)}</span>`).join("")}
+              </div>
+            </div>` : ""}
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-              <button type="submit" class="btn-primary" id="profile-save-btn">Сохранить имя</button>
+              <button type="submit" class="btn-primary" id="profile-save-btn">Сохранить</button>
               ${isAdmin() ? `<button type="button" class="btn-ghost" onclick="closeAuthModal(); switchView('admin');">Открыть админку</button>` : ""}
               <button type="button" class="btn-danger" style="margin-left:auto;" onclick="handleAuthSignOut()">Выйти</button>
             </div>
@@ -2616,6 +2881,7 @@
         return;
       }
       const isReg = authModalTab === "register";
+      const unclaimedReg = getUnclaimedLegacyNames();
       box.innerHTML = `
         <div class="eyebrow" style="margin-bottom:6px;">MOVIEFRIENDS AUTH</div>
         <h3 style="font-size:22px; font-weight:700; margin-bottom:16px;">${isReg ? "Регистрация" : "Вход в клуб"}</h3>
@@ -2624,7 +2890,19 @@
           <button type="button" class="modal-tab-btn ${isReg ? "active" : ""}" onclick="authModalTab='register'; renderAuthModal();">Регистрация</button>
         </div>
         <form onsubmit="${isReg ? "handleAuthSignUp(event)" : "handleAuthSignIn(event)"}">
-          ${isReg ? `<div class="form-field"><label class="form-label">Имя в клубе *</label><input type="text" id="auth-name" class="form-input" placeholder="Например: Даня" required /></div>` : ""}
+          ${isReg ? `
+          <div class="form-field">
+            <label class="form-label">Имя / ник в клубе *</label>
+            <input type="text" id="auth-name" class="form-input" placeholder="Например: Даня" required />
+          </div>
+          ${unclaimedReg.length ? `
+          <div class="form-field">
+            <label class="form-label">Кто вы из списка клуба? (привяжет ваши фильмы)</label>
+            <select id="auth-claim-alias" class="form-select">
+              <option value="">— Выбрать имя из списка (опционально) —</option>
+              ${unclaimedReg.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("")}
+            </select>
+          </div>` : ""}` : ""}
           <div class="form-field">
             <label class="form-label">Email *</label>
             <input type="email" id="auth-email" class="form-input" placeholder="name@example.com" required />
@@ -2667,8 +2945,12 @@
       if (btn) { btn.disabled = true; btn.textContent = "Регистрация..."; }
       try {
         const displayName = document.getElementById("auth-name").value.trim();
+        const claimSel = document.getElementById("auth-claim-alias");
+        const claimed = claimSel ? claimSel.value.trim() : "";
         const email = document.getElementById("auth-email").value.trim();
         const password = document.getElementById("auth-password").value;
+        const aliasesInit = [];
+        if (claimed && claimed.toLowerCase() !== displayName.toLowerCase()) aliasesInit.push(claimed);
         const { data, error } = await supabaseClient.auth.signUp({
           email,
           password,
@@ -2676,7 +2958,19 @@
         });
         if (error) throw error;
         if (data.user && data.session) {
-          await supabaseClient.from(PROFILES_TABLE).upsert({ id: data.user.id, display_name: displayName, role: "user" });
+          let up = await supabaseClient.from(PROFILES_TABLE).upsert({
+            id: data.user.id,
+            display_name: displayName,
+            role: "user",
+            aliases: aliasesInit
+          });
+          if (up.error && String(up.error.message || "").toLowerCase().includes("aliases")) {
+            await supabaseClient.from(PROFILES_TABLE).upsert({
+              id: data.user.id,
+              display_name: displayName,
+              role: "user"
+            });
+          }
           await handleAuthSession(data.session, true);
           closeAuthModal();
           showToast(`Аккаунт «${displayName}» создан!`);
@@ -2695,24 +2989,55 @@
       if (!supabaseClient || !currentUser) return;
       const newName = document.getElementById("profile-display-name").value.trim();
       if (!newName) return;
+      const claimSel = document.getElementById("profile-claim-alias");
+      const claimed = claimSel ? claimSel.value.trim() : "";
       const btn = document.getElementById("profile-save-btn");
       if (btn) btn.disabled = true;
       try {
-        const { error } = await supabaseClient
+        const prevName = getCurrentDisplayName();
+        const nextAliases = Array.isArray(currentProfile && currentProfile.aliases) ? [...currentProfile.aliases] : [];
+        const addAlias = val => {
+          const c = String(val || "").trim();
+          if (!c) return;
+          if (c.toLowerCase() === newName.toLowerCase()) return;
+          if (!nextAliases.some(x => x.toLowerCase() === c.toLowerCase())) nextAliases.push(c);
+        };
+        if (prevName && prevName.toLowerCase() !== newName.toLowerCase()) addAlias(prevName);
+        if (claimed) addAlias(claimed);
+
+        let res = await supabaseClient
           .from(PROFILES_TABLE)
-          .upsert({ id: currentUser.id, display_name: newName, role: currentProfile ? currentProfile.role : "user" });
-        if (error) throw error;
-        if (currentProfile) currentProfile.display_name = newName;
+          .upsert({
+            id: currentUser.id,
+            display_name: newName,
+            role: currentProfile ? currentProfile.role : "user",
+            aliases: nextAliases
+          });
+        if (res.error && String(res.error.message || "").toLowerCase().includes("aliases")) {
+          res = await supabaseClient
+            .from(PROFILES_TABLE)
+            .upsert({
+              id: currentUser.id,
+              display_name: newName,
+              role: currentProfile ? currentProfile.role : "user"
+            });
+        }
+        if (res.error) throw res.error;
+        if (currentProfile) {
+          currentProfile.display_name = newName;
+          currentProfile.aliases = nextAliases;
+        }
+        await loadSocialDataFromSupabase();
         updateAuthUI();
         renderAuthModal();
-        showToast("Имя профиля обновлено");
+        renderAll();
+        showToast("Профиль обновлён");
       } catch (err) {
         showToast(formatSupabaseError(err), true);
       } finally {
         if (btn) btn.disabled = false;
       }
     }
-
     async function handleAuthSignOut() {
       if (!supabaseClient) return;
       try {
@@ -2746,11 +3071,17 @@
         }
         realtimeStatus = "connecting";
         realtimeChannel = supabaseClient
-          .channel("moviefriends-realtime-v22")
+          .channel("moviefriends-realtime-v221")
           .on("postgres_changes", { event: "*", schema: "public", table: MOVIES_TABLE }, () => {
             scheduleRealtimeSync(true);
           })
           .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_RATINGS_TABLE }, () => {
+            scheduleRealtimeSync(false);
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_VOTES_TABLE }, () => {
+            scheduleRealtimeSync(false);
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: PROFILES_TABLE }, () => {
             scheduleRealtimeSync(false);
           })
           .on("postgres_changes", { event: "*", schema: "public", table: POLLS_TABLE }, () => {
@@ -2803,8 +3134,8 @@
     function getAllFriends() {
       const seen = new Set();
       const result = [];
-      const add = name => {
-        const clean = String(name || "").trim();
+      const addCanonical = raw => {
+        const clean = resolveCanonicalMemberName(raw, null);
         if (!clean) return;
         const key = clean.toLowerCase();
         if (!seen.has(key)) {
@@ -2812,12 +3143,13 @@
           result.push(clean);
         }
       };
-      CORE_FRIENDS.forEach(add);
-      customFriends.forEach(add);
-      movies.forEach(m => add(m.suggested_by));
+      profilesList.forEach(p => addCanonical(p.display_name));
+      if (currentProfile && currentProfile.display_name) addCanonical(currentProfile.display_name);
+      CORE_FRIENDS.forEach(addCanonical);
+      customFriends.forEach(addCanonical);
+      movies.forEach(m => addCanonical(m.suggested_by));
       return result;
     }
-
     function registerFriendName(name) {
       const clean = String(name || "").trim();
       if (!clean) return "";
@@ -3408,10 +3740,6 @@
       if (stats.count > 0) {
         return { value: stats.avg, text: stats.avgText, count: stats.count, isLive: true };
       }
-      const manual = parseRatingValue(m.rating);
-      if (!isNaN(manual) && manual > 0) {
-        return { value: manual, text: String(m.rating).trim(), count: 0, isLive: false };
-      }
       return null;
     }
 
@@ -3420,8 +3748,13 @@
       const wr = parseRatingValue(m.world_rating);
       if (!isNaN(wr) && wr > 0) return wr.toFixed(1);
       const vals = [parseRatingValue(m.imdb_rating), parseRatingValue(m.kp_rating)].filter(n => !isNaN(n) && n > 0);
-      if (!vals.length) return "";
-      return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+      if (vals.length) {
+        return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+      }
+      // Legacy fallback: старые оценки из movies.rating были с Кинопоиска
+      const legacyKp = parseRatingValue(m.rating);
+      if (!isNaN(legacyKp) && legacyKp > 0) return legacyKp.toFixed(1);
+      return "";
     }
 
     function getDisplayRating(m) {
@@ -3431,13 +3764,117 @@
       return getWorldRatingValue(m);
     }
 
+    function getMovieVotesList(movieId) {
+      return movieVotes.filter(v => v.movie_id === movieId);
+    }
+
+    function getMyMovieVoteRow(movieId) {
+      if (!currentUser) return null;
+      return movieVotes.find(v => v.movie_id === movieId && v.user_id === currentUser.id) || null;
+    }
+
+    function spawnVoteBurstAnimation(anchorEl, text) {
+      if (!anchorEl) return;
+      const rect = anchorEl.getBoundingClientRect();
+      const fx = document.createElement("div");
+      fx.className = "vote-burst-fx";
+      fx.textContent = text;
+      fx.style.left = (rect.left + rect.width / 2) + "px";
+      fx.style.top = (rect.top + 4) + "px";
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 920);
+    }
+
+    async function toggleMovieVote(event, movieId) {
+      const anchorEl = event ? event.currentTarget : null;
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+      if (!currentUser) {
+        showToast("Войдите в аккаунт, чтобы проголосовать за фильм");
+        openAuthModal();
+        return;
+      }
+      if (voteInFlight.has(movieId)) return;
+      voteInFlight.add(movieId);
+
+      const existing = getMyMovieVoteRow(movieId);
+      const snapshot = movieVotes.map(v => ({ ...v }));
+      const displayName = getCurrentDisplayName() || "Участник";
+
+      if (existing) {
+        // Remove vote (1 vote max per user per movie — click again removes)
+        movieVotes = movieVotes.filter(v => v.id !== existing.id);
+        renderAll();
+        try {
+          if (!String(existing.id).startsWith("temp_mv_")) {
+            const { error } = await supabaseClient
+              .from(MOVIE_VOTES_TABLE)
+              .delete()
+              .eq("id", existing.id);
+            if (error) throw error;
+          }
+          showToast("Ваш голос снят");
+        } catch (err) {
+          movieVotes = snapshot;
+          renderAll();
+          showToast(formatSupabaseError(err), true);
+        } finally {
+          voteInFlight.delete(movieId);
+        }
+        return;
+      }
+
+      // Add 1 vote with burst animation
+      spawnVoteBurstAnimation(anchorEl, "+1 🔥");
+      const tempId = "temp_mv_" + Date.now();
+      movieVotes.push({
+        id: tempId,
+        movie_id: movieId,
+        user_id: currentUser.id,
+        member_name: displayName,
+        created_at: new Date().toISOString()
+      });
+      renderAll();
+
+      try {
+        const { data, error } = await supabaseClient
+          .from(MOVIE_VOTES_TABLE)
+          .insert([{
+            movie_id: movieId,
+            user_id: currentUser.id,
+            member_name: displayName
+          }])
+          .select("id, movie_id, user_id, member_name, created_at")
+          .single();
+        if (error) throw error;
+        movieVotes = movieVotes.filter(v => v.id !== tempId && v.id !== data.id);
+        movieVotes.push(data);
+        renderAll();
+      } catch (err) {
+        movieVotes = snapshot;
+        renderAll();
+        if (String(err && err.code) === "23505") {
+          showToast("Вы уже проголосовали за этот фильм");
+          await loadSocialDataFromSupabase();
+          renderAll();
+        } else {
+          showToast(formatSupabaseError(err), true);
+        }
+      } finally {
+        voteInFlight.delete(movieId);
+      }
+    }
+
     function getMyMovieRatingRow(movieId) {
       if (!currentUser) return null;
       const byUid = movieRatings.find(r => r.movie_id === movieId && r.user_id && r.user_id === currentUser.id);
       if (byUid) return byUid;
-      const myName = getCurrentDisplayName().toLowerCase();
-      if (!myName) return null;
-      return movieRatings.find(r => r.movie_id === movieId && !r.user_id && (r.member_name || "").trim().toLowerCase() === myName) || null;
+      const myNames = getNamesMatchingCanonical(getCurrentDisplayName());
+      if (!myNames.size) return null;
+      return movieRatings.find(r => r.movie_id === movieId && !r.user_id && myNames.has((r.member_name || "").trim().toLowerCase())) || null;
     }
 
     function isWatchedByMe(movieId) {
@@ -3540,7 +3977,7 @@
       const nextWatched = !currentlyWatched;
       const nextScore = nextWatched ? (existing && existing.score ? Number(existing.score) : null) : null;
       await upsertMyMovieReaction(movieId, { score: nextScore, watched: nextWatched });
-      showToast(nextWatched ? "Отмечено: «Я смотрел»" : "Отметка «Я смотрел» снята");
+      showToast(nextWatched ? "Личная отметка: «Я смотрел»" : "Личная отметка «Я смотрел» снята");
     }
 
     async function setMyMovieScore(movieId, scoreValue) {
@@ -3553,7 +3990,7 @@
       const currentScore = existing && existing.score !== null ? Number(existing.score) : null;
       const nextScore = (scoreValue === null || currentScore === Number(scoreValue)) ? null : Number(scoreValue);
       await upsertMyMovieReaction(movieId, { score: nextScore, watched: true });
-      showToast(nextScore !== null ? `Ваша оценка: ${nextScore}/10` : "Оценка сброшена (отметка просмотра сохранена)");
+      showToast(nextScore !== null ? `Ваша клубная оценка: ${nextScore}/10` : "Оценка сброшена (отметка просмотра сохранена)");
     }
 
     function renderRatingBadge(rating, count = 0) {
@@ -3565,7 +4002,7 @@
         else if (num >= 7.0) cls = "emerald";
       }
       const cntHtml = count > 0 ? `<span class="rating-cnt">(${count})</span>` : "";
-      return `<span class="rating-badge ${cls}" title="Клубный рейтинг">★ ${escapeHtml(rating)}${cntHtml}</span>`;
+      return `<span class="rating-badge ${cls}" title="Клубный рейтинг друзей">★ ${escapeHtml(rating)}${cntHtml}</span>`;
     }
 
     function renderDualRatingStack(m) {
@@ -3576,7 +4013,7 @@
         badges.push(renderRatingBadge(club.text, club.count));
       }
       if (world) {
-        badges.push(`<span class="rating-badge world-pill" title="Внешний рейтинг (IMDb / КП)">🌍 ${escapeHtml(world)}</span>`);
+        badges.push(`<span class="rating-badge world-pill" title="Внешний рейтинг (Кинопоиск / IMDb)">🌍 ${escapeHtml(world)}</span>`);
       }
       if (!badges.length && m.hype_score) {
         badges.push(`<span class="rating-badge hype" title="Ожидания компании">🔥 ${escapeHtml(m.hype_score)}/10</span>`);
@@ -3591,9 +4028,17 @@
       const dualBadges = renderDualRatingStack(m);
       const stats = getClubRatingStats(m.id);
       const watchedMe = isWatchedByMe(m.id);
+      const votesList = getMovieVotesList(m.id);
+      const votedMe = Boolean(getMyMovieVoteRow(m.id));
+      const votersNames = votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник");
+      const voteTitle = votedMe
+        ? `Вы проголосовали (нажмите, чтобы снять)${votersNames.length ? " • " + votersNames.join(", ") : ""}`
+        : `Проголосовать за фильм (1 голос)${votersNames.length ? " • " + votersNames.join(", ") : ""}`;
+      const suggestedLabel = resolveCanonicalMemberName(m.suggested_by, null);
+
       const eyeIcon = watchedMe
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
       const fallbackHtml = `
         <div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; ${hasPoster ? "display:none;" : ""}">
@@ -3611,9 +4056,9 @@
             ${imgHtml}
             ${fallbackHtml}
             ${dualBadges}
-            <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (нажмите, чтобы снять)" : "Отметить «Я смотрел»"}" aria-label="Я смотрел">${eyeIcon}</button>
-            ${stats.watchedCount > 0 ? `<span class="watched-count-pill" title="Отметили «Я смотрел»">👁 ${stats.watchedCount}</span>` : ""}
-            ${m.suggested_by ? `<span class="suggested-tag">${escapeHtml(m.suggested_by)}</span>` : ""}
+            <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (личная отметка — нажмите, чтобы снять)" : "Личная отметка «Я смотрел»"}" aria-label="Я смотрел">${eyeIcon}${stats.watchedCount > 0 ? `<span>${stats.watchedCount}</span>` : ""}</button>
+            <button type="button" class="vote-quick-btn ${votedMe ? "is-voted" : ""}" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')" title="${escapeHtml(voteTitle)}" aria-label="Голосовать за фильм">🔥<span>${votesList.length}</span></button>
+            ${suggestedLabel ? `<span class="suggested-tag">${escapeHtml(suggestedLabel)}</span>` : ""}
           </div>
           <div class="card-caption">
             <div class="card-title">${escapeHtml(m.title)}</div>
@@ -3622,7 +4067,6 @@
         </article>
       `;
     }
-
     function getActivePoll() {
       return activePolls.find(p => p && p.is_active) || null;
     }
@@ -3919,7 +4363,9 @@
        ========================================================================== */
     function sortMovieList(list, mode) {
       const copy = [...list];
-      if (mode === "rating") {
+      if (mode === "votes") {
+        copy.sort((a, b) => getMovieVotesList(b.id).length - getMovieVotesList(a.id).length);
+      } else if (mode === "rating") {
         copy.sort((a, b) => (parseRatingValue(getDisplayRating(b)) || 0) - (parseRatingValue(getDisplayRating(a)) || 0));
       } else if (mode === "hype") {
         copy.sort((a, b) => (Number(b.hype_score) || 0) - (Number(a.hype_score) || 0));
@@ -3948,12 +4394,13 @@
       `).join("");
 
       const sortMode = document.getElementById("proposals-sort")?.value || "newest";
+      const matchNames = proposalsFriendFilter === "Все" ? null : getNamesMatchingCanonical(proposalsFriendFilter);
       const filtered = sortMovieList(
         movies.filter(m => {
           const statusOk = proposalsStatusFilter === "all"
             ? (m.status === "planned" || m.status === "suggested")
             : m.status === proposalsStatusFilter;
-          const friendOk = proposalsFriendFilter === "Все" || (m.suggested_by || "").trim() === proposalsFriendFilter;
+          const friendOk = !matchNames || matchNames.has((m.suggested_by || "").trim().toLowerCase());
           return statusOk && friendOk;
         }),
         sortMode
@@ -3974,8 +4421,9 @@
       `).join("");
 
       const sortMode = document.getElementById("watched-sort")?.value || "newest";
+      const matchNames = watchedFriendFilter === "Все" ? null : getNamesMatchingCanonical(watchedFriendFilter);
       const filtered = sortMovieList(
-        movies.filter(m => m.status === "watched" && (watchedFriendFilter === "Все" || (m.suggested_by || "").trim() === watchedFriendFilter)),
+        movies.filter(m => m.status === "watched" && (!matchNames || matchNames.has((m.suggested_by || "").trim().toLowerCase()))),
         sortMode
       );
 
@@ -3984,7 +4432,6 @@
         ? filtered.map(m => renderPosterCardHtml(m)).join("")
         : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--text-muted);">Пока нет просмотренных фильмов для выбранного фильтра.</div>`;
     }
-
     function renderRatingView() {
       const publicMovies = movies.filter(m => m.status !== "pending");
       const ranked = [...publicMovies].sort((a, b) => {
@@ -4049,66 +4496,85 @@
         `;
       }).join("");
 
-      const friendsSet = new Set(getAllFriends().map(f => f.toLowerCase()));
-      const friends = [...getAllFriends()];
-      profilesList.forEach(p => {
-        const nm = (p.display_name || "").trim();
-        if (nm && !friendsSet.has(nm.toLowerCase())) {
-          friendsSet.add(nm.toLowerCase());
-          friends.push(nm);
-        }
-      });
-      movieRatings.forEach(r => {
-        const nm = (getProfileNameByUserId(r.user_id) || r.member_name || "").trim();
-        if (nm && !friendsSet.has(nm.toLowerCase())) {
-          friendsSet.add(nm.toLowerCase());
-          friends.push(nm);
-        }
-      });
+        const unifiedMembers = [];
+        const seenKeys = new Set();
 
-      document.getElementById("friends-stats-grid").innerHTML = friends.map(name => {
-        const lower = name.toLowerCase();
-        const byFriend = publicMovies.filter(m => (m.suggested_by || "").trim().toLowerCase() === lower);
-        const friendRatings = movieRatings.filter(r => {
-          const rName = (getProfileNameByUserId(r.user_id) || r.member_name || "").trim().toLowerCase();
-          return rName === lower;
+        // 1. Зарегистрированные профили (объединяют все свои aliases)
+        const regPool = [...profilesList];
+        if (currentProfile && !regPool.some(p => p.id === currentProfile.id)) regPool.push(currentProfile);
+        regPool.forEach(p => {
+          const nm = (p.display_name || "").trim();
+          if (!nm) return;
+          const allNames = getProfileAllNames(p);
+          allNames.forEach(a => seenKeys.add(a.toLowerCase()));
+          unifiedMembers.push({
+            name: nm,
+            profileId: p.id,
+            isRegistered: true,
+            role: p.role || "user",
+            matchSet: new Set(allNames.map(a => a.toLowerCase()))
+          });
         });
-        const personalWatchedCount = friendRatings.filter(r => r.watched || (r.score !== null && Number(r.score) > 0)).length;
-        const watchedCount = personalWatchedCount > 0 ? personalWatchedCount : byFriend.filter(m => m.status === "watched").length;
-        const personalScores = friendRatings.map(r => Number(r.score)).filter(n => !isNaN(n) && n > 0);
-        const fallbackScores = byFriend.map(m => parseRatingValue(getDisplayRating(m))).filter(n => !isNaN(n) && n > 0);
-        const scoresToUse = personalScores.length ? personalScores : fallbackScores;
-        const avg = scoresToUse.length ? (scoresToUse.reduce((a, b) => a + b, 0) / scoresToUse.length).toFixed(1) : "—";
-        const initial = name.charAt(0).toUpperCase();
 
-        return `
-          <div class="friend-stat-card">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div class="friend-avatar">${escapeHtml(initial)}</div>
-              <div>
-                <div style="font-size:16px; font-weight:700; color:#fff;">${escapeHtml(name)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${personalScores.length ? `Оценок: ${personalScores.length}` : "Участник клуба"}</div>
+        // 2. Ещё не зарегистрированные участники (только те, кто не привязан ни к одному профилю)
+        const legacyPool = [...CORE_FRIENDS, ...customFriends, ...movies.map(m => m.suggested_by)];
+        legacyPool.forEach(raw => {
+          const clean = String(raw || "").trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (seenKeys.has(key)) return;
+          seenKeys.add(key);
+          unifiedMembers.push({
+            name: clean,
+            profileId: null,
+            isRegistered: false,
+            role: "legacy",
+            matchSet: new Set([key])
+          });
+        });
+
+        document.getElementById("friends-stats-grid").innerHTML = unifiedMembers.map(member => {
+          const byFriend = publicMovies.filter(m => member.matchSet.has((m.suggested_by || "").trim().toLowerCase()));
+          const friendRatings = movieRatings.filter(r => {
+            if (member.profileId && r.user_id && r.user_id === member.profileId) return true;
+            const rName = (r.member_name || "").trim().toLowerCase();
+            return !r.user_id && member.matchSet.has(rName);
+          });
+          const watchedCount = friendRatings.filter(r => r.watched || (r.score !== null && Number(r.score) > 0)).length;
+          const personalScores = friendRatings.map(r => Number(r.score)).filter(n => !isNaN(n) && n > 0);
+          const avg = personalScores.length ? (personalScores.reduce((a, b) => a + b, 0) / personalScores.length).toFixed(1) : "—";
+          const initial = member.name.charAt(0).toUpperCase();
+          const subtitle = member.isRegistered
+            ? (personalScores.length ? `Оценок: ${personalScores.length}` : (member.role === "admin" ? "Администратор" : "Участник клуба"))
+            : "Ещё не зарегистрирован";
+
+          return `
+            <div class="friend-stat-card" style="${!member.isRegistered ? "opacity:0.78;" : ""}">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="friend-avatar" style="${!member.isRegistered ? "background:linear-gradient(135deg,#334155,#64748b); box-shadow:none;" : ""}">${escapeHtml(initial)}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:16px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(member.name)}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(subtitle)}</div>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; padding-top:8px; border-top:1px solid rgba(165,212,255,0.1);">
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:#fff;">${byFriend.length}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Предложил</div>
+                </div>
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:#6ee7b7;">${watchedCount}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Смотрел</div>
+                </div>
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:#fde047;">${avg}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Ср. балл</div>
+                </div>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; padding-top:8px; border-top:1px solid rgba(165,212,255,0.1);">
-              <div>
-                <div style="font-size:16px; font-weight:800; color:#fff;">${byFriend.length}</div>
-                <div style="font-size:11px; color:var(--text-muted);">Предложил</div>
-              </div>
-              <div>
-                <div style="font-size:16px; font-weight:800; color:#6ee7b7;">${watchedCount}</div>
-                <div style="font-size:11px; color:var(--text-muted);">Смотрел</div>
-              </div>
-              <div>
-                <div style="font-size:16px; font-weight:800; color:#fde047;">${avg}</div>
-                <div style="font-size:11px; color:var(--text-muted);">Ср. балл</div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
+          `;
+        }).join("");
+      }
     /* ==========================================================================
        7. LIVE SEARCH OVERLAY
        ========================================================================== */
@@ -4238,14 +4704,21 @@
       const myWatched = Boolean(myRow && (myRow.watched || (myRow.score !== null && Number(myRow.score) > 0)));
       const myScore = myRow && myRow.score !== null && Number(myRow.score) > 0 ? Number(myRow.score) : null;
       const stats = getClubRatingStats(m.id);
+      const votesList = getMovieVotesList(m.id);
+      const votedMe = Boolean(getMyMovieVoteRow(m.id));
+      const votersNames = votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник");
+
       const rows = getMovieRatingsList(m.id)
         .filter(r => r.watched || (r.score !== null && Number(r.score) > 0))
         .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
 
       const myControlsHtml = currentUser ? `
         <div class="detail-social-head">
-          <div style="font-size:13px; font-weight:700; color:#e0f2fe;">Моя отметка и оценка</div>
+          <div style="font-size:13px; font-weight:700; color:#e0f2fe;">Мои реакции и оценка</div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="chip ${votedMe ? "active" : ""}" style="height:31px; font-size:12px; ${votedMe ? "background:linear-gradient(135deg,#f59e0b,#ea580c); border-color:#fde68a;" : ""}" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')">
+              🔥 ${votedMe ? `Голос отдан (${votesList.length})` : `Голосовать (${votesList.length})`}
+            </button>
             <button type="button" class="chip ${myWatched ? "active" : ""}" style="height:31px; font-size:12px;" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')">
               ${myWatched ? "✓ Я смотрел" : "👁 Я смотрел"}
             </button>
@@ -4260,10 +4733,16 @@
         </div>
       ` : `
         <div class="detail-social-head">
-          <span style="font-size:13px; color:var(--text-secondary);">Войдите в клуб, чтобы поставить оценку (1–10) или отметить просмотр.</span>
+          <span style="font-size:13px; color:var(--text-secondary);">Войдите в клуб, чтобы голосовать 🔥, ставить оценки (1–10) или отметить просмотр.</span>
           <button type="button" class="btn-primary btn-sm" onclick="openAuthModal()">Войти</button>
         </div>
       `;
+
+      const votersInfoHtml = votersNames.length ? `
+        <div style="font-size:12px; color:#fde68a; background:rgba(245,158,11,0.08); border:1px solid rgba(251,191,36,0.22); border-radius:11px; padding:7px 11px;">
+          🔥 Проголосовали (${votersNames.length}): <strong>${escapeHtml(votersNames.join(", "))}</strong>
+        </div>
+      ` : "";
 
       const friendsListHtml = rows.length ? `
         <div style="border-top:1px solid rgba(165,212,255,0.12); padding-top:10px;">
@@ -4273,8 +4752,8 @@
           </div>
           <div class="friends-ratings-list">
             ${rows.map(r => {
-              const isMe = Boolean(currentUser && ((r.user_id && r.user_id === currentUser.id) || (!r.user_id && (r.member_name || "").trim().toLowerCase() === getCurrentDisplayName().toLowerCase())));
-              const name = getProfileNameByUserId(r.user_id) || r.member_name || "Участник";
+              const isMe = Boolean(currentUser && ((r.user_id && r.user_id === currentUser.id) || (!r.user_id && getNamesMatchingCanonical(getCurrentDisplayName()).has((r.member_name || "").trim().toLowerCase()))));
+              const name = resolveCanonicalMemberName(r.member_name, r.user_id) || "Участник";
               const sc = r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0 ? Number(r.score) : null;
               let pillHtml = `<span class="friend-score-pill watched-only">✓ Смотрел</span>`;
               if (sc !== null) {
@@ -4295,11 +4774,11 @@
         </div>
       ` : `
         <div style="border-top:1px solid rgba(165,212,255,0.1); padding-top:8px; font-size:12.5px; color:var(--text-muted);">
-          Друзья пока не оценили этот фильм — будьте первым!
+          Клубных оценок пока нет — поставьте оценку первым!
         </div>
       `;
 
-      return `<div class="detail-social-box">${myControlsHtml}${friendsListHtml}</div>`;
+      return `<div class="detail-social-box">${myControlsHtml}${votersInfoHtml}${friendsListHtml}</div>`;
     }
 
     function renderDetailViewMode(m) {
@@ -4310,19 +4789,22 @@
       const club = getEffectiveClubRating(m);
       const world = getWorldRatingValue(m);
       const stats = getClubRatingStats(m.id);
+      const votesCount = getMovieVotesList(m.id).length;
+      const suggestedLabel = resolveCanonicalMemberName(m.suggested_by, null);
 
       const posterHtml = hasPoster
         ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
            <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div></div>`
         : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div><div class="poster-fallback-genre">${escapeHtml(formatGenresCompact(m, 2))}</div></div>`;
 
-      const isWatched = m.status === "watched";
+      const isWatchedClub = m.status === "watched";
+      const isOnHero = m.status === "watching";
       const ratingsHtml = [
-        club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
-        world ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 Мир: ${escapeHtml(world)}</span>` : "",
+        club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)} (${club.count})</span>` : "",
+        world ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 КП / Мир: ${escapeHtml(world)}</span>` : "",
         m.imdb_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)}</span>` : "",
         m.kp_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">КП ${escapeHtml(m.kp_rating)}</span>` : "",
-        m.hype_score ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Ожидания: ${escapeHtml(m.hype_score)}/10</span>` : "",
+        votesCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Голосов: ${votesCount}</span>` : "",
         stats.watchedCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#a7f3d0;">👁 Смотрели: ${stats.watchedCount}</span>` : ""
       ].filter(Boolean).join("");
 
@@ -4331,7 +4813,7 @@
           <div class="detail-poster">${posterHtml}</div>
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div>
-              <div class="eyebrow" style="margin-bottom:6px;">${m.suggested_by ? `ПРЕДЛОЖИЛ: ${escapeHtml(m.suggested_by)}` : "КАТАЛОГ КИНОКЛУБА"}</div>
+              <div class="eyebrow" style="margin-bottom:6px;">${suggestedLabel ? `ПРЕДЛОЖИЛ: ${escapeHtml(suggestedLabel)}` : "КАТАЛОГ КИНОКЛУБА"}</div>
               <h3 style="font-size:26px; font-weight:700; color:#fff; line-height:1.2;">${escapeHtml(m.title)}</h3>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--text-secondary);">
                 ${m.year ? `<span>${escapeHtml(m.year)}</span>` : ""}
@@ -4350,15 +4832,20 @@
             ${renderDetailSocialSection(m)}
 
             ${isAdmin() ? `
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="chip ${isWatched ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeJsAttr(m.id)}')">
-                ${isWatched ? "✓ Просмотрено клубом (вернуть в планы)" : "◷ Отметить просмотренным клубом"}
-              </button>
-              ${m.status !== "watching" ? `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching', true)">▶ На афишу</button>` : `<button type="button" class="chip active" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned', true)">▶ Убрать с афиши</button>`}
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:10px;">
-              <button type="button" class="btn-primary" onclick="renderDetailEditMode('${escapeJsAttr(m.id)}')">✎ Редактировать</button>
-              <button type="button" class="btn-danger" id="detail-delete-btn" onclick="handleDeleteClick('${escapeJsAttr(m.id)}')">Удалить</button>
+            <div class="admin-status-box">
+              <div class="admin-status-title">Управление фильмом (только админ)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${isOnHero
+                  ? `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned', true)">✕ Убрать с афиши (в планы)</button>`
+                  : `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching', true)">▶ Вынести на афишу</button>`}
+                <button type="button" class="chip ${isWatchedClub ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeJsAttr(m.id)}')">
+                  ${isWatchedClub ? "↩ Вернуть из архива в планы" : "✓ Перенести в архив «Просмотрено»"}
+                </button>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary btn-sm" onclick="renderDetailEditMode('${escapeJsAttr(m.id)}')">✎ Редактировать</button>
+                <button type="button" class="btn-danger btn-sm" id="detail-delete-btn" onclick="handleDeleteClick('${escapeJsAttr(m.id)}')">Удалить фильм</button>
+              </div>
             </div>
             ` : ""}
           </div>
@@ -4444,7 +4931,7 @@
 
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label">Клубный рейтинг</label>
+                <label class="form-label">Заметка / старый рейтинг (клубный считается авто)</label>
                 <input type="text" id="ed-rating" class="form-input" value="${escapeHtml(m.rating || "")}" placeholder="8.5" />
               </div>
               <div class="form-grid" style="gap:8px;">
@@ -4841,6 +5328,42 @@
       }
     }
 
+    async function adminAddProfileAlias(profileId) {
+      if (!isAdmin() || !supabaseClient) return;
+      const sel = document.getElementById(`adm-alias-sel-${profileId}`);
+      const alias = sel ? sel.value.trim() : "";
+      if (!alias) return;
+      const profile = profilesList.find(p => p.id === profileId);
+      if (!profile) return;
+      const nextAliases = Array.isArray(profile.aliases) ? [...profile.aliases] : [];
+      if (!nextAliases.some(a => a.toLowerCase() === alias.toLowerCase())) nextAliases.push(alias);
+      try {
+        const { error } = await supabaseClient.from(PROFILES_TABLE).update({ aliases: nextAliases }).eq("id", profileId);
+        if (error) throw error;
+        await loadSocialDataFromSupabase();
+        renderAll();
+        showToast(`Имя «${alias}» привязано к профилю ${profile.display_name}`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    async function adminRemoveProfileAlias(profileId, alias) {
+      if (!isAdmin() || !supabaseClient) return;
+      const profile = profilesList.find(p => p.id === profileId);
+      if (!profile) return;
+      const nextAliases = (Array.isArray(profile.aliases) ? profile.aliases : []).filter(a => a.toLowerCase() !== alias.toLowerCase());
+      try {
+        const { error } = await supabaseClient.from(PROFILES_TABLE).update({ aliases: nextAliases }).eq("id", profileId);
+        if (error) throw error;
+        await loadSocialDataFromSupabase();
+        renderAll();
+        showToast(`Связь «${alias}» удалена`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
     function downloadJsonBackup() {
       const payload = {
         exported_at: new Date().toISOString(),
@@ -4848,6 +5371,7 @@
         movies,
         profiles: profilesList,
         movie_ratings: movieRatings,
+        movie_votes: movieVotes,
         polls: activePolls,
         poll_votes: pollVotes
       };
@@ -5023,22 +5547,40 @@
           </div>` : ""}
         `;
       } else if (adminActiveTab === "profiles") {
+        const unclaimed = getUnclaimedLegacyNames();
         box.innerHTML = `
           <div class="settings-section">
             <div class="settings-section-title">Зарегистрированные профили (${profilesList.length})</div>
-            <div class="settings-section-sub">Управляйте правами участников. Роль admin даёт доступ к модерации, афише и редактированию всех фильмов.</div>
+            <div class="settings-section-sub">Управляйте ролями и привязывайте старые имена из базы (aliases), чтобы профили друзей не задваивались после регистрации или смены ника.</div>
             <div class="rank-list" style="margin-bottom:0;">
               ${profilesList.length ? profilesList.map(p => {
                 const isSelf = currentUser && p.id === currentUser.id;
                 const isAdm = p.role === "admin";
+                const aliases = Array.isArray(p.aliases) ? p.aliases : [];
                 return `
-                  <div class="rank-row" style="cursor:default;">
-                    <div class="friend-avatar" style="width:36px; height:36px; font-size:14px;">${escapeHtml((p.display_name || "U").charAt(0).toUpperCase())}</div>
-                    <div style="flex:1; min-width:0;">
-                      <div style="font-size:15px; font-weight:700; color:#fff;">${escapeHtml(p.display_name || "Без имени")}${isSelf ? " (Вы)" : ""}</div>
-                      <div style="font-size:12px; color:var(--text-secondary);">Роль: <strong>${escapeHtml(p.role)}</strong></div>
+                  <div class="rank-row" style="cursor:default; flex-direction:column; align-items:stretch; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                      <div class="friend-avatar" style="width:36px; height:36px; font-size:14px;">${escapeHtml((p.display_name || "U").charAt(0).toUpperCase())}</div>
+                      <div style="flex:1; min-width:0;">
+                        <div style="font-size:15px; font-weight:700; color:#fff;">${escapeHtml(p.display_name || "Без имени")}${isSelf ? " (Вы)" : ""}</div>
+                        <div style="font-size:12px; color:var(--text-secondary);">Роль: <strong>${escapeHtml(p.role)}</strong></div>
+                      </div>
+                      ${!isSelf ? `<button type="button" class="btn-ghost btn-sm" onclick="adminToggleUserRole('${escapeJsAttr(p.id)}', '${isAdm ? "user" : "admin"}')">${isAdm ? "Снять админа" : "Сделать админом"}</button>` : `<span class="genre-chip-readonly">Владелец</span>`}
                     </div>
-                    ${!isSelf ? `<button type="button" class="btn-ghost btn-sm" onclick="adminToggleUserRole('${escapeJsAttr(p.id)}', '${isAdm ? "user" : "admin"}')">${isAdm ? "Снять админа" : "Сделать админом"}</button>` : `<span class="genre-chip-readonly">Владелец</span>`}
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid rgba(165,212,255,0.1);">
+                      <div class="alias-chips-row" style="margin-top:0;">
+                        <span style="font-size:11.5px; color:var(--text-muted);">Привязанные имена:</span>
+                        ${aliases.length ? aliases.map(a => `<span class="alias-chip">${escapeHtml(a)} <button type="button" onclick="adminRemoveProfileAlias('${escapeJsAttr(p.id)}', '${escapeJsAttr(a)}')" title="Отвязать">×</button></span>`).join("") : `<span style="font-size:11.5px; color:var(--text-muted);">нет</span>`}
+                      </div>
+                      ${unclaimed.length ? `
+                      <div style="display:flex; gap:6px; align-items:center;">
+                        <select id="adm-alias-sel-${escapeHtml(p.id)}" class="sort-select" style="height:31px; font-size:12px;">
+                          <option value="">+ Привязать имя...</option>
+                          ${unclaimed.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("")}
+                        </select>
+                        <button type="button" class="btn-ghost btn-sm" style="height:31px;" onclick="adminAddProfileAlias('${escapeJsAttr(p.id)}')">Связать</button>
+                      </div>` : ""}
+                    </div>
                   </div>
                 `;
               }).join("") : `<div style="color:var(--text-muted); font-size:13.5px;">Профили ещё не загружены.</div>`}
