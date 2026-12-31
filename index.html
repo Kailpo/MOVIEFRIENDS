@@ -824,86 +824,37 @@
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .rating-badge,
-    .badge-pill.rating-pill {
-      backdrop-filter: blur(12px) saturate(145%);
-      -webkit-backdrop-filter: blur(12px) saturate(145%);
-      overflow: hidden;
-      letter-spacing: 0.01em;
-    }
-    .badge-pill.rating-pill { position: relative; }
-    .rating-badge::before,
-    .badge-pill.rating-pill::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 46% 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-    }
-    .rating-badge.rating-red,
-    .badge-pill.rating-pill.rating-red {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.88) 0%, rgba(220, 38, 38, 0.84) 55%, rgba(153, 27, 27, 0.9) 100%);
-      border: 1px solid rgba(253, 164, 175, 0.6);
-      color: #fff1f2;
-      text-shadow: 0 1px 4px rgba(69, 10, 10, 0.55);
-      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.42), 0 0 16px rgba(244, 63, 94, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-    .rating-badge.rating-gray,
-    .badge-pill.rating-pill.rating-gray {
-      background: linear-gradient(135deg, rgba(241, 245, 249, 0.86) 0%, rgba(203, 213, 225, 0.78) 55%, rgba(148, 163, 184, 0.82) 100%);
-      border: 1px solid rgba(248, 250, 252, 0.72);
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.45), 0 0 14px rgba(226, 232, 240, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-    .rating-badge.rating-green,
-    .badge-pill.rating-pill.rating-green {
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.9) 0%, rgba(16, 185, 129, 0.86) 55%, rgba(4, 120, 87, 0.9) 100%);
-      border: 1px solid rgba(167, 243, 208, 0.65);
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(2, 44, 34, 0.5);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.44), 0 0 18px rgba(52, 211, 153, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.44);
-    }
-    .rating-badge.rating-purple,
-    .badge-pill.rating-pill.rating-purple {
-      background: linear-gradient(135deg, rgba(216, 180, 254, 0.92) 0%, rgba(147, 51, 234, 0.88) 52%, rgba(91, 33, 182, 0.92) 100%);
-      border: 1px solid rgba(233, 213, 255, 0.72);
-      color: #faf5ff;
-      text-shadow: 0 1px 6px rgba(46, 16, 101, 0.55);
-      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.5), 0 0 22px rgba(192, 132, 252, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-    .rating-badge.rating-gold,
-    .badge-pill.rating-pill.rating-gold {
-      background: linear-gradient(135deg, rgba(254, 240, 138, 0.96) 0%, rgba(250, 204, 21, 0.94) 48%, rgba(217, 119, 6, 0.95) 100%);
-      border: 1px solid rgba(254, 249, 195, 0.88);
-      color: #291502;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.58), 0 0 26px rgba(253, 224, 71, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-    .rating-badge.rating-gold::after,
-    .badge-pill.rating-pill.rating-gold::after {
-      content: "";
-      position: absolute;
-      top: -20%;
-      left: -65%;
-      width: 45%;
-      height: 140%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-      transform: skewX(-24deg);
-      animation: ratingGoldSheen 3.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes ratingGoldSheen {
-      0%, 62% { left: -65%; opacity: 0; }
-      74% { opacity: 1; }
-      100% { left: 135%; opacity: 0; }
-    }
-    .rating-badge.rating-neutral,
-    .badge-pill.rating-pill.rating-neutral {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #e2e8f0;
-    }
+    /* PATCH_V2_1_CORE_AUTH_ADMIN */
+    .rating-badge.gold { background: linear-gradient(135deg, #fde68a 0%, #d97706 100%); color: #1c1002; }
+    .rating-badge.emerald { background: #16a34a; color: #ffffff; }
+    .rating-badge.neutral { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; }
+    .rating-badge.hype { background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; backdrop-filter: blur(10px); }
+
+    /* v2: Auth button, Admin badge, Multi-genres, Hype scale, Admin panel */
+    .nav-item-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px; border-radius: 99px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; vertical-align: middle; }
+    .icon-circle-btn.auth-logged { border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.18); color: #a7f3d0; font-weight: 800; font-size: 14px; }
+    .icon-circle-btn.auth-admin { border-color: rgba(250, 204, 21, 0.72); background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+    .genre-picker-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+    .genre-chip { padding: 5px 11px; border-radius: var(--radius-pill); border: 1px solid rgba(160, 205, 255, 0.2); background: rgba(5, 12, 30, 0.7); color: var(--text-secondary); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .genre-chip:hover { border-color: rgba(125, 211, 252, 0.5); color: #fff; }
+    .genre-chip.active { background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(56, 189, 248, 0.85)); border-color: rgba(186, 230, 253, 0.6); color: #fff; }
+    .genre-chip-readonly { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(125, 211, 252, 0.28); color: #bae6fd; font-size: 12px; font-weight: 600; }
+    .hype-picker { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+    @media (max-width: 520px) { .hype-picker { grid-template-columns: repeat(5, 1fr); } }
+    .hype-btn { height: 34px; border-radius: 10px; border: 1px solid rgba(160, 205, 255, 0.2); background: rgba(5, 12, 30, 0.75); color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+    .hype-btn:hover { border-color: rgba(251, 191, 36, 0.6); color: #fff; }
+    .hype-btn.active { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: #fde68a; color: #fff; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.38); }
+    .suggest-comment-box { padding: 12px 14px; border-radius: 14px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(125, 211, 252, 0.24); font-size: 13.5px; color: #e0f2fe; line-height: 1.5; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .admin-card { padding: 18px; border-radius: 20px; background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 12px; }
+    .admin-card-top { display: flex; gap: 14px; align-items: flex-start; }
+    .admin-mini-poster { position: relative; width: 64px; aspect-ratio: 2 / 3.06; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #08132c; border: 1px solid rgba(165, 212, 255, 0.2); }
+    .admin-mini-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .admin-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .admin-stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .admin-stat-tile { padding: 14px 16px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+    .hero-empty-card { max-width: 440px; margin: 135px auto 0; padding: 28px 24px; border-radius: 24px; background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); text-align: center; }
+    .btn-sm { height: 34px; padding: 0 13px; font-size: 12.5px; }
 
     .suggested-tag {
       position: absolute;
@@ -1693,12 +1644,13 @@
         </div>
       </button>
 
-      <!-- Center: Restored 4 Lowercase Navigation Links -->
+      <!-- Center: Navigation Links + Admin tab for admins -->
       <nav class="nav-links" aria-label="Основная навигация">
         <button class="nav-item active" data-view="home" onclick="switchView('home')">главная</button>
         <button class="nav-item" data-view="proposals" onclick="switchView('proposals')">предложения</button>
         <button class="nav-item" data-view="watched" onclick="switchView('watched')">просмотрено</button>
         <button class="nav-item" data-view="rating" onclick="switchView('rating')">рейтинг</button>
+        <button class="nav-item" id="nav-admin-btn" data-view="admin" style="display:none;" onclick="switchView('admin')">админка<span class="nav-item-badge" id="nav-admin-badge" style="display:none;">0</span></button>
       </nav>
 
       <!-- Right: Search Icon, Settings Gear Icon, "предложить" Pill -->
@@ -1714,7 +1666,10 @@
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
         </button>
-        <button class="cta-pill" onclick="openProposeModal('db')">предложить</button>
+        <button class="icon-circle-btn" id="header-auth-btn" onclick="openAuthModal()" aria-label="Профиль и вход" title="Профиль / Вход">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="cta-pill" onclick="openProposeModal()">предложить</button>
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Меню">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -1739,6 +1694,8 @@
     <button class="mobile-nav-btn" data-view="proposals" onclick="switchView('proposals'); toggleMobileMenu(false)">предложения</button>
     <button class="mobile-nav-btn" data-view="watched" onclick="switchView('watched'); toggleMobileMenu(false)">просмотрено</button>
     <button class="mobile-nav-btn" data-view="rating" onclick="switchView('rating'); toggleMobileMenu(false)">рейтинг</button>
+    <button class="mobile-nav-btn" id="mobile-nav-admin-btn" data-view="admin" style="display:none;" onclick="switchView('admin'); toggleMobileMenu(false)">админка</button>
+    <button class="mobile-nav-btn" onclick="openAuthModal(); toggleMobileMenu(false)" id="mobile-auth-btn">профиль / вход</button>
   </div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
@@ -1776,21 +1733,28 @@
       <div id="shelves-container"></div>
     </section>
 
-    <!-- ========== VIEW 2: ПРЕДЛОЖЕНИЯ (PLANNED) ========== -->
+    <!-- ========== VIEW 2: ПРЕДЛОЖЕНИЯ (PLANNED & SUGGESTED) ========== -->
     <section id="view-proposals" class="view-section">
       <div class="page-header">
         <div>
-          <div class="eyebrow"><span class="pulse-dot"></span> В ПЛАНАХ К ПРОСМОТРУ</div>
+          <div class="eyebrow"><span class="pulse-dot"></span> В ПЛАНАХ И ПРЕДЛОЖЕННЫЕ</div>
           <h2 class="page-title">Предложения</h2>
-          <p class="page-subtitle">Фильмы, которые друзья предложили посмотреть на ближайших сеансах.</p>
+          <p class="page-subtitle">Фильмы в планах к просмотру и одобренные заявки друзей для будущих голосований.</p>
         </div>
-        <button class="btn-primary" onclick="openProposeModal('db', 'planned')">+ Добавить фильм</button>
+        <button class="btn-primary" onclick="openProposeModal('planned')">+ Предложить фильм</button>
+      </div>
+
+      <div class="modal-tabs" style="margin-bottom:18px;">
+        <button class="modal-tab-btn active" id="prop-status-planned" onclick="setProposalsStatusFilter('planned')">В планах</button>
+        <button class="modal-tab-btn" id="prop-status-suggested" onclick="setProposalsStatusFilter('suggested')">Предложенные</button>
+        <button class="modal-tab-btn" id="prop-status-all" onclick="setProposalsStatusFilter('all')">Все</button>
       </div>
 
       <div class="catalog-toolbar">
         <div class="filter-chips" id="proposals-friend-chips"></div>
         <select class="sort-select" id="proposals-sort" onchange="renderProposalsView()">
           <option value="newest">Сначала новые</option>
+          <option value="hype">По ожиданиям</option>
           <option value="rating">По рейтингу</option>
           <option value="title">По названию</option>
         </select>
@@ -1807,7 +1771,7 @@
           <h2 class="page-title">Просмотрено</h2>
           <p class="page-subtitle">История всех фильмов, которые мы уже успели посмотреть вместе.</p>
         </div>
-        <button class="btn-primary" onclick="openProposeModal('db', 'watched')">+ Добавить фильм</button>
+        <button class="btn-primary" onclick="openProposeModal('watched')">+ Добавить фильм</button>
       </div>
 
       <div class="catalog-toolbar">
@@ -1840,6 +1804,32 @@
       </div>
       <div class="friends-stats-grid" id="friends-stats-grid"></div>
     </section>
+
+    <!-- ========== VIEW 5: АДМИНКА (ONLY ADMIN) ========== -->
+    <section id="view-admin" class="view-section">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> КАБИНЕТ АДМИНИСТРАТОРА</div>
+          <h2 class="page-title">Админка клуба</h2>
+          <p class="page-subtitle">Модерация заявок, управление главной афишей, роли участников и JSON-бэкап.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-ghost" onclick="loadMoviesFromSupabase(true); loadProfilesForAdmin();">↻ Обновить</button>
+          <button class="btn-primary" onclick="openProposeModal('planned')">+ Добавить фильм</button>
+        </div>
+      </div>
+
+      <div class="admin-stat-strip" id="admin-stat-strip"></div>
+
+      <div class="modal-tabs" style="margin-bottom:22px;">
+        <button class="modal-tab-btn active" id="admtab-moderation" onclick="setAdminTab('moderation')">Модерация</button>
+        <button class="modal-tab-btn" id="admtab-hero" onclick="setAdminTab('hero')">Афиша (Смотрим)</button>
+        <button class="modal-tab-btn" id="admtab-profiles" onclick="setAdminTab('profiles')">Участники и роли</button>
+        <button class="modal-tab-btn" id="admtab-tools" onclick="setAdminTab('tools')">Бэкап и база</button>
+      </div>
+
+      <div id="admin-panel-content"></div>
+    </section>
   </main>
 
   <!-- ==================== MODAL 1: MOVIE DETAILS & INLINE EDIT ==================== -->
@@ -1862,59 +1852,72 @@
         <div class="eyebrow" style="margin-bottom:6px;">НОВЫЙ ФИЛЬМ В КЛУБ</div>
         <h3 style="font-size:22px; font-weight:700; margin-bottom:18px;">Предложить фильм</h3>
 
-        <div class="modal-tabs">
-          <button class="modal-tab-btn active" id="ptab-db" onclick="switchProposeTab('db')">Добавить на сайт</button>
-          <button class="modal-tab-btn" id="ptab-google" onclick="switchProposeTab('google')">Google Форма</button>
-        </div>
+        <p id="propose-mode-hint" style="font-size:13px; color:var(--text-secondary); margin:-10px 0 16px;">Заявка отправится на модерацию админу, а после одобрения появится в списке предложенных.</p>
 
-        <!-- TAB 1 (Default): Direct Add to Supabase -->
         <div id="propose-panel-db">
           <form id="add-movie-form" onsubmit="handleAddMovieSubmit(event)">
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label">Название *</label>
+                <label class="form-label">Название фильма *</label>
                 <input type="text" id="add-title" class="form-input" placeholder="Например: Интерстеллар" required />
               </div>
               <div class="form-field">
-                <label class="form-label">Год</label>
-                <input type="text" id="add-year" class="form-input" placeholder="2014" />
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label">Жанр</label>
-                <select id="add-genre-select" class="form-select" onchange="toggleCustomGenreInput('add')">
-                  <option value="Фантастика">Фантастика</option>
-                  <option value="Драма">Драма</option>
-                  <option value="Триллер">Триллер</option>
-                  <option value="Комедия">Комедия</option>
-                  <option value="Боевик">Боевик</option>
-                  <option value="Детектив">Детектив</option>
-                  <option value="Ужасы">Ужасы</option>
-                  <option value="Анимация">Анимация</option>
-                  <option value="__custom__">Свой жанр...</option>
-                </select>
-                <input type="text" id="add-genre-custom" class="form-input" style="display:none; margin-top:6px;" placeholder="Введите свой жанр..." />
-              </div>
-              <div class="form-field">
-                <label class="form-label">Рейтинг (например 8.5)</label>
-                <input type="text" id="add-rating" class="form-input" placeholder="8.5" />
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label">Кто предложил</label>
+                <label class="form-label">Кто предлагает</label>
                 <select id="add-friend-select" class="form-select" onchange="toggleNewFriendInput('add')"></select>
                 <input type="text" id="add-friend-new" class="form-input" style="display:none; margin-top:6px;" placeholder="Имя нового друга..." />
               </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Ожидания: насколько фильм зайдёт компании (1–10) — <strong id="add-hype-label" style="color:#fde68a;">7/10</strong></label>
+              <div class="hype-picker" id="add-hype-picker"></div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Комментарий — почему стоит посмотреть</label>
+              <textarea id="add-suggest-comment" class="form-textarea" style="min-height:66px;" placeholder="Вайб, актёры, динамика или почему именно нашей компании зайдёт..."></textarea>
+            </div>
+
+            <div class="form-grid">
               <div class="form-field">
-                <label class="form-label">Статус</label>
+                <label class="form-label">Год (опционально)</label>
+                <input type="text" id="add-year" class="form-input" placeholder="2014" />
+              </div>
+              <div class="form-field" id="add-admin-status-wrap" style="display:none;">
+                <label class="form-label">Статус (админ)</label>
                 <select id="add-status" class="form-select">
-                  <option value="planned">В планах (Предложения)</option>
-                  <option value="watched">Уже посмотрели</option>
+                  <option value="pending">На модерации</option>
+                  <option value="suggested">Предложенные</option>
+                  <option value="planned" selected>В планах к просмотру</option>
+                  <option value="watching">На афише (Смотрим)</option>
+                  <option value="watched">Просмотрено</option>
                 </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Жанры (можно выбрать несколько)</label>
+              <div class="genre-picker-wrap" id="add-genres-picker"></div>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="add-genre-custom-input" class="form-input" placeholder="Свой жанр (например: Нуар)..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomGenreTag('add');}" />
+                <button type="button" class="btn-ghost" style="flex-shrink:0;" onclick="addCustomGenreTag('add')">+ Тег</button>
+              </div>
+            </div>
+
+            <div id="add-admin-ratings-wrap" class="form-grid" style="display:none;">
+              <div class="form-field">
+                <label class="form-label">Клубный рейтинг</label>
+                <input type="text" id="add-rating" class="form-input" placeholder="8.5" />
+              </div>
+              <div class="form-grid" style="gap:8px;">
+                <div class="form-field">
+                  <label class="form-label">IMDb</label>
+                  <input type="text" id="add-imdb" class="form-input" placeholder="8.6" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Кинопоиск</label>
+                  <input type="text" id="add-kp" class="form-input" placeholder="8.7" />
+                </div>
               </div>
             </div>
 
@@ -1949,22 +1952,27 @@
             </div>
 
             <div class="form-field">
-              <label class="form-label">Описание</label>
-              <textarea id="add-description" class="form-textarea" placeholder="Коротко о фильме или почему стоит посмотреть..."></textarea>
+              <label class="form-label">Описание сюжета (опционально)</label>
+              <textarea id="add-description" class="form-textarea" placeholder="Синопсис фильма (можно оставить пустым — админ заполнит позже)..."></textarea>
             </div>
 
             <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
               <button type="button" class="btn-ghost" onclick="closeProposeModal()">Отмена</button>
-              <button type="submit" class="btn-primary" id="add-submit-btn">Сохранить в базу</button>
+              <button type="submit" class="btn-primary" id="add-submit-btn">Отправить на модерацию</button>
             </div>
           </form>
         </div>
-
-        <!-- TAB 2: Google Form + Banner -->
-        <div id="propose-panel-google" style="display:none;">
-          <div id="embed-container" class="iframe-box"></div>
-        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: AUTH & PROFILE ==================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card" style="max-width:480px;">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-body-pad" id="auth-modal-content"></div>
     </div>
   </div>
 
@@ -1977,6 +1985,12 @@
       <div class="modal-body-pad">
         <div class="eyebrow" style="margin-bottom:6px;">УПРАВЛЕНИЕ КЛУБОМ</div>
         <h3 style="font-size:22px; font-weight:700; margin-bottom:18px;">Настройки</h3>
+
+        <!-- Account / Auth -->
+        <div class="settings-section">
+          <div class="settings-section-title">Личный кабинет</div>
+          <div id="settings-auth-box"></div>
+        </div>
 
         <!-- Supabase Status -->
         <div class="settings-section">
@@ -2042,8 +2056,16 @@
     const MOVIES_TABLE = "movies";
     const POSTERS_BUCKET = "posters";
 
-    const GOOGLE_FORM_ID = "1FAIpQLSeSmVlODwb1B-Gwe-u3qE7Y9Z3P_rtsjDppaBeDguPskkxtHQ";
-    const BANNER_IMAGE_URL = "./banner.jpg";
+    const PROFILES_TABLE = "profiles";
+    const MOVIES_SELECT_COLS = "id, title, year, genre, genres, description, rating, imdb_rating, kp_rating, world_rating, hype_score, suggest_comment, poster_url, suggested_by, status, created_at";
+    const GENRE_OPTIONS = ["Фантастика", "Драма", "Триллер", "Комедия", "Боевик", "Детектив", "Приключения", "Фэнтези", "Криминал", "Мелодрама", "Ужасы", "Анимация", "История", "Биография", "Военный", "Документальный"];
+    const STATUS_META = {
+      pending: { label: "На модерации", badge: "⏳ Модерация" },
+      suggested: { label: "Предложенные", badge: "💡 Предложено" },
+      planned: { label: "В планах", badge: "◷ В планах" },
+      watching: { label: "На афише (Смотрим)", badge: "▶ В эфире" },
+      watched: { label: "Просмотрено", badge: "✓ Просмотрено" }
+    };
 
     const CORE_FRIENDS = ["Андрей", "Даня", "Владлен", "Лиля", "Дима", "Ваня"];
     const CUSTOM_FRIENDS_KEY = "moviefriends_custom_friends_v1";
@@ -2053,17 +2075,286 @@
     let customFriends = loadCustomFriends();
     let supabaseClient = null;
     let supabaseState = { connected: false, error: "" };
+    let currentUser = null;
+    let currentProfile = null;
+    let profilesList = [];
+    let authModalTab = "login";
+
+    function isAdmin() {
+      return Boolean(currentProfile && currentProfile.role === "admin");
+    }
+
+    function getCurrentDisplayName() {
+      if (currentProfile && currentProfile.display_name) return currentProfile.display_name.trim();
+      if (currentUser && currentUser.email) return currentUser.email.split("@")[0];
+      return "";
+    }
 
     function initSupabase() {
       try {
         if (window.supabase && typeof window.supabase.createClient === "function") {
           supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
           setupRealtimeSubscription();
+          supabaseClient.auth.onAuthStateChange((_event, session) => {
+            handleAuthSession(session, true);
+          });
         } else {
           supabaseState = { connected: false, error: "SDK Supabase не загрузился (проверьте интернет)" };
         }
       } catch (err) {
         supabaseState = { connected: false, error: err.message || "Ошибка инициализации Supabase" };
+      }
+    }
+
+    async function loadInitialAuthAndData() {
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          await handleAuthSession(data ? data.session : null, false);
+        } catch (e) {}
+      }
+      await loadMoviesFromSupabase(false);
+    }
+
+    async function handleAuthSession(session, reloadMovies = false) {
+      currentUser = session && session.user ? session.user : null;
+      if (currentUser && supabaseClient) {
+        try {
+          const { data } = await supabaseClient
+            .from(PROFILES_TABLE)
+            .select("id, display_name, role, avatar_url, created_at")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+          currentProfile = data || {
+            id: currentUser.id,
+            display_name: (currentUser.user_metadata && currentUser.user_metadata.display_name) || currentUser.email.split("@")[0],
+            role: "user"
+          };
+        } catch (e) {
+          currentProfile = { id: currentUser.id, display_name: currentUser.email.split("@")[0], role: "user" };
+        }
+      } else {
+        currentProfile = null;
+        profilesList = [];
+      }
+      updateAuthUI();
+      if (isAdmin()) loadProfilesForAdmin();
+      else if (currentView === "admin") switchView("home");
+      if (reloadMovies) await loadMoviesFromSupabase(false);
+    }
+
+    async function loadProfilesForAdmin() {
+      if (!supabaseClient || !isAdmin()) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from(PROFILES_TABLE)
+          .select("id, display_name, role, avatar_url, created_at")
+          .order("created_at", { ascending: true });
+        if (!error && Array.isArray(data)) {
+          profilesList = data;
+          if (currentView === "admin") renderAdminView();
+        }
+      } catch (e) {}
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById("header-auth-btn");
+      const navAdmin = document.getElementById("nav-admin-btn");
+      const mobAdmin = document.getElementById("mobile-nav-admin-btn");
+      const mobAuth = document.getElementById("mobile-auth-btn");
+      const badge = document.getElementById("nav-admin-badge");
+      const pendingCount = movies.filter(m => m.status === "pending").length;
+
+      if (btn) {
+        btn.classList.toggle("auth-logged", Boolean(currentUser));
+        btn.classList.toggle("auth-admin", isAdmin());
+        if (currentUser) {
+          const name = getCurrentDisplayName() || "U";
+          btn.innerHTML = escapeHtml(name.charAt(0).toUpperCase());
+          btn.title = `${name} (${isAdmin() ? "Админ" : "Участник"})`;
+        } else {
+          btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+          btn.title = "Войти в клуб";
+        }
+      }
+      if (navAdmin) navAdmin.style.display = isAdmin() ? "inline-flex" : "none";
+      if (mobAdmin) mobAdmin.style.display = isAdmin() ? "block" : "none";
+      if (mobAuth) mobAuth.textContent = currentUser ? `профиль: ${getCurrentDisplayName()}` : "профиль / вход";
+      if (badge) {
+        badge.style.display = isAdmin() && pendingCount > 0 ? "inline-flex" : "none";
+        badge.textContent = String(pendingCount);
+      }
+      renderSettingsAuthBox();
+    }
+
+    function renderSettingsAuthBox() {
+      const box = document.getElementById("settings-auth-box");
+      if (!box) return;
+      if (currentUser) {
+        box.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14.5px; font-weight:700; color:#fff;">${escapeHtml(getCurrentDisplayName())} <span class="genre-chip-readonly" style="margin-left:6px;">${isAdmin() ? "Админ" : "Участник"}</span></div>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${escapeHtml(currentUser.email || "")}</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-ghost btn-sm" onclick="closeSettingsModal(); openAuthModal();">Профиль</button>
+              <button type="button" class="btn-danger btn-sm" onclick="handleAuthSignOut()">Выйти</button>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <span style="font-size:13px; color:var(--text-secondary);">Вы не вошли. Войдите, чтобы сохранять имя в заявках или открыть админку.</span>
+            <button type="button" class="btn-primary btn-sm" onclick="closeSettingsModal(); openAuthModal();">Войти / Регистрация</button>
+          </div>
+        `;
+      }
+    }
+
+    function openAuthModal() {
+      renderAuthModal();
+      document.getElementById("auth-modal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.remove("open");
+    }
+
+    function renderAuthModal() {
+      const box = document.getElementById("auth-modal-content");
+      if (!box) return;
+      if (currentUser) {
+        const name = getCurrentDisplayName();
+        box.innerHTML = `
+          <div class="eyebrow" style="margin-bottom:6px;">ПРОФИЛЬ УЧАСТНИКА</div>
+          <h3 style="font-size:22px; font-weight:700; margin-bottom:14px;">${escapeHtml(name)}</h3>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
+            <span class="status-pill ok" style="margin:0;"><span class="status-dot"></span>${isAdmin() ? "Администратор" : "Участник клуба"}</span>
+            <span style="font-size:13px; color:var(--text-secondary);">${escapeHtml(currentUser.email || "")}</span>
+          </div>
+          <form onsubmit="handleProfileNameSave(event)">
+            <div class="form-field">
+              <label class="form-label">Отображаемое имя в клубе</label>
+              <input type="text" id="profile-display-name" class="form-input" value="${escapeHtml(name)}" required />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="submit" class="btn-primary" id="profile-save-btn">Сохранить имя</button>
+              ${isAdmin() ? `<button type="button" class="btn-ghost" onclick="closeAuthModal(); switchView('admin');">Открыть админку</button>` : ""}
+              <button type="button" class="btn-danger" style="margin-left:auto;" onclick="handleAuthSignOut()">Выйти</button>
+            </div>
+          </form>
+        `;
+        return;
+      }
+      const isReg = authModalTab === "register";
+      box.innerHTML = `
+        <div class="eyebrow" style="margin-bottom:6px;">MOVIEFRIENDS AUTH</div>
+        <h3 style="font-size:22px; font-weight:700; margin-bottom:16px;">${isReg ? "Регистрация" : "Вход в клуб"}</h3>
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn ${!isReg ? "active" : ""}" onclick="authModalTab='login'; renderAuthModal();">Вход</button>
+          <button type="button" class="modal-tab-btn ${isReg ? "active" : ""}" onclick="authModalTab='register'; renderAuthModal();">Регистрация</button>
+        </div>
+        <form onsubmit="${isReg ? "handleAuthSignUp(event)" : "handleAuthSignIn(event)"}">
+          ${isReg ? `<div class="form-field"><label class="form-label">Имя в клубе *</label><input type="text" id="auth-name" class="form-input" placeholder="Например: Даня" required /></div>` : ""}
+          <div class="form-field">
+            <label class="form-label">Email *</label>
+            <input type="email" id="auth-email" class="form-input" placeholder="name@example.com" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Пароль *</label>
+            <input type="password" id="auth-password" class="form-input" placeholder="Минимум 6 символов" minlength="6" required />
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" class="btn-ghost" onclick="closeAuthModal()">Отмена</button>
+            <button type="submit" class="btn-primary" id="auth-submit-btn">${isReg ? "Создать аккаунт" : "Войти"}</button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function handleAuthSignIn(e) {
+      e.preventDefault();
+      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+      const btn = document.getElementById("auth-submit-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "Вход..."; }
+      try {
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await handleAuthSession(data.session, true);
+        closeAuthModal();
+        showToast(`Добро пожаловать, ${getCurrentDisplayName()}!`);
+      } catch (err) {
+        showToast(err.message || "Неверный email или пароль", true);
+        if (btn) { btn.disabled = false; btn.textContent = "Войти"; }
+      }
+    }
+
+    async function handleAuthSignUp(e) {
+      e.preventDefault();
+      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+      const btn = document.getElementById("auth-submit-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "Регистрация..."; }
+      try {
+        const displayName = document.getElementById("auth-name").value.trim();
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { data: { display_name: displayName } }
+        });
+        if (error) throw error;
+        if (data.user && data.session) {
+          await supabaseClient.from(PROFILES_TABLE).upsert({ id: data.user.id, display_name: displayName, role: "user" });
+          await handleAuthSession(data.session, true);
+          closeAuthModal();
+          showToast(`Аккаунт «${displayName}» создан!`);
+        } else {
+          showToast("Аккаунт создан! Подтвердите email или попросите админа активировать его.");
+          closeAuthModal();
+        }
+      } catch (err) {
+        showToast(err.message || "Ошибка регистрации", true);
+        if (btn) { btn.disabled = false; btn.textContent = "Создать аккаунт"; }
+      }
+    }
+
+    async function handleProfileNameSave(e) {
+      e.preventDefault();
+      if (!supabaseClient || !currentUser) return;
+      const newName = document.getElementById("profile-display-name").value.trim();
+      if (!newName) return;
+      const btn = document.getElementById("profile-save-btn");
+      if (btn) btn.disabled = true;
+      try {
+        const { error } = await supabaseClient
+          .from(PROFILES_TABLE)
+          .upsert({ id: currentUser.id, display_name: newName, role: currentProfile ? currentProfile.role : "user" });
+        if (error) throw error;
+        if (currentProfile) currentProfile.display_name = newName;
+        updateAuthUI();
+        renderAuthModal();
+        showToast("Имя профиля обновлено");
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function handleAuthSignOut() {
+      if (!supabaseClient) return;
+      try {
+        await supabaseClient.auth.signOut();
+        await handleAuthSession(null, true);
+        closeAuthModal();
+        showToast("Вы вышли из аккаунта");
+      } catch (err) {
+        showToast(err.message || "Ошибка выхода", true);
       }
     }
 
@@ -2159,6 +2450,98 @@
     let addPosterMode = "file";
     let editPosterMode = "file";
     let deleteConfirmId = null;
+    let proposalsStatusFilter = "planned";
+    let adminActiveTab = "moderation";
+    let selectedAddGenres = [];
+    let selectedEditGenres = [];
+    let selectedAddHype = 7;
+    let selectedEditHype = 7;
+
+    function escapeJsAttr(str) {
+      return escapeHtml(String(str || "").replace(/\/g, "\\").replace(/'/g, "\'"));
+    }
+
+    function parseGenreString(str) {
+      const raw = String(str || "").split(/[,/•;]+/).map(s => s.trim()).filter(Boolean);
+      const seen = new Set();
+      return raw.filter(g => { const k = g.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    }
+
+    function getMovieGenres(m) {
+      if (m && Array.isArray(m.genres) && m.genres.length) {
+        const seen = new Set();
+        return m.genres.map(g => String(g || "").trim()).filter(g => {
+          if (!g) return false;
+          const k = g.toLowerCase();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+      }
+      return parseGenreString(m ? m.genre : "");
+    }
+
+    function formatGenresCompact(m, max = 3) {
+      const list = getMovieGenres(m);
+      if (!list.length) return "Кино";
+      if (list.length <= max) return list.join(", ");
+      return list.slice(0, max).join(", ") + ` +${list.length - max}`;
+    }
+
+    function getGenreListRef(prefix) {
+      return prefix === "add" ? selectedAddGenres : selectedEditGenres;
+    }
+
+    function renderGenrePicker(prefix) {
+      const box = document.getElementById(`${prefix}-genres-picker`);
+      if (!box) return;
+      const selected = getGenreListRef(prefix);
+      const lowerSel = new Set(selected.map(g => g.toLowerCase()));
+      const pool = [...GENRE_OPTIONS];
+      selected.forEach(g => { if (!pool.some(x => x.toLowerCase() === g.toLowerCase())) pool.push(g); });
+      box.innerHTML = pool.map(g => {
+        const act = lowerSel.has(g.toLowerCase());
+        return `<button type="button" class="genre-chip ${act ? "active" : ""}" onclick="toggleGenreSelection('${prefix}', '${escapeJsAttr(g)}')">${escapeHtml(g)}</button>`;
+      }).join("");
+    }
+
+    function toggleGenreSelection(prefix, genre) {
+      const arr = getGenreListRef(prefix);
+      const idx = arr.findIndex(g => g.toLowerCase() === genre.toLowerCase());
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(genre);
+      renderGenrePicker(prefix);
+    }
+
+    function addCustomGenreTag(prefix) {
+      const inp = document.getElementById(`${prefix}-genre-custom-input`);
+      if (!inp) return;
+      const items = parseGenreString(inp.value);
+      if (!items.length) return;
+      const arr = getGenreListRef(prefix);
+      items.forEach(g => {
+        if (!arr.some(x => x.toLowerCase() === g.toLowerCase())) arr.push(g);
+      });
+      inp.value = "";
+      renderGenrePicker(prefix);
+    }
+
+    function renderHypePicker(prefix) {
+      const box = document.getElementById(`${prefix}-hype-picker`);
+      const lbl = document.getElementById(`${prefix}-hype-label`);
+      const val = prefix === "add" ? selectedAddHype : selectedEditHype;
+      if (lbl) lbl.textContent = `${val}/10`;
+      if (!box) return;
+      box.innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(n =>
+        `<button type="button" class="hype-btn ${val === n ? "active" : ""}" onclick="setHypeScore('${prefix}', ${n})">${n}</button>`
+      ).join("");
+    }
+
+    function setHypeScore(prefix, n) {
+      if (prefix === "add") selectedAddHype = n;
+      else selectedEditHype = n;
+      renderHypePicker(prefix);
+    }
 
     const DEMO_SEED_MOVIES = [
       {
@@ -2310,13 +2693,14 @@
       try {
         const { data, error } = await supabaseClient
           .from(MOVIES_TABLE)
-          .select("id, title, year, genre, description, rating, poster_url, suggested_by, status, created_at")
+          .select(MOVIES_SELECT_COLS)
           .order("created_at", { ascending: false });
 
         if (error) throw error;
 
         movies = Array.isArray(data) ? data : [];
         supabaseState = { connected: true, error: "" };
+        updateAuthUI();
         renderAll();
         if (showFeedback) showToast(`Обновлено из базы: ${movies.length} фильмов`);
       } catch (err) {
@@ -2328,13 +2712,19 @@
 
     async function insertMovieToSupabase(payload) {
       if (!supabaseClient) throw new Error("Нет подключения к Supabase");
+      if (payload.status === "pending" && !isAdmin()) {
+        const { error } = await supabaseClient.from(MOVIES_TABLE).insert([payload]);
+        if (error) throw error;
+        return null;
+      }
       const { data, error } = await supabaseClient
         .from(MOVIES_TABLE)
         .insert([payload])
-        .select()
+        .select(MOVIES_SELECT_COLS)
         .single();
       if (error) throw error;
       if (!movies.some(m => m.id === data.id)) movies.unshift(data);
+      updateAuthUI();
       renderAll();
       return data;
     }
@@ -2345,7 +2735,7 @@
         .from(MOVIES_TABLE)
         .update(updates)
         .eq("id", id)
-        .select()
+        .select(MOVIES_SELECT_COLS)
         .single();
       if (error) throw error;
       const idx = movies.findIndex(m => m.id === id);
@@ -2417,9 +2807,7 @@
        5. HERO 3-POSTER SPOTLIGHT CAROUSEL & SHELVES
        ========================================================================== */
     function getHeroLineup() {
-      const planned = movies.filter(m => m.status === "planned");
-      if (planned.length >= 3) return planned.slice(0, 7);
-      return movies.slice(0, 7);
+      return movies.filter(m => m.status === "watching");
     }
 
     function computeCircularPos(idx, activeIdx, n) {
@@ -2461,19 +2849,25 @@
       const track = document.getElementById("hero-stage-track");
 
       if (!lineup.length) {
-        track.innerHTML = `<div style="text-align:center; padding-top:200px; color:var(--text-muted); font-size:15px;">Здесь появятся фильмы вашего киноклуба</div>`;
+        track.innerHTML = `
+          <div class="hero-empty-card">
+            <div style="font-size:18px; font-weight:700; color:#fff; margin-bottom:8px;">Афиша пока пуста</div>
+            <div style="font-size:13.5px; color:var(--text-secondary); line-height:1.5;">Сюда попадают фильмы со статусом «Смотрим» — победители голосования или выбор админа.</div>
+            ${isAdmin() ? `<button type="button" class="btn-primary" style="margin-top:16px;" onclick="switchView('admin'); setAdminTab('hero');">Настроить афишу</button>` : ""}
+          </div>`;
         lastHeroKey = "";
         return;
       }
 
       if (heroIndex >= lineup.length) heroIndex = 0;
-      const key = lineup.map(m => `${m.id}:${m.title}:${m.poster_url || ""}:${m.rating || ""}:${m.status}:${m.suggested_by || ""}`).join("|");
+      const key = lineup.map(m => `${m.id}:${m.title}:${m.poster_url || ""}:${getDisplayRating(m)}:${m.status}:${m.suggested_by || ""}:${formatGenresCompact(m, 3)}`).join("|");
 
       if (key !== lastHeroKey) {
         lastHeroKey = key;
         track.innerHTML = lineup.map((m, idx) => {
           const pos = computeCircularPos(idx, heroIndex, lineup.length);
           const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+          const dispRating = getDisplayRating(m);
           const posterHtml = hasPoster
             ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" draggable="false" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)};"></div>`
@@ -2485,11 +2879,11 @@
               <div class="hero-card-overlay">
                 <div class="stage-top-badges">
                   <span class="badge-pill">${m.suggested_by ? `От: ${escapeHtml(m.suggested_by)}` : "Выбор клуба"}</span>
-                  ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}">★ ${escapeHtml(m.rating)}</span>` : ""}
+                  ${dispRating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(dispRating)}</span>` : ""}
                 </div>
                 <div>
                   <h3 class="hero-card-title">${escapeHtml(m.title)}</h3>
-                  <div class="hero-card-meta">${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ") || "Кино"}</div>
+                  <div class="hero-card-meta">${[m.year, formatGenresCompact(m, 3)].filter(Boolean).map(escapeHtml).join(" • ")}</div>
                 </div>
               </div>
             </article>
@@ -2585,27 +2979,33 @@
       return match ? parseFloat(match[0]) : NaN;
     }
 
-    function getRatingTierClass(rating) {
-      const num = parseRatingValue(rating);
-      if (isNaN(num)) return "rating-neutral";
-      if (num >= 10) return "rating-gold";
-      if (num >= 9) return "rating-purple";
-      if (num >= 7) return "rating-green";
-      if (num >= 5) return "rating-gray";
-      return "rating-red";
+    function getDisplayRating(m) {
+      if (!m) return "";
+      return m.rating || m.world_rating || m.imdb_rating || m.kp_rating || "";
     }
 
     function renderRatingBadge(rating) {
       if (!rating) return "";
-      return `<span class="rating-badge ${getRatingTierClass(rating)}">★ ${escapeHtml(rating)}</span>`;
+      const num = parseRatingValue(rating);
+      let cls = "neutral";
+      if (!isNaN(num)) {
+        if (num >= 8.5) cls = "gold";
+        else if (num >= 7.0) cls = "emerald";
+      }
+      return `<span class="rating-badge ${cls}">★ ${escapeHtml(rating)}</span>`;
     }
 
     function renderPosterCardHtml(m) {
       const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+      const genresCompact = formatGenresCompact(m, 3);
+      const dispRating = getDisplayRating(m);
+      const topBadge = dispRating
+        ? renderRatingBadge(dispRating)
+        : (m.hype_score ? `<span class="rating-badge hype">🔥 ${escapeHtml(m.hype_score)}/10</span>` : "");
       const fallbackHtml = `
         <div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; ${hasPoster ? "display:none;" : ""}">
           <div class="poster-fallback-title">${escapeHtml(m.title)}</div>
-          <div class="poster-fallback-genre">${escapeHtml(m.genre || "Кино")}</div>
+          <div class="poster-fallback-genre">${escapeHtml(genresCompact)}</div>
         </div>
       `;
       const imgHtml = hasPoster
@@ -2613,29 +3013,36 @@
         : "";
 
       return `
-        <article class="poster-card" onclick="openDetailModal('${escapeHtml(m.id)}')">
+        <article class="poster-card" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
           <div class="poster-frame">
             ${imgHtml}
             ${fallbackHtml}
-            ${renderRatingBadge(m.rating)}
+            ${topBadge}
             ${m.suggested_by ? `<span class="suggested-tag">${escapeHtml(m.suggested_by)}</span>` : ""}
           </div>
           <div class="card-caption">
             <div class="card-title">${escapeHtml(m.title)}</div>
-            <div class="card-sub">${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ") || "Кино"}</div>
+            <div class="card-sub">${[m.year, genresCompact].filter(Boolean).map(escapeHtml).join(" • ")}</div>
           </div>
         </article>
       `;
     }
 
+    function openProposalsTab(statusFilter) {
+      proposalsStatusFilter = statusFilter || "planned";
+      switchView("proposals");
+    }
+
     function renderShelves() {
       const container = document.getElementById("shelves-container");
       const planned = movies.filter(m => m.status === "planned");
+      const suggested = movies.filter(m => m.status === "suggested");
       const watched = movies.filter(m => m.status === "watched");
 
       const shelves = [
-        { id: "shelf-planned", title: "В планах к просмотру", targetView: "proposals", items: planned },
-        { id: "shelf-watched", title: "Недавно просмотрено",   targetView: "watched",   items: watched }
+        { id: "shelf-planned", title: "В планах к просмотру", onMore: "openProposalsTab('planned')", items: planned },
+        { id: "shelf-suggested", title: "Предложенные", onMore: "openProposalsTab('suggested')", items: suggested },
+        { id: "shelf-watched", title: "Недавно просмотрено", onMore: "switchView('watched')", items: watched }
       ];
 
       container.innerHTML = shelves.map(s => `
@@ -2643,7 +3050,7 @@
           <div class="shelf-header"><h2 class="shelf-title">${s.title}</h2></div>
           <div class="shelf-track" id="${s.id}">
             ${s.items.map(m => renderPosterCardHtml(m)).join("")}
-            <article class="see-all-card" onclick="switchView('${s.targetView}')">
+            <article class="see-all-card" onclick="${s.onMore}">
               <div class="see-all-frame">
                 <div class="see-all-circle">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -2668,31 +3075,49 @@
     function sortMovieList(list, mode) {
       const copy = [...list];
       if (mode === "rating") {
-        copy.sort((a, b) => (parseRatingValue(b.rating) || 0) - (parseRatingValue(a.rating) || 0));
+        copy.sort((a, b) => (parseRatingValue(getDisplayRating(b)) || 0) - (parseRatingValue(getDisplayRating(a)) || 0));
+      } else if (mode === "hype") {
+        copy.sort((a, b) => (Number(b.hype_score) || 0) - (Number(a.hype_score) || 0));
       } else if (mode === "title") {
         copy.sort((a, b) => (a.title || "").localeCompare(b.title || "", "ru"));
       }
       return copy;
     }
 
+    function setProposalsStatusFilter(status) {
+      proposalsStatusFilter = status;
+      renderProposalsView();
+    }
+
     function renderProposalsView() {
+      ["planned", "suggested", "all"].forEach(st => {
+        const b = document.getElementById(`prop-status-${st}`);
+        if (b) b.classList.toggle("active", proposalsStatusFilter === st);
+      });
+
       const friends = ["Все", ...getAllFriends()];
       if (!friends.includes(proposalsFriendFilter)) proposalsFriendFilter = "Все";
 
       document.getElementById("proposals-friend-chips").innerHTML = friends.map(f => `
-        <button class="chip ${proposalsFriendFilter === f ? "active" : ""}" onclick="proposalsFriendFilter='${escapeHtml(f)}'; renderProposalsView()">${escapeHtml(f)}</button>
+        <button class="chip ${proposalsFriendFilter === f ? "active" : ""}" onclick="proposalsFriendFilter='${escapeJsAttr(f)}'; renderProposalsView()">${escapeHtml(f)}</button>
       `).join("");
 
       const sortMode = document.getElementById("proposals-sort")?.value || "newest";
       const filtered = sortMovieList(
-        movies.filter(m => m.status === "planned" && (proposalsFriendFilter === "Все" || (m.suggested_by || "").trim() === proposalsFriendFilter)),
+        movies.filter(m => {
+          const statusOk = proposalsStatusFilter === "all"
+            ? (m.status === "planned" || m.status === "suggested")
+            : m.status === proposalsStatusFilter;
+          const friendOk = proposalsFriendFilter === "Все" || (m.suggested_by || "").trim() === proposalsFriendFilter;
+          return statusOk && friendOk;
+        }),
         sortMode
       );
 
       const grid = document.getElementById("proposals-grid");
       grid.innerHTML = filtered.length
         ? filtered.map(m => renderPosterCardHtml(m)).join("")
-        : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--text-muted);">Нет предложенных фильмов для выбранного фильтра.</div>`;
+        : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--text-muted);">Нет фильмов для выбранного фильтра.</div>`;
     }
 
     function renderWatchedView() {
@@ -2700,7 +3125,7 @@
       if (!friends.includes(watchedFriendFilter)) watchedFriendFilter = "Все";
 
       document.getElementById("watched-friend-chips").innerHTML = friends.map(f => `
-        <button class="chip ${watchedFriendFilter === f ? "active" : ""}" onclick="watchedFriendFilter='${escapeHtml(f)}'; renderWatchedView()">${escapeHtml(f)}</button>
+        <button class="chip ${watchedFriendFilter === f ? "active" : ""}" onclick="watchedFriendFilter='${escapeJsAttr(f)}'; renderWatchedView()">${escapeHtml(f)}</button>
       `).join("");
 
       const sortMode = document.getElementById("watched-sort")?.value || "newest";
@@ -2716,25 +3141,27 @@
     }
 
     function renderRatingView() {
-      const ranked = sortMovieList(movies, "rating");
+      const publicMovies = movies.filter(m => m.status !== "pending");
+      const ranked = sortMovieList(publicMovies, "rating");
       const top3 = ranked.slice(0, 3);
       const rest = ranked.slice(3);
 
       const podiumEl = document.getElementById("rating-podium");
       podiumEl.innerHTML = top3.length ? top3.map((m, i) => {
         const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+        const dispRating = getDisplayRating(m);
         const thumb = hasPoster
           ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none';" />`
           : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:8px;"></div>`;
         return `
-          <div class="podium-card rank-${i + 1}" onclick="openDetailModal('${escapeHtml(m.id)}')">
+          <div class="podium-card rank-${i + 1}" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
             <span class="podium-rank-badge">#${i + 1}</span>
             <div class="podium-poster">${thumb}</div>
             <div style="min-width:0; flex:1;">
               <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
-              <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ")}</div>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, formatGenresCompact(m, 2)].filter(Boolean).map(escapeHtml).join(" • ")}</div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 9px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+                ${dispRating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;">★ ${escapeHtml(dispRating)}</span>` : ""}
                 ${m.suggested_by ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;">${escapeHtml(m.suggested_by)}</span>` : ""}
               </div>
             </div>
@@ -2745,28 +3172,28 @@
       const listEl = document.getElementById("rating-list");
       listEl.innerHTML = rest.map((m, i) => {
         const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+        const dispRating = getDisplayRating(m);
         const thumb = hasPoster
           ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" />`
           : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:4px;"></div>`;
         return `
-          <div class="rank-row" onclick="openDetailModal('${escapeHtml(m.id)}')">
+          <div class="rank-row" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
             <div class="rank-num">#${i + 4}</div>
             <div class="rank-row-thumb">${thumb}</div>
             <div style="flex:1; min-width:0;">
               <div style="font-size:15px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
-              <div style="font-size:12.5px; color:var(--text-secondary);">${[m.year, m.genre, m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
+              <div style="font-size:12.5px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}">★ ${escapeHtml(m.rating)}</span>` : `<span class="badge-pill">—</span>`}
+            ${dispRating ? `<span class="badge-pill rating-pill">★ ${escapeHtml(dispRating)}</span>` : `<span class="badge-pill">—</span>`}
           </div>
         `;
       }).join("");
 
-      // Friends Stats Grid
       const friends = getAllFriends();
       document.getElementById("friends-stats-grid").innerHTML = friends.map(name => {
-        const byFriend = movies.filter(m => (m.suggested_by || "").trim().toLowerCase() === name.toLowerCase());
+        const byFriend = publicMovies.filter(m => (m.suggested_by || "").trim().toLowerCase() === name.toLowerCase());
         const watchedCount = byFriend.filter(m => m.status === "watched").length;
-        const ratings = byFriend.map(m => parseRatingValue(m.rating)).filter(n => !isNaN(n) && n > 0);
+        const ratings = byFriend.map(m => parseRatingValue(getDisplayRating(m))).filter(n => !isNaN(n) && n > 0);
         const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : "—";
         const initial = name.charAt(0).toUpperCase();
 
@@ -2823,8 +3250,9 @@
       }
       const matches = movies.filter(m =>
         (m.title || "").toLowerCase().includes(q) ||
-        (m.genre || "").toLowerCase().includes(q) ||
+        getMovieGenres(m).join(" ").toLowerCase().includes(q) ||
         (m.description || "").toLowerCase().includes(q) ||
+        (m.suggest_comment || "").toLowerCase().includes(q) ||
         (m.suggested_by || "").toLowerCase().includes(q)
       ).slice(0, 10);
 
@@ -2835,17 +3263,18 @@
 
       box.innerHTML = matches.map(m => {
         const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+        const dispRating = getDisplayRating(m);
         const thumb = hasPoster
           ? `<img src="${escapeHtml(m.poster_url)}" alt="" />`
           : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:2px;"></div>`;
         return `
-          <div class="search-result-item" onclick="toggleSearchBar(false); openDetailModal('${escapeHtml(m.id)}')">
+          <div class="search-result-item" onclick="toggleSearchBar(false); openDetailModal('${escapeJsAttr(m.id)}')">
             <div class="search-result-thumb">${thumb}</div>
             <div style="flex:1; min-width:0;">
-              <div style="font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
-              <div style="font-size:12px; color:var(--text-secondary);">${[m.year, m.genre, m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
+              <div style="font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}${m.status === "pending" ? " [Модерация]" : ""}</div>
+              <div style="font-size:12px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+            ${dispRating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(dispRating)}</span>` : ""}
           </div>
         `;
       }).join("");
@@ -2891,13 +3320,14 @@
       if (sel.value === "__new__") inp.focus();
     }
 
-    function openDetailModal(id) {
+    function openDetailModal(id, startEdit = false) {
       deleteConfirmId = null;
       pendingEditPosterFile = null;
       isDetailEditing = false;
       const m = movies.find(x => x.id === id);
       if (!m) return;
-      renderDetailViewMode(m);
+      if (startEdit && isAdmin()) renderDetailEditMode(id);
+      else renderDetailViewMode(m);
       document.getElementById("detail-modal").classList.add("open");
     }
 
@@ -2909,12 +3339,21 @@
     function renderDetailViewMode(m) {
       isDetailEditing = false;
       const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+      const genresList = getMovieGenres(m);
+      const statusBadge = (STATUS_META[m.status] && STATUS_META[m.status].badge) || m.status;
       const posterHtml = hasPoster
         ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
            <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div></div>`
-        : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div><div class="poster-fallback-genre">${escapeHtml(m.genre || "Кино")}</div></div>`;
+        : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)};"><div class="poster-fallback-title">${escapeHtml(m.title)}</div><div class="poster-fallback-genre">${escapeHtml(formatGenresCompact(m, 2))}</div></div>`;
 
       const isWatched = m.status === "watched";
+      const ratingsHtml = [
+        m.rating ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(m.rating)}</span>` : "",
+        m.world_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 Мир: ${escapeHtml(m.world_rating)}</span>` : "",
+        m.imdb_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)}</span>` : "",
+        m.kp_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">КП ${escapeHtml(m.kp_rating)}</span>` : "",
+        m.hype_score ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Ожидания: ${escapeHtml(m.hype_score)}/10</span>` : ""
+      ].filter(Boolean).join("");
 
       document.getElementById("detail-content").innerHTML = `
         <div class="detail-body">
@@ -2923,30 +3362,39 @@
             <div>
               <div class="eyebrow" style="margin-bottom:6px;">${m.suggested_by ? `ПРЕДЛОЖИЛ: ${escapeHtml(m.suggested_by)}` : "КАТАЛОГ КИНОКЛУБА"}</div>
               <h3 style="font-size:26px; font-weight:700; color:#fff; line-height:1.2;">${escapeHtml(m.title)}</h3>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--text-secondary);">
-                <span>${[m.year, m.genre].filter(Boolean).map(escapeHtml).join(" • ") || "Кино"}</span>
-                ${m.rating ? `<span class="badge-pill rating-pill ${getRatingTierClass(m.rating)}" style="padding:3px 10px; font-size:12px;">★ ${escapeHtml(m.rating)}</span>` : ""}
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:13.5px; color:var(--text-secondary);">
+                ${m.year ? `<span>${escapeHtml(m.year)}</span>` : ""}
+                <span class="badge-pill" style="padding:3px 10px; font-size:12px;">${escapeHtml(statusBadge)}</span>
+                ${ratingsHtml}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+                ${genresList.length ? genresList.map(g => `<span class="genre-chip-readonly">${escapeHtml(g)}</span>`).join("") : `<span class="genre-chip-readonly">Кино</span>`}
               </div>
             </div>
 
-            <div>
-              <button type="button" class="chip ${isWatched ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeHtml(m.id)}')">
-                ${isWatched ? "✓ Просмотрено (вернуть в планы)" : "◷ В планах (отметить просмотренным)"}
-              </button>
-            </div>
+            ${m.suggest_comment ? `<div class="suggest-comment-box"><strong style="color:#7dd3fc;">Комментарий:</strong> ${escapeHtml(m.suggest_comment)}</div>` : ""}
 
             <p style="font-size:14.5px; color:#cbd5e1; line-height:1.62; white-space:pre-line;">${escapeHtml(m.description || "Описание пока не добавлено.")}</p>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:10px;">
-              <button type="button" class="btn-primary" onclick="renderDetailEditMode('${escapeHtml(m.id)}')">✎ Редактировать</button>
-              <button type="button" class="btn-danger" id="detail-delete-btn" onclick="handleDeleteClick('${escapeHtml(m.id)}')">Удалить</button>
-            </div>
+            ${isAdmin() ? `
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="chip ${isWatched ? "active" : ""}" id="detail-status-toggle" onclick="toggleMovieStatusQuick('${escapeJsAttr(m.id)}')">
+                  ${isWatched ? "✓ Просмотрено (вернуть в планы)" : "◷ Отметить просмотренным"}
+                </button>
+                ${m.status !== "watching" ? `<button type="button" class="chip" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching', true)">▶ На афишу</button>` : `<button type="button" class="chip active" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned', true)">▶ Убрать с афиши</button>`}
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:10px;">
+                <button type="button" class="btn-primary" onclick="renderDetailEditMode('${escapeJsAttr(m.id)}')">✎ Редактировать</button>
+                <button type="button" class="btn-danger" id="detail-delete-btn" onclick="handleDeleteClick('${escapeJsAttr(m.id)}')">Удалить</button>
+              </div>
+            ` : ""}
           </div>
         </div>
       `;
     }
 
     async function toggleMovieStatusQuick(id) {
+      if (!isAdmin()) return showToast("Только для администратора", true);
       const m = movies.find(x => x.id === id);
       if (!m) return;
       const nextStatus = m.status === "watched" ? "planned" : "watched";
@@ -2963,11 +3411,14 @@
     }
 
     function renderDetailEditMode(id) {
+      if (!isAdmin()) return showToast("Редактирование доступно только админу", true);
       const m = movies.find(x => x.id === id);
       if (!m) return;
       isDetailEditing = true;
       pendingEditPosterFile = null;
       editPosterMode = "file";
+      selectedEditGenres = getMovieGenres(m);
+      selectedEditHype = Number(m.hype_score) >= 1 && Number(m.hype_score) <= 10 ? Number(m.hype_score) : 7;
 
       const previewHtml = m.poster_url
         ? `<img src="${escapeHtml(m.poster_url)}" alt="Превью" />`
@@ -2978,7 +3429,7 @@
           <div class="eyebrow" style="margin-bottom:6px;">РЕДАКТИРОВАНИЕ В SUPABASE</div>
           <h3 style="font-size:21px; font-weight:700; margin-bottom:18px;">${escapeHtml(m.title)}</h3>
 
-          <form onsubmit="handleEditMovieSubmit(event, '${escapeHtml(m.id)}')">
+          <form onsubmit="handleEditMovieSubmit(event, '${escapeJsAttr(m.id)}')">
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label">Название *</label>
@@ -2990,14 +3441,12 @@
               </div>
             </div>
 
-            <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label">Жанр</label>
-                <input type="text" id="ed-genre" class="form-input" value="${escapeHtml(m.genre || "")}" />
-              </div>
-              <div class="form-field">
-                <label class="form-label">Рейтинг</label>
-                <input type="text" id="ed-rating" class="form-input" value="${escapeHtml(m.rating || "")}" />
+            <div class="form-field">
+              <label class="form-label">Жанры (мультивыбор)</label>
+              <div class="genre-picker-wrap" id="ed-genres-picker"></div>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="ed-genre-custom-input" class="form-input" placeholder="Добавить свой жанр..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomGenreTag('ed');}" />
+                <button type="button" class="btn-ghost" style="flex-shrink:0;" onclick="addCustomGenreTag('ed')">+ Тег</button>
               </div>
             </div>
 
@@ -3012,10 +3461,40 @@
               <div class="form-field">
                 <label class="form-label">Статус</label>
                 <select id="ed-status" class="form-select">
-                  <option value="planned" ${m.status === "planned" ? "selected" : ""}>В планах (Предложения)</option>
-                  <option value="watched" ${m.status === "watched" ? "selected" : ""}>Уже посмотрели</option>
+                  <option value="pending" ${m.status === "pending" ? "selected" : ""}>На модерации</option>
+                  <option value="suggested" ${m.status === "suggested" ? "selected" : ""}>Предложенные</option>
+                  <option value="planned" ${m.status === "planned" ? "selected" : ""}>В планах к просмотру</option>
+                  <option value="watching" ${m.status === "watching" ? "selected" : ""}>На афише (Смотрим)</option>
+                  <option value="watched" ${m.status === "watched" ? "selected" : ""}>Просмотрено</option>
                 </select>
               </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label">Клубный рейтинг</label>
+                <input type="text" id="ed-rating" class="form-input" value="${escapeHtml(m.rating || "")}" placeholder="8.5" />
+              </div>
+              <div class="form-grid" style="gap:8px;">
+                <div class="form-field">
+                  <label class="form-label">IMDb</label>
+                  <input type="text" id="ed-imdb" class="form-input" value="${escapeHtml(m.imdb_rating ?? "")}" placeholder="8.6" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Кинопоиск</label>
+                  <input type="text" id="ed-kp" class="form-input" value="${escapeHtml(m.kp_rating ?? "")}" placeholder="8.7" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Ожидания компании (1–10) — <strong id="ed-hype-label" style="color:#fde68a;">${selectedEditHype}/10</strong></label>
+              <div class="hype-picker" id="ed-hype-picker"></div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Комментарий предложившего</label>
+              <textarea id="ed-suggest-comment" class="form-textarea" style="min-height:60px;">${escapeHtml(m.suggest_comment || "")}</textarea>
             </div>
 
             <div class="poster-box">
@@ -3049,12 +3528,14 @@
             </div>
 
             <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
-              <button type="button" class="btn-ghost" onclick="openDetailModal('${escapeHtml(m.id)}')">Отмена</button>
+              <button type="button" class="btn-ghost" onclick="openDetailModal('${escapeJsAttr(m.id)}')">Отмена</button>
               <button type="submit" class="btn-primary" id="ed-save-btn">Сохранить изменения</button>
             </div>
           </form>
         </div>
       `;
+      renderGenrePicker("ed");
+      renderHypePicker("ed");
     }
 
     function setPosterMode(prefix, mode) {
@@ -3102,11 +3583,23 @@
           ? registerFriendName(document.getElementById("ed-friend-new").value)
           : friendSel;
 
+        const genresArr = [...selectedEditGenres];
+        const imdbRaw = parseRatingValue(document.getElementById("ed-imdb").value);
+        const kpRaw = parseRatingValue(document.getElementById("ed-kp").value);
+        const worldVals = [imdbRaw, kpRaw].filter(n => !isNaN(n) && n > 0);
+        const worldRating = worldVals.length ? Number((worldVals.reduce((a, b) => a + b, 0) / worldVals.length).toFixed(1)) : null;
+
         const updates = {
           title: document.getElementById("ed-title").value.trim(),
           year: document.getElementById("ed-year").value.trim(),
-          genre: document.getElementById("ed-genre").value.trim(),
+          genre: genresArr.join(", ") || "Кино",
+          genres: genresArr,
           rating: document.getElementById("ed-rating").value.trim(),
+          imdb_rating: !isNaN(imdbRaw) && imdbRaw > 0 ? imdbRaw : null,
+          kp_rating: !isNaN(kpRaw) && kpRaw > 0 ? kpRaw : null,
+          world_rating: worldRating,
+          hype_score: selectedEditHype,
+          suggest_comment: document.getElementById("ed-suggest-comment").value.trim(),
           suggested_by: suggestedBy,
           status: document.getElementById("ed-status").value,
           description: document.getElementById("ed-description").value.trim(),
@@ -3114,6 +3607,7 @@
         };
         const updated = await updateMovieInSupabase(id, updates);
         pendingEditPosterFile = null;
+        updateAuthUI();
         renderDetailViewMode(updated);
         showToast("Изменения сохранены в Supabase");
       } catch (err) {
@@ -3141,51 +3635,31 @@
     }
 
     /* ==========================================================================
-       9. PROPOSE MODAL (TAB 1: SUPABASE ADD, TAB 2: GOOGLE FORM)
+       9. PROPOSE MODAL (NATIVE GLASSMORPHISM FORM + PREMODERATION)
        ========================================================================== */
-    function openProposeModal(defaultTab = "db", defaultStatus = "planned") {
-      document.getElementById("add-friend-select").innerHTML = buildFriendSelectOptions("Андрей");
+    function openProposeModal(defaultStatus) {
+      const adminMode = isAdmin();
+      const autoName = getCurrentDisplayName() || "Андрей";
+      if (autoName) registerFriendName(autoName);
+      document.getElementById("add-friend-select").innerHTML = buildFriendSelectOptions(autoName);
       document.getElementById("add-friend-new").style.display = "none";
-      document.getElementById("add-status").value = defaultStatus;
+      document.getElementById("add-admin-status-wrap").style.display = adminMode ? "flex" : "none";
+      document.getElementById("add-admin-ratings-wrap").style.display = adminMode ? "grid" : "none";
+      document.getElementById("add-status").value = adminMode ? (defaultStatus || "planned") : "pending";
+      document.getElementById("propose-mode-hint").textContent = adminMode
+        ? "Режим администратора: вы можете выбрать любой статус публикации сразу."
+        : "Заявка отправится на модерацию админу, а после одобрения появится в списке предложенных.";
+      document.getElementById("add-submit-btn").textContent = adminMode ? "Сохранить в базу" : "Отправить на модерацию";
+      selectedAddGenres = [];
+      selectedAddHype = 7;
+      renderGenrePicker("add");
+      renderHypePicker("add");
       setPosterMode("add", "file");
-      switchProposeTab(defaultTab);
-      renderGoogleEmbedPanel();
       document.getElementById("propose-modal").classList.add("open");
     }
 
     function closeProposeModal() {
       document.getElementById("propose-modal").classList.remove("open");
-    }
-
-    function switchProposeTab(tab) {
-      document.getElementById("ptab-db").classList.toggle("active", tab === "db");
-      document.getElementById("ptab-google").classList.toggle("active", tab === "google");
-      document.getElementById("propose-panel-db").style.display = tab === "db" ? "block" : "none";
-      document.getElementById("propose-panel-google").style.display = tab === "google" ? "block" : "none";
-    }
-
-    function renderGoogleEmbedPanel() {
-      const box = document.getElementById("embed-container");
-      const base = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`;
-      const embedUrl = `${base}?embedded=true`;
-
-      box.innerHTML = `
-        <div class="form-banner-wrap">
-          <img class="form-banner-img" src="${escapeHtml(BANNER_IMAGE_URL)}" alt="Баннер MOVIEFRIENDS"
-            onerror="this.closest('.form-banner-wrap').classList.add('is-hidden')" />
-        </div>
-        <iframe src="${escapeHtml(embedUrl)}" title="Форма киноклуба MOVIEFRIENDS"></iframe>
-        <div class="iframe-fallback-bar">
-          <span>Если форма не загрузилась в окне, откройте её напрямую:</span>
-          <a href="${escapeHtml(base)}" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="height:32px; padding:0 14px; font-size:12px;">Открыть форму ↗</a>
-        </div>
-      `;
-    }
-
-    function toggleCustomGenreInput(prefix) {
-      const sel = document.getElementById(`${prefix}-genre-select`);
-      const custom = document.getElementById(`${prefix}-genre-custom`);
-      custom.style.display = sel.value === "__custom__" ? "block" : "none";
     }
 
     function updateAddPosterPreview() {
@@ -3213,9 +3687,10 @@
       const title = document.getElementById("add-title").value.trim();
       if (!title) return;
 
+      const adminMode = isAdmin();
       const btn = document.getElementById("add-submit-btn");
       btn.disabled = true;
-      btn.textContent = "Сохранение...";
+      btn.textContent = "Отправка...";
 
       try {
         let posterUrl = "";
@@ -3226,42 +3701,53 @@
           posterUrl = document.getElementById("add-poster-url").value.trim();
         }
 
-        const genreSel = document.getElementById("add-genre-select").value;
-        const genre = genreSel === "__custom__"
-          ? document.getElementById("add-genre-custom").value.trim()
-          : genreSel;
-
         const friendSel = document.getElementById("add-friend-select").value;
         const suggestedBy = friendSel === "__new__"
           ? registerFriendName(document.getElementById("add-friend-new").value)
           : friendSel;
 
+        const genresArr = [...selectedAddGenres];
+        const finalStatus = adminMode ? document.getElementById("add-status").value : "pending";
         const payload = {
           title,
           year: document.getElementById("add-year").value.trim(),
-          genre: genre || "Кино",
-          rating: document.getElementById("add-rating").value.trim(),
-          suggested_by: suggestedBy || "Андрей",
-          status: document.getElementById("add-status").value,
+          genre: genresArr.join(", ") || "Кино",
+          genres: genresArr,
+          hype_score: selectedAddHype,
+          suggest_comment: document.getElementById("add-suggest-comment").value.trim(),
+          suggested_by: suggestedBy || getCurrentDisplayName() || "Участник",
+          status: finalStatus,
           description: document.getElementById("add-description").value.trim(),
           poster_url: posterUrl
         };
+
+        if (adminMode) {
+          const clubVal = document.getElementById("add-rating").value.trim();
+          const imdbRaw = parseRatingValue(document.getElementById("add-imdb").value);
+          const kpRaw = parseRatingValue(document.getElementById("add-kp").value);
+          if (clubVal) payload.rating = clubVal;
+          if (!isNaN(imdbRaw) && imdbRaw > 0) payload.imdb_rating = imdbRaw;
+          if (!isNaN(kpRaw) && kpRaw > 0) payload.kp_rating = kpRaw;
+          const worldVals = [imdbRaw, kpRaw].filter(n => !isNaN(n) && n > 0);
+          if (worldVals.length) payload.world_rating = Number((worldVals.reduce((a, b) => a + b, 0) / worldVals.length).toFixed(1));
+        }
 
         await insertMovieToSupabase(payload);
 
         e.target.reset();
         pendingAddPosterFile = null;
-        document.getElementById("add-genre-custom").style.display = "none";
+        selectedAddGenres = [];
+        selectedAddHype = 7;
         document.getElementById("add-friend-new").style.display = "none";
         document.getElementById("add-poster-file-label").textContent = "Сжатие до 900px → загрузка в Supabase Storage";
         document.getElementById("add-poster-preview-box").innerHTML = `<div class="poster-fallback" style="background:linear-gradient(135deg,#1d4ed8,#0b1b3a); padding:8px;"><span style="font-size:10px; color:#bfdbfe;">Превью</span></div>`;
         closeProposeModal();
-        showToast(`Фильм «${title}» добавлен для всех!`);
+        showToast(finalStatus === "pending" ? `Заявка «${title}» отправлена на модерацию админу!` : `Фильм «${title}» добавлен!`);
       } catch (err) {
         showToast(formatSupabaseError(err), true);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Сохранить в базу";
+        btn.textContent = isAdmin() ? "Сохранить в базу" : "Отправить на модерацию";
       }
     }
 
@@ -3279,6 +3765,7 @@
 
     function renderSettingsModal() {
       updateCloudUI();
+      renderSettingsAuthBox();
       document.getElementById("toggle-garland-btn").classList.toggle("on", UI_CONFIG.garland);
       document.getElementById("toggle-bokeh-btn").classList.toggle("on", UI_CONFIG.bokeh);
 
@@ -3336,7 +3823,204 @@
     /* ==========================================================================
        11. NAVIGATION, BAUBLES, DRAG-SCROLL & BOKEH CANVAS
        ========================================================================== */
+    /* ==========================================================================
+       10B. ADMIN PANEL (MODERATION, HERO LINEUP, PROFILES, BACKUP)
+       ========================================================================== */
+    function setAdminTab(tab) {
+      adminActiveTab = tab;
+      renderAdminView();
+    }
+
+    async function adminSetMovieStatus(id, nextStatus, refreshDetail = false) {
+      if (!isAdmin()) return showToast("Только для администратора", true);
+      try {
+        const updated = await updateMovieInSupabase(id, { status: nextStatus });
+        updateAuthUI();
+        if (refreshDetail) renderDetailViewMode(updated);
+        const meta = STATUS_META[nextStatus];
+        showToast(`Статус обновлён: ${meta ? meta.label : nextStatus}`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    async function adminDeleteMovie(id, title) {
+      if (!isAdmin()) return;
+      if (!confirm(`Удалить фильм «${title}» навсегда?`)) return;
+      try {
+        await deleteMovieFromSupabase(id);
+        updateAuthUI();
+        showToast(`Удалено: «${title}»`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    async function adminToggleUserRole(profileId, nextRole) {
+      if (!isAdmin() || !supabaseClient) return;
+      if (currentUser && profileId === currentUser.id) return showToast("Нельзя снять роль админа с себя", true);
+      try {
+        const { error } = await supabaseClient.from(PROFILES_TABLE).update({ role: nextRole }).eq("id", profileId);
+        if (error) throw error;
+        await loadProfilesForAdmin();
+        showToast(`Роль обновлена: ${nextRole}`);
+      } catch (err) {
+        showToast(formatSupabaseError(err), true);
+      }
+    }
+
+    function downloadJsonBackup() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        project: "MOVIEFRIENDS",
+        movies,
+        profiles: profilesList
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `moviefriends_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON-бэкап скачан");
+    }
+
+    function renderAdminView() {
+      const box = document.getElementById("admin-panel-content");
+      const strip = document.getElementById("admin-stat-strip");
+      if (!box || !strip) return;
+      if (!isAdmin()) {
+        box.innerHTML = `<div class="settings-section">Доступ только для администратора. Войдите в аккаунт.</div>`;
+        return;
+      }
+      const counts = {
+        pending: movies.filter(m => m.status === "pending").length,
+        suggested: movies.filter(m => m.status === "suggested").length,
+        planned: movies.filter(m => m.status === "planned").length,
+        watching: movies.filter(m => m.status === "watching").length,
+        watched: movies.filter(m => m.status === "watched").length
+      };
+      strip.innerHTML = `
+        <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#fca5a5;">${counts.pending}</div><div style="font-size:12px; color:var(--text-secondary);">На модерации</div></div>
+        <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#7dd3fc;">${counts.watching}</div><div style="font-size:12px; color:var(--text-secondary);">На афише</div></div>
+        <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#fde68a;">${counts.suggested}</div><div style="font-size:12px; color:var(--text-secondary);">Предложенные</div></div>
+        <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#fff;">${counts.planned}</div><div style="font-size:12px; color:var(--text-secondary);">В планах</div></div>
+        <div class="admin-stat-tile"><div style="font-size:22px; font-weight:800; color:#6ee7b7;">${counts.watched}</div><div style="font-size:12px; color:var(--text-secondary);">Просмотрено</div></div>
+      `;
+      ["moderation", "hero", "profiles", "tools"].forEach(t => {
+        const b = document.getElementById(`admtab-${t}`);
+        if (b) b.classList.toggle("active", adminActiveTab === t);
+      });
+
+      if (adminActiveTab === "moderation") {
+        const pending = movies.filter(m => m.status === "pending");
+        if (!pending.length) {
+          box.innerHTML = `<div class="settings-section" style="text-align:center; padding:32px; color:var(--text-secondary);">Очередь модерации пуста — новых заявок нет.</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="admin-grid">` + pending.map(m => {
+          const thumb = m.poster_url
+            ? `<img src="${escapeHtml(m.poster_url)}" alt="" />`
+            : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:4px;"></div>`;
+          return `
+            <div class="admin-card">
+              <div class="admin-card-top">
+                <div class="admin-mini-poster">${thumb}</div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:16px; font-weight:700; color:#fff;">${escapeHtml(m.title)} ${m.year ? `<span style="color:var(--text-muted); font-weight:500;">(${escapeHtml(m.year)})</span>` : ""}</div>
+                  <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">От: <strong style="color:#e0f2fe;">${escapeHtml(m.suggested_by || "Не указан")}</strong>${m.hype_score ? ` • <span style="color:#fde68a; font-weight:700;">🔥 ${escapeHtml(m.hype_score)}/10</span>` : ""}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;">${getMovieGenres(m).map(g => `<span class="genre-chip-readonly" style="font-size:11px; padding:2px 8px;">${escapeHtml(g)}</span>`).join("")}</div>
+                </div>
+              </div>
+              ${m.suggest_comment ? `<div class="suggest-comment-box">${escapeHtml(m.suggest_comment)}</div>` : ""}
+              ${m.description ? `<div style="font-size:13px; color:var(--text-secondary);">${escapeHtml(m.description)}</div>` : ""}
+              <div class="admin-actions-row">
+                <button type="button" class="btn-primary btn-sm" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'suggested')">✓ В предложенные</button>
+                <button type="button" class="btn-ghost btn-sm" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned')">★ В планы</button>
+                <button type="button" class="btn-ghost btn-sm" onclick="openDetailModal('${escapeJsAttr(m.id)}', true)">✎ Ред.</button>
+                <button type="button" class="btn-danger btn-sm" onclick="adminDeleteMovie('${escapeJsAttr(m.id)}', '${escapeJsAttr(m.title)}')">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else if (adminActiveTab === "hero") {
+        const watching = movies.filter(m => m.status === "watching");
+        const candidates = movies.filter(m => m.status === "planned" || m.status === "suggested");
+        box.innerHTML = `
+          <div class="settings-section">
+            <div class="settings-section-title">Сейчас на главной афише (${watching.length})</div>
+            <div class="rank-list" style="margin-bottom:0;">
+              ${watching.length ? watching.map(m => `
+                <div class="rank-row" style="cursor:default;">
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:15px; font-weight:700; color:#fff;">${escapeHtml(m.title)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by].filter(Boolean).map(escapeHtml).join(" • ")}</div>
+                  </div>
+                  <button type="button" class="btn-ghost btn-sm" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'planned')">← В планы</button>
+                  <button type="button" class="btn-primary btn-sm" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watched')">✓ Просмотрено</button>
+                </div>
+              `).join("") : `<div style="color:var(--text-muted); font-size:13.5px;">На афише пока никого нет. Выберите фильмы ниже.</div>`}
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">Добавить на афишу из планов и предложенных (${candidates.length})</div>
+            <div class="rank-list" style="margin-bottom:0;">
+              ${candidates.length ? candidates.map(m => `
+                <div class="rank-row" style="cursor:default;">
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:15px; font-weight:700; color:#fff;">${escapeHtml(m.title)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml((STATUS_META[m.status] && STATUS_META[m.status].label) || m.status)} • ${escapeHtml(m.suggested_by || "—")}${m.hype_score ? ` • 🔥 ${m.hype_score}/10` : ""}</div>
+                  </div>
+                  <button type="button" class="btn-primary btn-sm" onclick="adminSetMovieStatus('${escapeJsAttr(m.id)}', 'watching')">▶ На афишу</button>
+                </div>
+              `).join("") : `<div style="color:var(--text-muted); font-size:13.5px;">Нет доступных фильмов.</div>`}
+            </div>
+          </div>
+        `;
+      } else if (adminActiveTab === "profiles") {
+        box.innerHTML = `
+          <div class="settings-section">
+            <div class="settings-section-title">Зарегистрированные профили (${profilesList.length})</div>
+            <div class="settings-section-sub">Управляйте правами участников. Роль admin даёт доступ к модерации, афише и редактированию всех фильмов.</div>
+            <div class="rank-list" style="margin-bottom:0;">
+              ${profilesList.length ? profilesList.map(p => {
+                const isSelf = currentUser && p.id === currentUser.id;
+                const isAdm = p.role === "admin";
+                return `
+                  <div class="rank-row" style="cursor:default;">
+                    <div class="friend-avatar" style="width:36px; height:36px; font-size:14px;">${escapeHtml((p.display_name || "U").charAt(0).toUpperCase())}</div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:15px; font-weight:700; color:#fff;">${escapeHtml(p.display_name || "Без имени")}${isSelf ? " (Вы)" : ""}</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">Роль: <strong>${escapeHtml(p.role)}</strong></div>
+                    </div>
+                    ${!isSelf ? `<button type="button" class="btn-ghost btn-sm" onclick="adminToggleUserRole('${escapeJsAttr(p.id)}', '${isAdm ? "user" : "admin"}')">${isAdm ? "Снять админа" : "Сделать админом"}</button>` : `<span class="genre-chip-readonly">Владелец</span>`}
+                  </div>
+                `;
+              }).join("") : `<div style="color:var(--text-muted); font-size:13.5px;">Профили ещё не загружены.</div>`}
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="settings-section">
+            <div class="settings-section-title">Экспорт JSON-бэкапа</div>
+            <div class="settings-section-sub">Скачает все фильмы (${movies.length}) и профили (${profilesList.length}) в один JSON-файл.</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="downloadJsonBackup()">⬇ Скачать JSON-бэкап</button>
+              <button type="button" class="btn-ghost" onclick="loadMoviesFromSupabase(true); loadProfilesForAdmin();">↻ Синхронизировать базу</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
     function switchView(viewName) {
+      if (viewName === "admin" && !isAdmin()) {
+        showToast("Войдите под аккаунтом администратора", true);
+        openAuthModal();
+        return;
+      }
       currentView = viewName;
       document.querySelectorAll(".nav-item, .mobile-nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewName);
@@ -3359,11 +4043,13 @@
 
     function renderAll() {
       updateCloudUI();
+      updateAuthUI();
       renderHeroStage();
       renderShelves();
       renderProposalsView();
       renderWatchedView();
       renderRatingView();
+      if (currentView === "admin" || isAdmin()) renderAdminView();
     }
 
     function renderBottomBaubles() {
@@ -3470,6 +4156,7 @@
         closeDetailModal();
         closeProposeModal();
         closeSettingsModal();
+        closeAuthModal();
         toggleSearchBar(false);
       } else if (currentView === "home" && !document.querySelector(".modal-backdrop.open") && !document.getElementById("live-search-bar").classList.contains("open")) {
         if (e.key === "ArrowLeft") stepHero(-1);
@@ -3483,12 +4170,13 @@
       bindSafeBackdropClose("detail-modal", closeDetailModal, () => isDetailEditing);
       bindSafeBackdropClose("propose-modal", closeProposeModal);
       bindSafeBackdropClose("settings-modal", closeSettingsModal);
+      bindSafeBackdropClose("auth-modal", closeAuthModal);
       renderBottomBaubles();
       applyAppearance();
       initAmbientCanvas();
       animateAmbient();
       initSupabase();
-      loadMoviesFromSupabase(false);
+      loadInitialAuthAndData();
     });
   </script>
 </body>
