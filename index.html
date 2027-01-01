@@ -2109,6 +2109,49 @@
   .poster-frame .vote-quick-btn.is-voted {
     background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
   }
+  /* PATCH_V2_2_3_STATIC_POSTER_VOTE_RELIABILITY */
+  /* Keep poster image rock-solid during button clicks; animate only the clicked button */
+  .poster-frame {
+    isolation: isolate;
+  }
+  .poster-frame img {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .poster-frame .watched-quick-btn,
+  .poster-frame .vote-quick-btn {
+    touch-action: manipulation;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .poster-frame .watched-quick-btn > *,
+  .poster-frame .vote-quick-btn > * {
+    pointer-events: none;
+  }
+  .watched-quick-btn .watch-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .watched-quick-btn .watch-cnt:empty {
+    display: none;
+  }
+  .poster-frame .watched-quick-btn:active,
+  .poster-frame .vote-quick-btn:active {
+    transform: scale(0.92) translateZ(0);
+  }
+  .watched-quick-btn.is-busy,
+  .vote-quick-btn.is-busy {
+    opacity: 0.78;
+  }
+  .watched-quick-btn.pop {
+    animation: watchBtnPop 0.34s var(--ease-luxury);
+  }
+  @keyframes watchBtnPop {
+    0% { transform: scale(1) translateZ(0); }
+    45% { transform: scale(1.18) translateZ(0); }
+    100% { transform: scale(1) translateZ(0); }
+  }
   </style>
 </head>
 <body>
@@ -2654,6 +2697,8 @@
     let movieRatings = [];
     let movieVotes = [];
     const voteInFlight = new Set();
+    const reactionInFlight = new Set();
+    const pollVoteInFlight = new Set();
     let activePolls = [];
     let pollVotes = [];
     let currentDetailMovieId = null;
@@ -2661,10 +2706,16 @@
     let realtimeReloadTimer = null;
     let realtimeStatus = "connecting";
     let lastLocalSocialMutationAt = 0;
+    let lastLocalSocialTable = "";
     let pendingRealtimeMovies = false;
 
-    function markLocalSocialMutation() {
+    function markLocalSocialMutation(tableName = "") {
       lastLocalSocialMutationAt = Date.now();
+      if (tableName) lastLocalSocialTable = tableName;
+    }
+
+    function hasSocialMutationInFlight() {
+      return voteInFlight.size > 0 || reactionInFlight.size > 0 || pollVoteInFlight.size > 0;
     }
 
     function isAdmin() {
@@ -2731,16 +2782,16 @@
           supabaseClient.from(POLL_VOTES_TABLE).select("id, poll_id, movie_id, user_id, member_name, created_at"),
           fetchProfilesSafe()
         ]);
-        if (!ratingsRes.error && Array.isArray(ratingsRes.data)) {
+        if (!ratingsRes.error && Array.isArray(ratingsRes.data) && reactionInFlight.size === 0) {
           movieRatings = ratingsRes.data;
         }
-        if (!votesCardRes.error && Array.isArray(votesCardRes.data)) {
+        if (!votesCardRes.error && Array.isArray(votesCardRes.data) && voteInFlight.size === 0) {
           movieVotes = votesCardRes.data;
         }
         if (!pollsRes.error && Array.isArray(pollsRes.data)) {
           activePolls = pollsRes.data;
         }
-        if (!votesPollRes.error && Array.isArray(votesPollRes.data)) {
+        if (!votesPollRes.error && Array.isArray(votesPollRes.data) && pollVoteInFlight.size === 0) {
           pollVotes = votesPollRes.data;
         }
         if (Array.isArray(profilesData) && profilesData.length) {
@@ -3170,12 +3221,29 @@
       }
     }
 
-    function scheduleRealtimeSync(includeMovies = true) {
+    function scheduleRealtimeSync(includeMovies = true, rtMeta = null) {
+      if (!includeMovies && rtMeta && currentUser) {
+        const rec = rtMeta.new || rtMeta.old || null;
+        const isOwnRow = Boolean(rec && rec.user_id && String(rec.user_id) === String(currentUser.id));
+        if (isOwnRow && (Date.now() - lastLocalSocialMutationAt) < 2500) {
+          return;
+        }
+      }
       pendingRealtimeMovies = pendingRealtimeMovies || Boolean(includeMovies);
       if (realtimeReloadTimer) clearTimeout(realtimeReloadTimer);
-      const isRecentLocalSocial = !pendingRealtimeMovies && (Date.now() - lastLocalSocialMutationAt) < 1200;
-      const delay = isRecentLocalSocial ? 650 : 220;
+      const recentSameTable = Boolean(
+        !pendingRealtimeMovies &&
+        rtMeta &&
+        rtMeta.table &&
+        rtMeta.table === lastLocalSocialTable &&
+        (Date.now() - lastLocalSocialMutationAt) < 1800
+      );
+      const delay = hasSocialMutationInFlight() ? 450 : (recentSameTable ? 1100 : 240);
       realtimeReloadTimer = setTimeout(async () => {
+        if (!pendingRealtimeMovies && hasSocialMutationInFlight()) {
+          scheduleRealtimeSync(false, rtMeta);
+          return;
+        }
         const needMovies = pendingRealtimeMovies;
         pendingRealtimeMovies = false;
         realtimeReloadTimer = null;
@@ -3196,24 +3264,24 @@
         }
         realtimeStatus = "connecting";
         realtimeChannel = supabaseClient
-          .channel("moviefriends-realtime-v221")
+          .channel("moviefriends-realtime-v223")
           .on("postgres_changes", { event: "*", schema: "public", table: MOVIES_TABLE }, () => {
-            scheduleRealtimeSync(true);
+            scheduleRealtimeSync(true, { table: MOVIES_TABLE });
           })
-          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_RATINGS_TABLE }, () => {
-            scheduleRealtimeSync(false);
+          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_RATINGS_TABLE }, payload => {
+            scheduleRealtimeSync(false, { table: MOVIE_RATINGS_TABLE, new: payload && payload.new, old: payload && payload.old });
           })
-          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_VOTES_TABLE }, () => {
-            scheduleRealtimeSync(false);
+          .on("postgres_changes", { event: "*", schema: "public", table: MOVIE_VOTES_TABLE }, payload => {
+            scheduleRealtimeSync(false, { table: MOVIE_VOTES_TABLE, new: payload && payload.new, old: payload && payload.old });
           })
           .on("postgres_changes", { event: "*", schema: "public", table: PROFILES_TABLE }, () => {
-            scheduleRealtimeSync(false);
+            scheduleRealtimeSync(false, { table: PROFILES_TABLE });
           })
           .on("postgres_changes", { event: "*", schema: "public", table: POLLS_TABLE }, () => {
-            scheduleRealtimeSync(false);
+            scheduleRealtimeSync(false, { table: POLLS_TABLE });
           })
-          .on("postgres_changes", { event: "*", schema: "public", table: POLL_VOTES_TABLE }, () => {
-            scheduleRealtimeSync(false);
+          .on("postgres_changes", { event: "*", schema: "public", table: POLL_VOTES_TABLE }, payload => {
+            scheduleRealtimeSync(false, { table: POLL_VOTES_TABLE, new: payload && payload.new, old: payload && payload.old });
           })
           .subscribe(status => {
             if (status === "SUBSCRIBED") realtimeStatus = "online";
@@ -3849,8 +3917,21 @@
 
     function getClubRatingStats(movieId) {
       const rows = getMovieRatingsList(movieId);
-      const scored = rows.filter(r => r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0);
-      const watchedCount = rows.filter(r => Boolean(r.watched) || (r.score !== null && Number(r.score) > 0)).length;
+      const byUser = new Map();
+      rows.forEach(r => {
+        const key = r.user_id
+          ? ("u:" + String(r.user_id))
+          : ("n:" + String(r.member_name || r.id || "").trim().toLowerCase());
+        const prev = byUser.get(key);
+        const hasScore = r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0;
+        const prevHasScore = prev && prev.score !== null && prev.score !== undefined && !isNaN(Number(prev.score)) && Number(prev.score) > 0;
+        if (!prev || (hasScore && !prevHasScore) || (hasScore === prevHasScore && String(r.created_at || "") >= String(prev.created_at || ""))) {
+          byUser.set(key, r);
+        }
+      });
+      const deduped = Array.from(byUser.values());
+      const scored = deduped.filter(r => r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0);
+      const watchedCount = deduped.filter(r => Boolean(r.watched) || (r.score !== null && Number(r.score) > 0)).length;
       if (!scored.length) {
         return { avg: NaN, avgText: "", count: 0, watchedCount };
       }
@@ -3928,35 +4009,36 @@
       const existing = getMyMovieVoteRow(movieId);
       const snapshot = movieVotes.map(v => ({ ...v }));
       const displayName = getCurrentDisplayName() || "Участник";
-      markLocalSocialMutation();
+      markLocalSocialMutation(MOVIE_VOTES_TABLE);
 
       if (existing) {
-        // Remove vote (1 vote max per user per movie — click again removes)
-        movieVotes = movieVotes.filter(v => v.id !== existing.id);
+        // Remove vote reliably by (movie_id, user_id)
+        movieVotes = movieVotes.filter(
+          v => !(String(v.movie_id) === String(movieId) && String(v.user_id) === String(currentUser.id))
+        );
         syncMovieCardsInDom(movieId, { skipRatings: true });
         refreshOpenDetailModalSocialOnly(movieId);
         try {
-          if (!String(existing.id).startsWith("temp_mv_")) {
-            const { error } = await supabaseClient
-              .from(MOVIE_VOTES_TABLE)
-              .delete()
-              .eq("id", existing.id);
-            if (error) throw error;
-          }
-          markLocalSocialMutation();
+          const { error } = await supabaseClient
+            .from(MOVIE_VOTES_TABLE)
+            .delete()
+            .eq("movie_id", movieId)
+            .eq("user_id", currentUser.id);
+          if (error) throw error;
+          markLocalSocialMutation(MOVIE_VOTES_TABLE);
           showToast("Ваш голос снят");
         } catch (err) {
           movieVotes = snapshot;
-          syncMovieCardsInDom(movieId, { skipRatings: true });
-          refreshOpenDetailModalSocialOnly(movieId);
           showToast(formatSupabaseError(err), true);
         } finally {
           voteInFlight.delete(movieId);
+          syncMovieCardsInDom(movieId, { skipRatings: true });
+          refreshOpenDetailModalSocialOnly(movieId);
         }
         return;
       }
 
-      // Add 1 vote with burst animation
+      // Add 1 vote with button-only feedback
       spawnVoteBurstAnimation(anchorEl, "+1 🔥");
       const tempId = "temp_mv_" + Date.now();
       movieVotes.push({
@@ -3980,25 +4062,39 @@
           .select("id, movie_id, user_id, member_name, created_at")
           .single();
         if (error) throw error;
-        movieVotes = movieVotes.filter(v => v.id !== tempId && v.id !== data.id);
+        movieVotes = movieVotes.filter(
+          v => v.id !== tempId && v.id !== data.id &&
+            !(String(v.movie_id) === String(movieId) && String(v.user_id) === String(currentUser.id))
+        );
         movieVotes.push(data);
-        markLocalSocialMutation();
-        syncMovieCardsInDom(movieId, { skipRatings: true });
-        refreshOpenDetailModalSocialOnly(movieId);
+        markLocalSocialMutation(MOVIE_VOTES_TABLE);
       } catch (err) {
-        movieVotes = snapshot;
-        syncMovieCardsInDom(movieId, { skipRatings: true });
-        refreshOpenDetailModalSocialOnly(movieId);
         if (String(err && err.code) === "23505") {
-          showToast("Вы уже проголосовали за этот фильм");
-          await loadSocialDataFromSupabase();
-          syncMovieCardsInDom(movieId, { skipRatings: true });
-          refreshOpenDetailModalSocialOnly(movieId);
+          // Already voted in DB (e.g. from another tab) — keep synced row instead of rolling back
+          const { data: existingDb } = await supabaseClient
+            .from(MOVIE_VOTES_TABLE)
+            .select("id, movie_id, user_id, member_name, created_at")
+            .eq("movie_id", movieId)
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+          if (existingDb) {
+            movieVotes = movieVotes.filter(
+              v => v.id !== tempId && v.id !== existingDb.id &&
+                !(String(v.movie_id) === String(movieId) && String(v.user_id) === String(currentUser.id))
+            );
+            movieVotes.push(existingDb);
+          } else {
+            movieVotes = snapshot;
+          }
+          markLocalSocialMutation(MOVIE_VOTES_TABLE);
         } else {
+          movieVotes = snapshot;
           showToast(formatSupabaseError(err), true);
         }
       } finally {
         voteInFlight.delete(movieId);
+        syncMovieCardsInDom(movieId, { skipRatings: true });
+        refreshOpenDetailModalSocialOnly(movieId);
       }
     }
     function getMyMovieRatingRow(movieId) {
@@ -4015,44 +4111,77 @@
       return Boolean(row && (row.watched || (row.score !== null && Number(row.score) > 0)));
     }
 
-    async function upsertMyMovieReaction(movieId, { score, watched }) {
-      if (!supabaseClient) return showToast("Нет подключения к Supabase", true);
+    async function upsertMyMovieReaction(movieId, { score, watched, popWatch = false }) {
+      if (!supabaseClient) {
+        showToast("Нет подключения к Supabase", true);
+        return false;
+      }
       if (!currentUser) {
         showToast("Войдите в аккаунт, чтобы ставить оценки и отмечать просмотр");
         openAuthModal();
-        return;
+        return false;
       }
+      if (reactionInFlight.has(movieId)) return false;
+      reactionInFlight.add(movieId);
+
       const displayName = getCurrentDisplayName() || "Участник";
+      const myNames = getNamesMatchingCanonical(displayName);
       const existing = getMyMovieRatingRow(movieId);
       const snapshot = movieRatings.map(r => ({ ...r }));
       const cleanScore = (score !== null && score !== undefined && !isNaN(Number(score)) && Number(score) > 0)
         ? Number(score)
         : null;
       const finalWatched = cleanScore !== null ? true : Boolean(watched);
-      markLocalSocialMutation();
+      markLocalSocialMutation(MOVIE_RATINGS_TABLE);
 
-      // Optimistic local update
-      if (existing) {
-        existing.score = cleanScore;
-        existing.watched = finalWatched;
-        existing.member_name = displayName;
-        existing.user_id = currentUser.id;
-      } else {
-        movieRatings.push({
-          id: "temp_" + Date.now(),
-          movie_id: movieId,
-          user_id: currentUser.id,
-          member_name: displayName,
-          score: cleanScore,
-          watched: finalWatched,
-          created_at: new Date().toISOString()
-        });
-      }
-      syncMovieSocialState(movieId);
+      // Optimistic local update (deduplicate any stale rows for this user/movie)
+      const optimisticId = existing && !String(existing.id).startsWith("temp_")
+        ? existing.id
+        : ("temp_" + Date.now());
+      movieRatings = movieRatings.filter(r => {
+        if (String(r.movie_id) !== String(movieId)) return true;
+        if (r.user_id && String(r.user_id) === String(currentUser.id)) return false;
+        if (!r.user_id && myNames.has((r.member_name || "").trim().toLowerCase())) return false;
+        return true;
+      });
+      movieRatings.push({
+        id: optimisticId,
+        movie_id: movieId,
+        user_id: currentUser.id,
+        member_name: displayName,
+        score: cleanScore,
+        watched: finalWatched,
+        created_at: (existing && existing.created_at) || new Date().toISOString()
+      });
+      syncMovieSocialState(movieId, { popWatch });
 
+      let ok = false;
       try {
         let saved = null;
-        if (existing && !String(existing.id).startsWith("temp_")) {
+        // Check existing DB row(s) for this user+movie so we never create duplicates
+        const { data: existingRows, error: findErr } = await supabaseClient
+          .from(MOVIE_RATINGS_TABLE)
+          .select("id")
+          .eq("movie_id", movieId)
+          .eq("user_id", currentUser.id);
+
+        const dbIds = (!findErr && Array.isArray(existingRows)) ? existingRows.map(x => x.id) : [];
+
+        if (dbIds.length > 0) {
+          const { data, error } = await supabaseClient
+            .from(MOVIE_RATINGS_TABLE)
+            .update({
+              score: cleanScore,
+              watched: finalWatched,
+              member_name: displayName,
+              user_id: currentUser.id
+            })
+            .eq("movie_id", movieId)
+            .eq("user_id", currentUser.id)
+            .select("id, movie_id, member_name, user_id, score, watched, created_at");
+          if (error) throw error;
+          saved = Array.isArray(data) && data.length ? data[0] : null;
+        } else if (existing && !String(existing.id).startsWith("temp_") && !existing.user_id) {
           const { data, error } = await supabaseClient
             .from(MOVIE_RATINGS_TABLE)
             .update({
@@ -4081,21 +4210,29 @@
           if (error) throw error;
           saved = data;
         }
+
         if (saved) {
-          movieRatings = movieRatings.filter(r =>
-            r.id !== saved.id &&
-            !(String(r.id).startsWith("temp_") && r.movie_id === movieId && r.user_id === currentUser.id)
-          );
+          movieRatings = movieRatings.filter(r => {
+            if (String(r.movie_id) !== String(movieId)) return true;
+            if (r.id === saved.id) return false;
+            if (r.user_id && String(r.user_id) === String(currentUser.id)) return false;
+            if (!r.user_id && myNames.has((r.member_name || "").trim().toLowerCase())) return false;
+            return true;
+          });
           movieRatings.push(saved);
         }
-        markLocalSocialMutation();
-        syncMovieSocialState(movieId);
+        markLocalSocialMutation(MOVIE_RATINGS_TABLE);
+        ok = true;
       } catch (err) {
         movieRatings = snapshot;
-        syncMovieSocialState(movieId);
         showToast(formatSupabaseError(err), true);
+      } finally {
+        reactionInFlight.delete(movieId);
+        syncMovieSocialState(movieId);
       }
+      return ok;
     }
+
     async function toggleMyWatchedQuick(event, movieId) {
       if (event) {
         event.preventDefault();
@@ -4106,14 +4243,16 @@
         openAuthModal();
         return;
       }
+      if (reactionInFlight.has(movieId)) return;
       const existing = getMyMovieRatingRow(movieId);
       const currentlyWatched = Boolean(existing && (existing.watched || (existing.score !== null && Number(existing.score) > 0)));
       const nextWatched = !currentlyWatched;
       const nextScore = nextWatched ? (existing && existing.score ? Number(existing.score) : null) : null;
-      await upsertMyMovieReaction(movieId, { score: nextScore, watched: nextWatched });
-      showToast(nextWatched ? "Личная отметка: «Я смотрел»" : "Личная отметка «Я смотрел» снята");
+      const ok = await upsertMyMovieReaction(movieId, { score: nextScore, watched: nextWatched, popWatch: true });
+      if (ok) {
+        showToast(nextWatched ? "Личная отметка: «Я смотрел»" : "Личная отметка «Я смотрел» снята");
+      }
     }
-
     async function setMyMovieScore(movieId, scoreValue) {
       if (!currentUser) {
         showToast("Войдите в аккаунт, чтобы поставить оценку");
@@ -4156,6 +4295,35 @@
       return `<div class="dual-rating-stack">${badges.join("")}</div>`;
     }
 
+    function getDualRatingSignature(m) {
+      const club = getEffectiveClubRating(m);
+      const world = getWorldRatingValue(m);
+      const hype = (!club && !world && m.hype_score) ? String(m.hype_score) : "";
+      return `${club ? club.text + "/" + club.count : ""}|${world}|${hype}`;
+    }
+
+    function getMovieCardStaticSignature(m) {
+      return [
+        m.id,
+        m.title || "",
+        m.year || "",
+        m.poster_url || "",
+        m.status || "",
+        resolveCanonicalMemberName(m.suggested_by, null),
+        formatGenresCompact(m, 3)
+      ].join("|");
+    }
+
+    function triggerButtonPop(btn) {
+      if (!btn) return;
+      btn.classList.remove("pop");
+      clearTimeout(btn._popTimer);
+      requestAnimationFrame(() => {
+        btn.classList.add("pop");
+        btn._popTimer = setTimeout(() => btn.classList.remove("pop"), 360);
+      });
+    }
+
     function syncMovieCardsInDom(movieId, opts = {}) {
       const m = movies.find(x => String(x.id) === String(movieId));
       if (!m) return;
@@ -4170,35 +4338,66 @@
       const eyeIcon = watchedMe
         ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
         : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
-      const dualHtml = opts.skipRatings ? null : renderDualRatingStack(m);
+
+      const nextVotedState = votedMe ? "1" : "0";
+      const nextVotesCount = String(votesList.length);
+      const nextWatchedState = watchedMe ? "1" : "0";
+      const nextWatchedCount = String(stats.watchedCount);
+      const nextWatchedTitle = watchedMe
+        ? "Я смотрел (личная отметка — нажмите, чтобы снять)"
+        : "Личная отметка «Я смотрел»";
+      const nextDualSig = opts.skipRatings ? null : getDualRatingSignature(m);
 
       document.querySelectorAll(".poster-card[data-movie-id]").forEach(card => {
         if (card.dataset.movieId !== String(m.id)) return;
+
         const voteBtn = card.querySelector(".vote-quick-btn");
         if (voteBtn) {
-          voteBtn.classList.toggle("is-voted", votedMe);
-          voteBtn.title = voteTitle;
-          const cntSpan = voteBtn.querySelector("span");
-          if (cntSpan) cntSpan.textContent = String(votesList.length);
-          if (opts.popVote) {
-            voteBtn.classList.remove("pop");
-            void voteBtn.offsetWidth;
-            voteBtn.classList.add("pop");
-            clearTimeout(voteBtn._popTimer);
-            voteBtn._popTimer = setTimeout(() => voteBtn.classList.remove("pop"), 400);
+          if (voteBtn.dataset.votedState !== nextVotedState) {
+            voteBtn.dataset.votedState = nextVotedState;
+            voteBtn.classList.toggle("is-voted", votedMe);
           }
+          if (voteBtn.dataset.votesCount !== nextVotesCount) {
+            voteBtn.dataset.votesCount = nextVotesCount;
+            const cntSpan = voteBtn.querySelector(".vote-cnt") || voteBtn.querySelector("span");
+            if (cntSpan) cntSpan.textContent = nextVotesCount;
+          }
+          if (voteBtn.title !== voteTitle) {
+            voteBtn.title = voteTitle;
+          }
+          voteBtn.classList.toggle("is-busy", voteInFlight.has(m.id));
+          if (opts.popVote) triggerButtonPop(voteBtn);
         }
+
         const watchBtn = card.querySelector(".watched-quick-btn");
         if (watchBtn) {
-          watchBtn.classList.toggle("is-watched", watchedMe);
-          watchBtn.title = watchedMe
-            ? "Я смотрел (личная отметка — нажмите, чтобы снять)"
-            : "Личная отметка «Я смотрел»";
-          watchBtn.innerHTML = eyeIcon + (stats.watchedCount > 0 ? `<span>${stats.watchedCount}</span>` : "");
+          if (watchBtn.dataset.watchedState !== nextWatchedState) {
+            watchBtn.dataset.watchedState = nextWatchedState;
+            watchBtn.classList.toggle("is-watched", watchedMe);
+            const icoSpan = watchBtn.querySelector(".watch-ico");
+            if (icoSpan) {
+              icoSpan.innerHTML = eyeIcon;
+            } else {
+              watchBtn.innerHTML = `<span class="watch-ico">${eyeIcon}</span><span class="watch-cnt">${stats.watchedCount > 0 ? nextWatchedCount : ""}</span>`;
+            }
+          }
+          if (watchBtn.dataset.watchedCount !== nextWatchedCount) {
+            watchBtn.dataset.watchedCount = nextWatchedCount;
+            const cntSpan = watchBtn.querySelector(".watch-cnt");
+            if (cntSpan) cntSpan.textContent = stats.watchedCount > 0 ? nextWatchedCount : "";
+          }
+          if (watchBtn.title !== nextWatchedTitle) {
+            watchBtn.title = nextWatchedTitle;
+          }
+          watchBtn.classList.toggle("is-busy", reactionInFlight.has(m.id));
+          if (opts.popWatch) triggerButtonPop(watchBtn);
         }
+
         if (!opts.skipRatings) {
           const frame = card.querySelector(".poster-frame");
-          if (frame) {
+          if (frame && frame.dataset.dualSig !== nextDualSig) {
+            frame.dataset.dualSig = nextDualSig;
+            const dualHtml = renderDualRatingStack(m);
             const existingStack = frame.querySelector(".dual-rating-stack");
             if (dualHtml) {
               if (existingStack) {
@@ -4216,8 +4415,8 @@
       });
     }
 
-    function syncMovieSocialState(movieId) {
-      syncMovieCardsInDom(movieId);
+    function syncMovieSocialState(movieId, opts = {}) {
+      syncMovieCardsInDom(movieId, opts);
       refreshOpenDetailModalSocialOnly(movieId);
       if (currentView === "home") renderHeroStage();
       else if (currentView === "rating") renderRatingView();
@@ -4243,10 +4442,12 @@
       }
       refreshOpenDetailModalSocialOnly();
     }
+
     function renderPosterCardHtml(m) {
       const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
       const genresCompact = formatGenresCompact(m, 3);
       const dualBadges = renderDualRatingStack(m);
+      const dualSig = getDualRatingSignature(m);
       const stats = getClubRatingStats(m.id);
       const watchedMe = isWatchedByMe(m.id);
       const votesList = getMovieVotesList(m.id);
@@ -4273,12 +4474,12 @@
 
       return `
         <article class="poster-card" data-movie-id="${escapeHtml(m.id)}" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
-          <div class="poster-frame">
+          <div class="poster-frame" data-dual-sig="${escapeHtml(dualSig)}">
             ${imgHtml}
             ${fallbackHtml}
             ${dualBadges}
-            <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (личная отметка — нажмите, чтобы снять)" : "Личная отметка «Я смотрел»"}" aria-label="Я смотрел">${eyeIcon}${stats.watchedCount > 0 ? `<span>${stats.watchedCount}</span>` : ""}</button>
-            <button type="button" class="vote-quick-btn ${votedMe ? "is-voted" : ""}" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')" title="${escapeHtml(voteTitle)}" aria-label="Голосовать за фильм">🔥<span>${votesList.length}</span></button>
+            <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" data-watched-state="${watchedMe ? "1" : "0"}" data-watched-count="${stats.watchedCount}" onmousedown="event.stopPropagation()" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (личная отметка — нажмите, чтобы снять)" : "Личная отметка «Я смотрел»"}" aria-label="Я смотрел"><span class="watch-ico">${eyeIcon}</span><span class="watch-cnt">${stats.watchedCount > 0 ? stats.watchedCount : ""}</span></button>
+            <button type="button" class="vote-quick-btn ${votedMe ? "is-voted" : ""}" data-voted-state="${votedMe ? "1" : "0"}" data-votes-count="${votesList.length}" onmousedown="event.stopPropagation()" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')" title="${escapeHtml(voteTitle)}" aria-label="Голосовать за фильм"><span class="vote-ico">🔥</span><span class="vote-cnt">${votesList.length}</span></button>
             ${suggestedLabel ? `<span class="suggested-tag">${escapeHtml(suggestedLabel)}</span>` : ""}
           </div>
           <div class="card-caption">
@@ -4324,15 +4525,18 @@
         openAuthModal();
         return;
       }
+      if (pollVoteInFlight.has(pollId)) return;
+      pollVoteInFlight.add(pollId);
+
       const displayName = getCurrentDisplayName() || "Участник";
       const existing = getMyVoteForPoll(pollId);
       const snapshot = pollVotes.map(v => ({ ...v }));
       const isRemoving = Boolean(existing && existing.movie_id === movieId);
-      markLocalSocialMutation();
+      markLocalSocialMutation(POLL_VOTES_TABLE);
 
       // Optimistic update
       if (isRemoving) {
-        pollVotes = pollVotes.filter(v => v.id !== existing.id);
+        pollVotes = pollVotes.filter(v => !(v.poll_id === pollId && v.user_id === currentUser.id));
       } else if (existing) {
         existing.movie_id = movieId;
         existing.member_name = displayName;
@@ -4351,8 +4555,12 @@
       if (currentView === "admin") renderAdminView();
 
       try {
-        if (isRemoving && !String(existing.id).startsWith("temp_vote_")) {
-          const { error } = await supabaseClient.from(POLL_VOTES_TABLE).delete().eq("id", existing.id);
+        if (isRemoving) {
+          const { error } = await supabaseClient
+            .from(POLL_VOTES_TABLE)
+            .delete()
+            .eq("poll_id", pollId)
+            .eq("user_id", currentUser.id);
           if (error) throw error;
           showToast("Ваш голос снят");
         } else if (existing && !String(existing.id).startsWith("temp_vote_")) {
@@ -4380,13 +4588,14 @@
           pollVotes.push(data);
           showToast("Ваш голос учтён!");
         }
-        renderLivePollWidget();
-        if (currentView === "admin") renderAdminView();
+        markLocalSocialMutation(POLL_VOTES_TABLE);
       } catch (err) {
         pollVotes = snapshot;
+        showToast(formatSupabaseError(err), true);
+      } finally {
+        pollVoteInFlight.delete(pollId);
         renderLivePollWidget();
         if (currentView === "admin") renderAdminView();
-        showToast(formatSupabaseError(err), true);
       }
     }
 
@@ -4395,12 +4604,18 @@
       if (!host) return;
       const poll = getActivePoll();
       if (!poll) {
-        host.innerHTML = "";
+        if (host.dataset.pollSig !== "") {
+          host.dataset.pollSig = "";
+          host.innerHTML = "";
+        }
         return;
       }
       const candidates = getPollCandidateMovies(poll);
       if (!candidates.length) {
-        host.innerHTML = "";
+        if (host.dataset.pollSig !== "") {
+          host.dataset.pollSig = "";
+          host.innerHTML = "";
+        }
         return;
       }
       const votesForPoll = pollVotes.filter(v => v.poll_id === poll.id);
@@ -4419,6 +4634,16 @@
 
       const maxVotes = Math.max(0, ...candidates.map(m => countsMap.get(m.id) || 0));
       const sortedCandidates = [...candidates].sort((a, b) => (countsMap.get(b.id) || 0) - (countsMap.get(a.id) || 0));
+
+      const pollSig = [
+        poll.id,
+        poll.title || "",
+        isAdmin() ? "1" : "0",
+        myVote ? myVote.movie_id : "",
+        sortedCandidates.map(m => `${m.id}:${countsMap.get(m.id) || 0}:${(votersMap.get(m.id) || []).join(",")}`).join(";")
+      ].join("|");
+      if (host.dataset.pollSig === pollSig) return;
+      host.dataset.pollSig = pollSig;
 
       host.innerHTML = `
         <section class="live-poll-section">
@@ -4468,7 +4693,6 @@
         </section>
       `;
     }
-
     async function adminCreatePoll(e) {
       e.preventDefault();
       if (!isAdmin() || !supabaseClient) return;
@@ -4546,12 +4770,6 @@
 
     function renderShelves() {
       const container = document.getElementById("shelves-container");
-      const prevScroll = {};
-      ["shelf-planned", "shelf-suggested", "shelf-watched"].forEach(id => {
-        const prevEl = document.getElementById(id);
-        if (prevEl) prevScroll[id] = prevEl.scrollLeft;
-      });
-
       const planned = movies.filter(m => m.status === "planned");
       const suggested = movies.filter(m => m.status === "suggested");
       const watched = movies.filter(m => m.status === "watched");
@@ -4562,6 +4780,22 @@
         { id: "shelf-watched", title: "Недавно просмотрено", onMore: "switchView('watched')", items: watched }
       ];
 
+      const shelvesSig = shelves
+        .map(s => `${s.id}#${s.items.map(getMovieCardStaticSignature).join(",")}`)
+        .join("||");
+
+      if (container.dataset.shelvesSig === shelvesSig && container.querySelector(".shelf-track")) {
+        shelves.forEach(s => s.items.forEach(m => syncMovieCardsInDom(m.id)));
+        return;
+      }
+
+      const prevScroll = {};
+      ["shelf-planned", "shelf-suggested", "shelf-watched"].forEach(id => {
+        const prevEl = document.getElementById(id);
+        if (prevEl) prevScroll[id] = prevEl.scrollLeft;
+      });
+
+      container.dataset.shelvesSig = shelvesSig;
       container.innerHTML = shelves.map(s => `
         <section class="shelf-section">
           <div class="shelf-header"><h2 class="shelf-title">${s.title}</h2></div>
@@ -4620,9 +4854,14 @@
       const friends = ["Все", ...getAllFriends()];
       if (!friends.includes(proposalsFriendFilter)) proposalsFriendFilter = "Все";
 
-      document.getElementById("proposals-friend-chips").innerHTML = friends.map(f => `
-        <button class="chip ${proposalsFriendFilter === f ? "active" : ""}" onclick="proposalsFriendFilter='${escapeJsAttr(f)}'; renderProposalsView()">${escapeHtml(f)}</button>
-      `).join("");
+      const chipsEl = document.getElementById("proposals-friend-chips");
+      const chipsSig = friends.join("|") + "::" + proposalsFriendFilter;
+      if (chipsEl.dataset.chipsSig !== chipsSig) {
+        chipsEl.dataset.chipsSig = chipsSig;
+        chipsEl.innerHTML = friends.map(f => `
+          <button class="chip ${proposalsFriendFilter === f ? "active" : ""}" onclick="proposalsFriendFilter='${escapeJsAttr(f)}'; renderProposalsView()">${escapeHtml(f)}</button>
+        `).join("");
+      }
 
       const sortMode = document.getElementById("proposals-sort")?.value || "newest";
       const matchNames = proposalsFriendFilter === "Все" ? null : getNamesMatchingCanonical(proposalsFriendFilter);
@@ -4638,6 +4877,12 @@
       );
 
       const grid = document.getElementById("proposals-grid");
+      const gridSig = filtered.map(getMovieCardStaticSignature).join("||");
+      if (grid.dataset.gridSig === gridSig && filtered.length > 0 && grid.querySelector(".poster-card")) {
+        filtered.forEach(m => syncMovieCardsInDom(m.id));
+        return;
+      }
+      grid.dataset.gridSig = gridSig;
       grid.innerHTML = filtered.length
         ? filtered.map(m => renderPosterCardHtml(m)).join("")
         : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--text-muted);">Нет фильмов для выбранного фильтра.</div>`;
@@ -4647,9 +4892,14 @@
       const friends = ["Все", ...getAllFriends()];
       if (!friends.includes(watchedFriendFilter)) watchedFriendFilter = "Все";
 
-      document.getElementById("watched-friend-chips").innerHTML = friends.map(f => `
-        <button class="chip ${watchedFriendFilter === f ? "active" : ""}" onclick="watchedFriendFilter='${escapeJsAttr(f)}'; renderWatchedView()">${escapeHtml(f)}</button>
-      `).join("");
+      const chipsEl = document.getElementById("watched-friend-chips");
+      const chipsSig = friends.join("|") + "::" + watchedFriendFilter;
+      if (chipsEl.dataset.chipsSig !== chipsSig) {
+        chipsEl.dataset.chipsSig = chipsSig;
+        chipsEl.innerHTML = friends.map(f => `
+          <button class="chip ${watchedFriendFilter === f ? "active" : ""}" onclick="watchedFriendFilter='${escapeJsAttr(f)}'; renderWatchedView()">${escapeHtml(f)}</button>
+        `).join("");
+      }
 
       const sortMode = document.getElementById("watched-sort")?.value || "newest";
       const matchNames = watchedFriendFilter === "Все" ? null : getNamesMatchingCanonical(watchedFriendFilter);
@@ -4659,6 +4909,12 @@
       );
 
       const grid = document.getElementById("watched-grid");
+      const gridSig = filtered.map(getMovieCardStaticSignature).join("||");
+      if (grid.dataset.gridSig === gridSig && filtered.length > 0 && grid.querySelector(".poster-card")) {
+        filtered.forEach(m => syncMovieCardsInDom(m.id));
+        return;
+      }
+      grid.dataset.gridSig = gridSig;
       grid.innerHTML = filtered.length
         ? filtered.map(m => renderPosterCardHtml(m)).join("")
         : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--text-muted);">Пока нет просмотренных фильмов для выбранного фильтра.</div>`;
@@ -5975,18 +6231,24 @@
           if (active) {
             active._dragDown = false;
             active.classList.remove("dragging");
+            if (active._dragged) {
+              clearTimeout(active._dragResetTimer);
+              active._dragResetTimer = setTimeout(() => { active._dragged = false; }, 50);
+            }
             window.__mfActiveDragSlider = null;
           }
         };
         window.addEventListener("mouseup", stopActive);
         window.addEventListener("blur", stopActive);
       }
-      let startX = 0, scrollLeft = 0, dragged = false;
+      let startX = 0, scrollLeft = 0;
+      slider._dragged = false;
       slider.addEventListener("mousedown", e => {
+        slider._dragged = false;
+        clearTimeout(slider._dragResetTimer);
         if (e.button !== 0) return;
         if (e.target.closest("button, a, input, select")) return;
         slider._dragDown = true;
-        dragged = false;
         window.__mfActiveDragSlider = slider;
         slider.classList.add("dragging");
         startX = e.pageX - slider.offsetLeft;
@@ -5995,13 +6257,17 @@
       slider.addEventListener("mousemove", e => {
         if (!slider._dragDown) return;
         const dx = e.pageX - slider.offsetLeft - startX;
-        if (Math.abs(dx) > 6) dragged = true;
+        if (Math.abs(dx) > 6) slider._dragged = true;
         e.preventDefault();
         slider.scrollLeft = scrollLeft - dx * 1.35;
       });
       slider.addEventListener("click", e => {
-        if (!dragged) return;
-        dragged = false;
+        if (e.target.closest("button, a, input, select")) {
+          slider._dragged = false;
+          return;
+        }
+        if (!slider._dragged) return;
+        slider._dragged = false;
         e.preventDefault();
         e.stopPropagation();
       }, true);
