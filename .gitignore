@@ -1,0 +1,27 @@
+# MOVIEFRIENDS_GITIGNORE_V2_2
+# Патчеры, служебные скрипты и локальные бэкапы (не отправлять в GitHub / Cloudflare Pages)
+apply_patch.py
+apply_patch_*.py
+cleanup_*.py
+patch.json
+patch.bat
+*.bak
+
+# Локальные архивы и резервные копии
+_backups/
+_archive/
+backup/
+
+# Случайные сохранённые страницы и чекпоинты чатов
+Untitled query*
+*Supabase*.html
+*Supabase*_files/
+*CHECKPOINT*.md
+MOVIEFRIENDS_CHECKPOINT*.md
+
+# Системные и Python-артефакты
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
