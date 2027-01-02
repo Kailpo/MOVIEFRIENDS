@@ -2152,6 +2152,581 @@
     45% { transform: scale(1.18) translateZ(0); }
     100% { transform: scale(1) translateZ(0); }
   }
+  /* PATCH_V2_3_ROULETTE_SHELVES_RATINGS_MOBILE */
+  /* 1. External rating badges (no globe, restrained tier highlight) */
+  .rating-badge.world-pill,
+  .badge-pill.world-inline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .rating-badge.world-pill .world-src,
+  .badge-pill.world-inline-pill .world-src {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .rating-badge.world-pill .world-val,
+  .badge-pill.world-inline-pill .world-val {
+    font-weight: 800;
+  }
+  .rating-badge.world-pill.world-tier-gold,
+  .badge-pill.world-inline-pill.world-tier-gold {
+    background: rgba(24, 19, 10, 0.9);
+    border: 1px solid rgba(250, 204, 21, 0.58);
+    color: #fde68a;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(254, 240, 138, 0.16);
+  }
+  .rating-badge.world-pill.world-tier-emerald,
+  .badge-pill.world-inline-pill.world-tier-emerald {
+    background: rgba(6, 24, 22, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.52);
+    color: #6ee7b7;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+  }
+  .rating-badge.world-pill.world-tier-neutral,
+  .badge-pill.world-inline-pill.world-tier-neutral {
+    background: rgba(10, 18, 36, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(2, 6, 18, 0.45);
+  }
+
+  /* 2. Shelf navigation arrows (matching hero .stage-arrow) + shelf actions */
+  .shelf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .shelf-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .shelf-roulette-btn {
+    border-color: rgba(125, 211, 252, 0.38);
+    background: rgba(14, 30, 66, 0.72);
+    color: #e0f2fe;
+  }
+  .shelf-roulette-btn:hover {
+    border-color: rgba(125, 211, 252, 0.72);
+    background: rgba(56, 189, 248, 0.2);
+  }
+  .shelf-track-wrap {
+    position: relative;
+  }
+  .shelf-track {
+    overscroll-behavior-x: contain;
+  }
+  .shelf-arrow {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 25;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(165, 212, 255, 0.22);
+    background: rgba(8, 18, 42, 0.74);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: rgba(226, 240, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.78;
+    box-shadow: 0 10px 26px rgba(2, 6, 18, 0.65);
+    transition: opacity 0.25s var(--ease-luxury), transform 0.25s var(--ease-luxury), background 0.25s ease, border-color 0.25s ease;
+  }
+  .shelf-arrow > * {
+    pointer-events: none;
+  }
+  .shelf-track-wrap:hover .shelf-arrow {
+    opacity: 1;
+  }
+  .shelf-arrow:hover {
+    background: rgba(56, 189, 248, 0.26);
+    border-color: rgba(125, 211, 252, 0.72);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.07);
+  }
+  .shelf-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+  .shelf-arrow.left {
+    left: -14px;
+  }
+  .shelf-arrow.right {
+    right: -14px;
+  }
+  .shelf-arrow.is-hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  @media (max-width: 1540px) {
+    .shelf-arrow.left { left: 6px; }
+    .shelf-arrow.right { right: 6px; }
+  }
+
+  /* 3. Movie Roulette Modal */
+  .roulette-modal-card {
+    max-width: 900px;
+  }
+  .roulette-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-right: 36px;
+  }
+  .roulette-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(5, 12, 30, 0.62);
+    border: 1px solid rgba(165, 212, 255, 0.16);
+    margin-bottom: 16px;
+  }
+  .roulette-ctrl-block {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .roulette-ctrl-block.full {
+    grid-column: 1 / -1;
+  }
+  .roulette-ctrl-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .roulette-inline-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .roulette-chip {
+    height: 31px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(160, 205, 255, 0.18);
+    background: rgba(8, 17, 39, 0.78);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .roulette-chip:hover {
+    border-color: rgba(125, 211, 252, 0.52);
+    color: #ffffff;
+  }
+  .roulette-chip.active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(56, 189, 248, 0.84));
+    border-color: rgba(186, 230, 253, 0.6);
+    color: #ffffff;
+  }
+  .roulette-chip.fire-active {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: #fde68a;
+    color: #ffffff;
+  }
+  .roulette-reel-box {
+    position: relative;
+    border-radius: 20px;
+    padding: 16px 0;
+    background: rgba(4, 10, 24, 0.84);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .roulette-reel-box::before,
+  .roulette-reel-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 72px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .roulette-reel-box::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(4, 10, 24, 0.96) 0%, transparent 100%);
+  }
+  .roulette-reel-box::after {
+    right: 0;
+    background: linear-gradient(270deg, rgba(4, 10, 24, 0.96) 0%, transparent 100%);
+  }
+  .roulette-center-pin {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #38bdf8 0%, #fde047 50%, #38bdf8 100%);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+    border-radius: 99px;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .roulette-center-pin::before,
+  .roulette-center-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+  }
+  .roulette-center-pin::before {
+    top: -3px;
+    border-top: 9px solid #fde047;
+  }
+  .roulette-center-pin::after {
+    bottom: -3px;
+    border-bottom: 9px solid #fde047;
+  }
+  .roulette-reel-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 6px 0;
+  }
+  .roulette-reel-track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  .roulette-reel-item {
+    position: relative;
+    flex: 0 0 132px;
+    width: 132px;
+    aspect-ratio: 2 / 3.06;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #08132c;
+    border: 1px solid rgba(165, 212, 255, 0.18);
+    opacity: 0.72;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  }
+  .roulette-reel-item.is-winner {
+    opacity: 1;
+    border-color: rgba(250, 204, 21, 0.86);
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.35), 0 10px 28px rgba(0, 0, 0, 0.7);
+  }
+  .roulette-reel-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .roulette-reel-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px 8px 7px;
+    background: linear-gradient(180deg, transparent 0%, rgba(3, 8, 22, 0.94) 100%);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .roulette-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .roulette-spin-btn {
+    height: 44px;
+    padding: 0 26px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .roulette-winner-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(16, 36, 78, 0.78), rgba(7, 15, 36, 0.92));
+    border: 1px solid rgba(125, 211, 252, 0.36);
+    box-shadow: 0 16px 40px rgba(2, 6, 18, 0.6);
+    margin-bottom: 14px;
+  }
+  .roulette-winner-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3.06;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #08132c;
+    border: 1px solid rgba(165, 212, 255, 0.28);
+  }
+  .roulette-winner-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .roulette-history-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid rgba(165, 212, 255, 0.12);
+  }
+  .roulette-history-pill {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(165, 212, 255, 0.18);
+    background: rgba(14, 28, 60, 0.52);
+    color: #cfe4ff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .roulette-history-pill:hover {
+    border-color: rgba(125, 211, 252, 0.55);
+    color: #ffffff;
+  }
+
+  /* 4. Mobile UI Polish */
+  @media (hover: none) {
+    .shelf-arrow {
+      display: none !important;
+    }
+  }
+  @media (max-width: 860px) {
+    .shelf-arrow {
+      display: none !important;
+    }
+    #header-settings-btn,
+    #header-auth-btn {
+      display: none !important;
+    }
+    .header-wrapper {
+      top: 12px;
+      padding: 0 12px;
+    }
+    .header-actions {
+      gap: 7px;
+    }
+    .mobile-drawer {
+      top: 84px;
+    }
+    .shelf-title {
+      font-size: 19.5px;
+    }
+    .shelf-section {
+      margin-bottom: 42px;
+    }
+    .hero-stage-section {
+      margin-bottom: 44px;
+    }
+    .catalog-toolbar {
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .catalog-toolbar .filter-chips {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .catalog-toolbar .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+    .catalog-toolbar .chip {
+      flex-shrink: 0;
+    }
+    .catalog-toolbar .sort-select {
+      width: 100%;
+    }
+    .modal-backdrop {
+      padding: 10px;
+      align-items: flex-end;
+    }
+    .modal-card {
+      max-height: 92vh;
+      border-radius: 22px;
+    }
+    .roulette-controls-grid {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .roulette-winner-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px;
+    }
+    .roulette-winner-poster {
+      max-width: 155px;
+      margin: 0 auto;
+    }
+    .roulette-reel-item {
+      flex: 0 0 104px;
+      width: 104px;
+    }
+    .roulette-reel-box::before,
+    .roulette-reel-box::after {
+      width: 34px;
+    }
+    .rank-row {
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 12px;
+    }
+    .rank-num {
+      width: 26px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 600px) {
+    .movies-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .poster-card,
+    .see-all-card {
+      flex: 0 0 clamp(152px, 44vw, 195px);
+      width: clamp(152px, 44vw, 195px);
+      max-width: clamp(152px, 44vw, 195px);
+    }
+    .movies-grid .poster-card {
+      flex: none;
+      width: 100%;
+      max-width: 100%;
+    }
+    .poster-frame .dual-rating-stack {
+      top: 8px;
+      left: 8px;
+      gap: 4px;
+    }
+    .poster-frame .rating-badge {
+      padding: 3px 7px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+    .poster-frame .rating-badge.world-pill {
+      padding: 3px 7px;
+      font-size: 10.5px;
+      gap: 3px;
+    }
+    .poster-frame .rating-badge.world-pill .world-src {
+      font-size: 8.5px;
+    }
+    .poster-frame .watched-quick-btn {
+      top: 8px;
+      right: 8px;
+      min-width: 28px;
+      height: 28px !important;
+      padding: 0 7px;
+      font-size: 11px;
+    }
+    .poster-frame .vote-quick-btn {
+      bottom: 8px;
+      left: 8px;
+      height: 28px;
+      min-width: 38px;
+      padding: 0 8px;
+      font-size: 11.5px;
+    }
+    .poster-frame .suggested-tag {
+      bottom: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      max-width: calc(100% - 76px);
+    }
+    .poster-card[data-status="watched"] .poster-frame .suggested-tag {
+      max-width: calc(100% - 16px);
+    }
+    .card-caption {
+      padding: 9px 2px 0;
+    }
+    .card-title {
+      font-size: 14px;
+    }
+    .card-sub {
+      font-size: 11.5px;
+    }
+    .detail-body {
+      padding: 18px 16px;
+      gap: 18px;
+    }
+    .detail-poster {
+      max-width: 175px;
+    }
+  }
+  @media (max-width: 440px) {
+    .pill-header {
+      height: 56px;
+      padding: 0 8px 0 10px;
+      gap: 6px;
+    }
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+    }
+    .brand-emblem svg {
+      width: 26px;
+      height: 26px;
+    }
+    .brand-title {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .icon-circle-btn,
+    .mobile-menu-btn {
+      width: 34px;
+      height: 34px;
+    }
+    .cta-pill {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    main {
+      padding: 92px 12px 72px;
+    }
+  }
   </style>
 </head>
 <body>
@@ -2263,12 +2838,22 @@
 
       <!-- Right: Search Icon, Settings Gear Icon, "предложить" Pill -->
       <div class="header-actions">
+        <button class="icon-circle-btn" id="header-roulette-btn" onclick="openRouletteModal()" aria-label="Кинорулетка" title="Кинорулетка — случайный фильм на вечер">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
         <button class="icon-circle-btn" id="header-search-btn" onclick="toggleSearchBar()" aria-label="Поиск">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
             <circle cx="11" cy="11" r="7" /><path d="M16.5 16.5L21 21" />
           </svg>
         </button>
-        <button class="icon-circle-btn" onclick="openSettingsModal()" aria-label="Настройки">
+        <button class="icon-circle-btn" id="header-settings-btn" onclick="openSettingsModal()" aria-label="Настройки">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -2303,6 +2888,8 @@
     <button class="mobile-nav-btn" data-view="watched" onclick="switchView('watched'); toggleMobileMenu(false)">просмотрено</button>
     <button class="mobile-nav-btn" data-view="rating" onclick="switchView('rating'); toggleMobileMenu(false)">рейтинг</button>
     <button class="mobile-nav-btn" id="mobile-nav-admin-btn" data-view="admin" style="display:none;" onclick="switchView('admin'); toggleMobileMenu(false)">админка</button>
+    <button class="mobile-nav-btn" onclick="openRouletteModal(); toggleMobileMenu(false)">🎲 кинорулетка</button>
+    <button class="mobile-nav-btn" onclick="openSettingsModal(); toggleMobileMenu(false)">настройки</button>
     <button class="mobile-nav-btn" onclick="openAuthModal(); toggleMobileMenu(false)" id="mobile-auth-btn">профиль / вход</button>
   </div>
 
@@ -2653,6 +3240,15 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 5: КИНОРУЛЕТКА (v2.3) ==================== -->
+  <div class="modal-backdrop" id="roulette-modal">
+    <div class="modal-card roulette-modal-card">
+      <button class="modal-close" onclick="closeRouletteModal()" aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-body-pad" id="roulette-modal-content"></div>
+    </div>
+  </div>
   <!-- Toast Container -->
   <div class="toast-wrap" id="toast-wrap"></div>
 
@@ -3435,10 +4031,19 @@
       renderGenrePicker(prefix);
     }
 
+    function normalizeGenreLabel(raw) {
+      const clean = String(raw || "").trim();
+      if (!clean) return "";
+      const lower = clean.toLowerCase();
+      const preset = GENRE_OPTIONS.find(g => g.toLowerCase() === lower);
+      if (preset) return preset;
+      return clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+
     function addCustomGenreTag(prefix) {
       const inp = document.getElementById(`${prefix}-genre-custom-input`);
       if (!inp) return;
-      const items = parseGenreString(inp.value);
+      const items = parseGenreString(inp.value).map(normalizeGenreLabel).filter(Boolean);
       if (!items.length) return;
       const arr = getGenreListRef(prefix);
       items.forEach(g => {
@@ -3552,10 +4157,14 @@
     function formatSupabaseError(err) {
       if (!err) return "Неизвестная ошибка Supabase";
       const msg = err.message || String(err);
-      if (msg.toLowerCase().includes("row-level security") || err.code === "42501") {
+      const low = msg.toLowerCase();
+      if (low.includes("failed to fetch") || low.includes("networkerror") || low.includes("load failed")) {
+        return "Нет ответа от Supabase (Failed to fetch) — проверьте сеть, VPN или расширения браузера.";
+      }
+      if (low.includes("row-level security") || err.code === "42501") {
         return "Недостаточно прав (RLS в Supabase): проверьте вход в аккаунт и политики доступа для таблицы.";
       }
-      if (msg.toLowerCase().includes("bucket not found")) {
+      if (low.includes("bucket not found")) {
         return "Бакет 'posters' не найден в Supabase Storage. Создайте публичный бакет posters.";
       }
       return msg;
@@ -3803,7 +4412,7 @@
 
           const ratingPills = [
             club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
-            world ? `<span class="badge-pill" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""
+            renderWorldRatingBadge(m, "pill")
           ].filter(Boolean).join("");
 
           return `
@@ -4278,15 +4887,52 @@
       return `<span class="rating-badge ${cls}" title="Клубный рейтинг друзей">★ ${escapeHtml(rating)}${cntHtml}</span>`;
     }
 
+    function getWorldRatingMeta(m) {
+      const text = getWorldRatingValue(m);
+      if (!text) return null;
+      const num = parseRatingValue(text);
+      const imdbVal = parseRatingValue(m && m.imdb_rating);
+      const kpVal = parseRatingValue(m && m.kp_rating);
+      const hasImdb = !isNaN(imdbVal) && imdbVal > 0;
+      const hasKp = !isNaN(kpVal) && kpVal > 0;
+      let source = "КП";
+      if (hasImdb && hasKp) source = "КП·IMDb";
+      else if (hasImdb) source = "IMDb";
+      else if (hasKp) source = "КП";
+      else {
+        const wr = parseRatingValue(m && m.world_rating);
+        if (!isNaN(wr) && wr > 0) source = "МИР";
+      }
+      let tier = "neutral";
+      if (!isNaN(num)) {
+        if (num >= 8.0) tier = "gold";
+        else if (num >= 7.0) tier = "emerald";
+      }
+      return { value: num, text, source, tier };
+    }
+
+    function renderWorldRatingBadge(m, variant = "card") {
+      const meta = getWorldRatingMeta(m);
+      if (!meta) return "";
+      const title = `Внешний рейтинг (${meta.source}): ${meta.text}`;
+      if (variant === "pill") {
+        return `<span class="badge-pill world-inline-pill world-tier-${meta.tier}" title="${escapeHtml(title)}"><span class="world-src">${escapeHtml(meta.source)}</span><span class="world-val">${escapeHtml(meta.text)}</span></span>`;
+      }
+      if (variant === "compact") {
+        return `<span class="badge-pill world-inline-pill world-tier-${meta.tier}" style="padding:3px 9px; font-size:11.5px;" title="${escapeHtml(title)}"><span class="world-src">${escapeHtml(meta.source)}</span><span class="world-val">${escapeHtml(meta.text)}</span></span>`;
+      }
+      return `<span class="rating-badge world-pill world-tier-${meta.tier}" title="${escapeHtml(title)}"><span class="world-src">${escapeHtml(meta.source)}</span><span class="world-val">${escapeHtml(meta.text)}</span></span>`;
+    }
+
     function renderDualRatingStack(m) {
       const club = getEffectiveClubRating(m);
-      const world = getWorldRatingValue(m);
+      const worldBadge = renderWorldRatingBadge(m, "card");
       const badges = [];
       if (club) {
         badges.push(renderRatingBadge(club.text, club.count));
       }
-      if (world) {
-        badges.push(`<span class="rating-badge world-pill" title="Внешний рейтинг (Кинопоиск / IMDb)">🌍 ${escapeHtml(world)}</span>`);
+      if (worldBadge) {
+        badges.push(worldBadge);
       }
       if (!badges.length && m.hype_score) {
         badges.push(`<span class="rating-badge hype" title="Ожидания компании">🔥 ${escapeHtml(m.hype_score)}/10</span>`);
@@ -4297,11 +4943,10 @@
 
     function getDualRatingSignature(m) {
       const club = getEffectiveClubRating(m);
-      const world = getWorldRatingValue(m);
-      const hype = (!club && !world && m.hype_score) ? String(m.hype_score) : "";
-      return `${club ? club.text + "/" + club.count : ""}|${world}|${hype}`;
+      const worldMeta = getWorldRatingMeta(m);
+      const hype = (!club && !worldMeta && m.hype_score) ? String(m.hype_score) : "";
+      return `${club ? club.text + "/" + club.count : ""}|${worldMeta ? worldMeta.source + ":" + worldMeta.text : ""}|${hype}`;
     }
-
     function getMovieCardStaticSignature(m) {
       return [
         m.id,
@@ -4450,9 +5095,10 @@
       const dualSig = getDualRatingSignature(m);
       const stats = getClubRatingStats(m.id);
       const watchedMe = isWatchedByMe(m.id);
-      const votesList = getMovieVotesList(m.id);
-      const votedMe = Boolean(getMyMovieVoteRow(m.id));
-      const votersNames = votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник");
+      const showVoteBtn = m.status !== "watched";
+      const votesList = showVoteBtn ? getMovieVotesList(m.id) : [];
+      const votedMe = showVoteBtn ? Boolean(getMyMovieVoteRow(m.id)) : false;
+      const votersNames = showVoteBtn ? votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник") : [];
       const voteTitle = votedMe
         ? `Вы проголосовали (нажмите, чтобы снять)${votersNames.length ? " • " + votersNames.join(", ") : ""}`
         : `Проголосовать за фильм (1 голос)${votersNames.length ? " • " + votersNames.join(", ") : ""}`;
@@ -4472,14 +5118,18 @@
         ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" loading="lazy" draggable="false" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`
         : "";
 
+      const voteBtnHtml = showVoteBtn
+        ? `<button type="button" class="vote-quick-btn ${votedMe ? "is-voted" : ""}" data-voted-state="${votedMe ? "1" : "0"}" data-votes-count="${votesList.length}" onmousedown="event.stopPropagation()" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')" title="${escapeHtml(voteTitle)}" aria-label="Голосовать за фильм"><span class="vote-ico">🔥</span><span class="vote-cnt">${votesList.length}</span></button>`
+        : "";
+
       return `
-        <article class="poster-card" data-movie-id="${escapeHtml(m.id)}" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
+        <article class="poster-card" data-movie-id="${escapeHtml(m.id)}" data-status="${escapeHtml(m.status || "")}" onclick="openDetailModal('${escapeJsAttr(m.id)}')">
           <div class="poster-frame" data-dual-sig="${escapeHtml(dualSig)}">
             ${imgHtml}
             ${fallbackHtml}
             ${dualBadges}
             <button type="button" class="watched-quick-btn ${watchedMe ? "is-watched" : ""}" data-watched-state="${watchedMe ? "1" : "0"}" data-watched-count="${stats.watchedCount}" onmousedown="event.stopPropagation()" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')" title="${watchedMe ? "Я смотрел (личная отметка — нажмите, чтобы снять)" : "Личная отметка «Я смотрел»"}" aria-label="Я смотрел"><span class="watch-ico">${eyeIcon}</span><span class="watch-cnt">${stats.watchedCount > 0 ? stats.watchedCount : ""}</span></button>
-            <button type="button" class="vote-quick-btn ${votedMe ? "is-voted" : ""}" data-voted-state="${votedMe ? "1" : "0"}" data-votes-count="${votesList.length}" onmousedown="event.stopPropagation()" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')" title="${escapeHtml(voteTitle)}" aria-label="Голосовать за фильм"><span class="vote-ico">🔥</span><span class="vote-cnt">${votesList.length}</span></button>
+            ${voteBtnHtml}
             ${suggestedLabel ? `<span class="suggested-tag">${escapeHtml(suggestedLabel)}</span>` : ""}
           </div>
           <div class="card-caption">
@@ -4678,7 +5328,7 @@
                       <span style="font-size:13px; font-weight:800; color:${isLeader ? "#fde047" : "#7dd3fc"}; flex-shrink:0;">${cnt} (${pct}%)</span>
                     </div>
                     <div style="font-size:12px; color:var(--text-secondary); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                      ${[m.year, formatGenresCompact(m, 2), world ? ("🌍 " + world) : ""].filter(Boolean).map(escapeHtml).join(" • ")}
+                      ${[m.year, formatGenresCompact(m, 2), (getWorldRatingMeta(m) ? (getWorldRatingMeta(m).source + " " + getWorldRatingMeta(m).text) : "")].filter(Boolean).map(escapeHtml).join(" • ")}
                     </div>
                     <div class="poll-progress-track"><div class="poll-progress-fill" style="width:${pct}%;"></div></div>
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto;">
@@ -4768,24 +5418,92 @@
       switchView("proposals");
     }
 
+    const HOME_SHELF_LIMIT = 9;
+
+    function pluralizeFilms(n) {
+      const num = Math.abs(Number(n) || 0);
+      const mod100 = num % 100;
+      const mod10 = num % 10;
+      if (mod100 >= 11 && mod100 <= 14) return `${num} фильмов`;
+      if (mod10 === 1) return `${num} фильм`;
+      if (mod10 >= 2 && mod10 <= 4) return `${num} фильма`;
+      return `${num} фильмов`;
+    }
+
+    function sortShelfByVotesThenRecent(list) {
+      return [...list].sort((a, b) => {
+        const vd = getMovieVotesList(b.id).length - getMovieVotesList(a.id).length;
+        if (vd !== 0) return vd;
+        return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+      });
+    }
+
+    function sortShelfByRecent(list) {
+      return [...list].sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+    }
+
+    function updateShelfArrows(track) {
+      if (!track) return;
+      const wrap = track.closest(".shelf-track-wrap");
+      if (!wrap) return;
+      const leftBtn = wrap.querySelector(".shelf-arrow.left");
+      const rightBtn = wrap.querySelector(".shelf-arrow.right");
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (leftBtn) leftBtn.classList.toggle("is-hidden", maxScroll <= 8 || track.scrollLeft <= 6);
+      if (rightBtn) rightBtn.classList.toggle("is-hidden", maxScroll <= 8 || track.scrollLeft >= maxScroll - 6);
+    }
+
+    function updateAllShelfArrows() {
+      document.querySelectorAll(".shelf-track").forEach(updateShelfArrows);
+    }
+
+    function scrollShelfTrack(shelfId, dir) {
+      const el = document.getElementById(shelfId);
+      if (!el) return;
+      const step = Math.max(260, Math.round(el.clientWidth * 0.78));
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+
     function renderShelves() {
       const container = document.getElementById("shelves-container");
-      const planned = movies.filter(m => m.status === "planned");
-      const suggested = movies.filter(m => m.status === "suggested");
-      const watched = movies.filter(m => m.status === "watched");
+      const plannedAll = sortShelfByVotesThenRecent(movies.filter(m => m.status === "planned"));
+      const suggestedAll = sortShelfByVotesThenRecent(movies.filter(m => m.status === "suggested"));
+      const watchedAll = sortShelfByRecent(movies.filter(m => m.status === "watched"));
 
       const shelves = [
-        { id: "shelf-planned", title: "В планах к просмотру", onMore: "openProposalsTab('planned')", items: planned },
-        { id: "shelf-suggested", title: "Предложенные", onMore: "openProposalsTab('suggested')", items: suggested },
-        { id: "shelf-watched", title: "Недавно просмотрено", onMore: "switchView('watched')", items: watched }
+        {
+          id: "shelf-planned",
+          title: "В планах к просмотру",
+          onMore: "openProposalsTab('planned')",
+          items: plannedAll.slice(0, HOME_SHELF_LIMIT),
+          totalCount: plannedAll.length,
+          actionHtml: `<button type="button" class="btn-ghost btn-sm shelf-roulette-btn" onclick="openRouletteModal()">🎲 Кинорулетка</button>`
+        },
+        {
+          id: "shelf-suggested",
+          title: "Предложенные",
+          onMore: "openProposalsTab('suggested')",
+          items: suggestedAll.slice(0, HOME_SHELF_LIMIT),
+          totalCount: suggestedAll.length,
+          actionHtml: ""
+        },
+        {
+          id: "shelf-watched",
+          title: "Недавно просмотрено",
+          onMore: "switchView('watched')",
+          items: watchedAll.slice(0, HOME_SHELF_LIMIT),
+          totalCount: watchedAll.length,
+          actionHtml: ""
+        }
       ];
 
       const shelvesSig = shelves
-        .map(s => `${s.id}#${s.items.map(getMovieCardStaticSignature).join(",")}`)
+        .map(s => `${s.id}#${s.totalCount}#${s.items.map(getMovieCardStaticSignature).join(",")}`)
         .join("||");
 
       if (container.dataset.shelvesSig === shelvesSig && container.querySelector(".shelf-track")) {
         shelves.forEach(s => s.items.forEach(m => syncMovieCardsInDom(m.id)));
+        updateAllShelfArrows();
         return;
       }
 
@@ -4798,18 +5516,29 @@
       container.dataset.shelvesSig = shelvesSig;
       container.innerHTML = shelves.map(s => `
         <section class="shelf-section">
-          <div class="shelf-header"><h2 class="shelf-title">${s.title}</h2></div>
-          <div class="shelf-track" id="${s.id}">
-            ${s.items.map(m => renderPosterCardHtml(m)).join("")}
-            <article class="see-all-card" onclick="${s.onMore}">
-              <div class="see-all-frame">
-                <div class="see-all-circle">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <div class="shelf-header">
+            <h2 class="shelf-title">${s.title}</h2>
+            ${s.actionHtml ? `<div class="shelf-header-right">${s.actionHtml}</div>` : ""}
+          </div>
+          <div class="shelf-track-wrap">
+            <button type="button" class="shelf-arrow left is-hidden" onmousedown="event.stopPropagation()" onclick="scrollShelfTrack('${s.id}', -1)" aria-label="Прокрутить влево">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="shelf-track" id="${s.id}">
+              ${s.items.map(m => renderPosterCardHtml(m)).join("")}
+              <article class="see-all-card" onclick="${s.onMore}">
+                <div class="see-all-frame">
+                  <div class="see-all-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </div>
+                  <div style="font-size:15.5px; font-weight:700; color:#fff;">Смотреть все</div>
+                  <div style="font-size:12.5px; color:var(--text-secondary);">${pluralizeFilms(s.totalCount)}</div>
                 </div>
-                <div style="font-size:15.5px; font-weight:700; color:#fff;">Смотреть все</div>
-                <div style="font-size:12.5px; color:var(--text-secondary);">${s.items.length} фильмов</div>
-              </div>
-            </article>
+              </article>
+            </div>
+            <button type="button" class="shelf-arrow right" onmousedown="event.stopPropagation()" onclick="scrollShelfTrack('${s.id}', 1)" aria-label="Прокрутить вправо">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
         </section>
       `).join("");
@@ -4819,8 +5548,10 @@
         if (el) {
           if (prevScroll[s.id]) el.scrollLeft = prevScroll[s.id];
           attachDragScroll(el);
+          el.addEventListener("scroll", () => updateShelfArrows(el), { passive: true });
         }
       });
+      requestAnimationFrame(updateAllShelfArrows);
     }
 
     /* ==========================================================================
@@ -4951,7 +5682,7 @@
               <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, formatGenresCompact(m, 2)].filter(Boolean).map(escapeHtml).join(" • ")}</div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 ${club ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : ""}
-                ${world ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""}
+                ${renderWorldRatingBadge(m, "compact")}
                 ${m.suggested_by ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;">${escapeHtml(m.suggested_by)}</span>` : ""}
               </div>
             </div>
@@ -4977,7 +5708,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
               ${club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : `<span class="badge-pill">—</span>`}
-              ${world ? `<span class="badge-pill" style="font-size:11.5px;" title="Внешний рейтинг">🌍 ${escapeHtml(world)}</span>` : ""}
+              ${renderWorldRatingBadge(m, "compact")}
             </div>
           </div>
         `;
@@ -5195,14 +5926,14 @@
 
     function buildDetailRatingsBadgesHtml(m) {
       const club = getEffectiveClubRating(m);
-      const world = getWorldRatingValue(m);
+      const worldBadge = renderWorldRatingBadge(m, "pill");
       const stats = getClubRatingStats(m.id);
-      const votesCount = getMovieVotesList(m.id).length;
+      const showVotes = m.status !== "watched";
+      const votesCount = showVotes ? getMovieVotesList(m.id).length : 0;
       return [
         club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)} (${club.count})</span>` : "",
-        world ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 КП / Мир: ${escapeHtml(world)}</span>` : "",
-        m.imdb_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)}</span>` : "",
-        m.kp_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">КП ${escapeHtml(m.kp_rating)}</span>` : "",
+        worldBadge,
+        (m.imdb_rating && m.kp_rating) ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)} • КП ${escapeHtml(m.kp_rating)}</span>` : "",
         votesCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Голосов: ${votesCount}</span>` : "",
         stats.watchedCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#a7f3d0;">👁 Смотрели: ${stats.watchedCount}</span>` : ""
       ].filter(Boolean).join("");
@@ -5247,9 +5978,10 @@
       const myWatched = Boolean(myRow && (myRow.watched || (myRow.score !== null && Number(myRow.score) > 0)));
       const myScore = myRow && myRow.score !== null && Number(myRow.score) > 0 ? Number(myRow.score) : null;
       const stats = getClubRatingStats(m.id);
-      const votesList = getMovieVotesList(m.id);
-      const votedMe = Boolean(getMyMovieVoteRow(m.id));
-      const votersNames = votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник");
+      const canVote = m.status !== "watched";
+      const votesList = canVote ? getMovieVotesList(m.id) : [];
+      const votedMe = canVote ? Boolean(getMyMovieVoteRow(m.id)) : false;
+      const votersNames = canVote ? votesList.map(v => resolveCanonicalMemberName(v.member_name, v.user_id) || "Участник") : [];
 
       const rows = getMovieRatingsList(m.id)
         .filter(r => r.watched || (r.score !== null && Number(r.score) > 0))
@@ -5259,9 +5991,10 @@
         <div class="detail-social-head">
           <div style="font-size:13px; font-weight:700; color:#e0f2fe;">Мои реакции и оценка</div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${canVote ? `
             <button type="button" class="chip ${votedMe ? "active" : ""}" style="height:31px; font-size:12px; ${votedMe ? "background:linear-gradient(135deg,#f59e0b,#ea580c); border-color:#fde68a;" : ""}" onclick="toggleMovieVote(event, '${escapeJsAttr(m.id)}')">
               🔥 ${votedMe ? `Голос отдан (${votesList.length})` : `Голосовать (${votesList.length})`}
-            </button>
+            </button>` : ""}
             <button type="button" class="chip ${myWatched ? "active" : ""}" style="height:31px; font-size:12px;" onclick="toggleMyWatchedQuick(event, '${escapeJsAttr(m.id)}')">
               ${myWatched ? "✓ Я смотрел" : "👁 Я смотрел"}
             </button>
@@ -5276,12 +6009,12 @@
         </div>
       ` : `
         <div class="detail-social-head">
-          <span style="font-size:13px; color:var(--text-secondary);">Войдите в клуб, чтобы голосовать 🔥, ставить оценки (1–10) или отметить просмотр.</span>
+          <span style="font-size:13px; color:var(--text-secondary);">Войдите в клуб, чтобы ${canVote ? "голосовать 🔥, " : ""}ставить оценки (1–10) или отметить просмотр.</span>
           <button type="button" class="btn-primary btn-sm" onclick="openAuthModal()">Войти</button>
         </div>
       `;
 
-      const votersInfoHtml = votersNames.length ? `
+      const votersInfoHtml = canVote && votersNames.length ? `
         <div style="font-size:12px; color:#fde68a; background:rgba(245,158,11,0.08); border:1px solid rgba(251,191,36,0.22); border-radius:11px; padding:7px 11px;">
           🔥 Проголосовали (${votersNames.length}): <strong>${escapeHtml(votersNames.join(", "))}</strong>
         </div>
@@ -5323,7 +6056,6 @@
 
       return `<div class="detail-social-box">${myControlsHtml}${votersInfoHtml}${friendsListHtml}</div>`;
     }
-
     function renderDetailViewMode(m) {
     const _dm = document.getElementById("detail-modal");
     if (_dm && m) {
@@ -5347,14 +6079,7 @@
 
       const isWatchedClub = m.status === "watched";
       const isOnHero = m.status === "watching";
-      const ratingsHtml = [
-        club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)} (${club.count})</span>` : "",
-        world ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">🌍 КП / Мир: ${escapeHtml(world)}</span>` : "",
-        m.imdb_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)}</span>` : "",
-        m.kp_rating ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">КП ${escapeHtml(m.kp_rating)}</span>` : "",
-        votesCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Голосов: ${votesCount}</span>` : "",
-        stats.watchedCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#a7f3d0;">👁 Смотрели: ${stats.watchedCount}</span>` : ""
-      ].filter(Boolean).join("");
+      const ratingsHtml = buildDetailRatingsBadgesHtml(m);
 
       document.getElementById("detail-content").innerHTML = `
         <div class="detail-body">
@@ -5590,6 +6315,7 @@
           ? registerFriendName(document.getElementById("ed-friend-new").value)
           : friendSel;
 
+        addCustomGenreTag("ed");
         const genresArr = [...selectedEditGenres];
         const imdbRaw = parseRatingValue(document.getElementById("ed-imdb").value);
         const kpRaw = parseRatingValue(document.getElementById("ed-kp").value);
@@ -5713,6 +6439,7 @@
           ? registerFriendName(document.getElementById("add-friend-new").value)
           : friendSel;
 
+        addCustomGenreTag("add");
         const genresArr = [...selectedAddGenres];
         const finalStatus = adminMode ? document.getElementById("add-status").value : "pending";
         const payload = {
@@ -6391,6 +7118,526 @@
       requestAnimationFrame(animateAmbient);
     }
 
+    /* ==========================================================================
+       12. MOVIE ROULETTE (v2.3) + SHELF ARROW RESIZE SYNC
+       ========================================================================== */
+    const rouletteState = {
+      statuses: new Set(["planned"]),
+      onlyVoted: false,
+      genres: new Set(),
+      friend: "Все",
+      watchedMode: "all",
+      minWorld: 0,
+      weightMode: "fair",
+      sound: false,
+      excludedIds: new Set(),
+      historyIds: [],
+      winnerId: null,
+      spinning: false
+    };
+    let rouletteSpinTimer = null;
+    let rouletteTickTimers = [];
+    let rouletteAudioCtx = null;
+    let shelfArrowResizeTimer = null;
+
+    function clearRouletteTimers() {
+      if (rouletteSpinTimer) {
+        clearTimeout(rouletteSpinTimer);
+        rouletteSpinTimer = null;
+      }
+      rouletteTickTimers.forEach(t => clearTimeout(t));
+      rouletteTickTimers = [];
+    }
+
+    function playRouletteTick(isFinal = false) {
+      if (!rouletteState.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!rouletteAudioCtx) rouletteAudioCtx = new AudioCtx();
+        if (rouletteAudioCtx.state === "suspended") rouletteAudioCtx.resume();
+        const now = rouletteAudioCtx.currentTime;
+        const osc = rouletteAudioCtx.createOscillator();
+        const gain = rouletteAudioCtx.createGain();
+        osc.type = isFinal ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(isFinal ? 880 : 660, now);
+        osc.frequency.exponentialRampToValueAtTime(isFinal ? 520 : 340, now + (isFinal ? 0.14 : 0.032));
+        gain.gain.setValueAtTime(isFinal ? 0.09 : 0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isFinal ? 0.16 : 0.038));
+        osc.connect(gain);
+        gain.connect(rouletteAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (isFinal ? 0.17 : 0.042));
+      } catch (e) {}
+    }
+
+    function getRoulettePool(ignoreGenres = false) {
+      const matchFriend = rouletteState.friend === "Все" ? null : getNamesMatchingCanonical(rouletteState.friend);
+      return movies.filter(m => {
+        if (!rouletteState.statuses.has(m.status)) return false;
+        if (rouletteState.excludedIds.has(m.id)) return false;
+        if (rouletteState.onlyVoted && getMovieVotesList(m.id).length === 0) return false;
+        if (matchFriend && !matchFriend.has((m.suggested_by || "").trim().toLowerCase())) return false;
+        if (rouletteState.watchedMode === "unwatched_me" && isWatchedByMe(m.id)) return false;
+        if (rouletteState.watchedMode === "unwatched_all" && getClubRatingStats(m.id).watchedCount > 0) return false;
+        if (rouletteState.minWorld > 0) {
+          const wv = parseRatingValue(getWorldRatingValue(m));
+          if (isNaN(wv) || wv < rouletteState.minWorld) return false;
+        }
+        if (!ignoreGenres && rouletteState.genres.size > 0) {
+          const mg = getMovieGenres(m).map(g => g.toLowerCase());
+          if (!mg.some(g => rouletteState.genres.has(g))) return false;
+        }
+        return true;
+      });
+    }
+
+    function getRouletteAvailableGenres() {
+      const basePool = getRoulettePool(true);
+      const map = new Map();
+      basePool.forEach(m => {
+        getMovieGenres(m).forEach(g => {
+          const k = g.toLowerCase();
+          if (!map.has(k)) map.set(k, g);
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => a.localeCompare(b, "ru"));
+    }
+
+    function openRouletteModal() {
+      const modal = document.getElementById("roulette-modal");
+      if (!modal) return;
+      renderRouletteModal();
+      modal.classList.add("open");
+    }
+
+    function closeRouletteModal() {
+      clearRouletteTimers();
+      rouletteState.spinning = false;
+      const modal = document.getElementById("roulette-modal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function toggleRouletteStatus(st) {
+      if (rouletteState.spinning) return;
+      if (rouletteState.statuses.has(st)) {
+        if (rouletteState.statuses.size <= 1) return;
+        rouletteState.statuses.delete(st);
+      } else {
+        rouletteState.statuses.add(st);
+      }
+      renderRouletteModal();
+    }
+
+    function toggleRouletteOnlyVoted() {
+      if (rouletteState.spinning) return;
+      rouletteState.onlyVoted = !rouletteState.onlyVoted;
+      renderRouletteModal();
+    }
+
+    function toggleRouletteGenre(genreLower) {
+      if (rouletteState.spinning) return;
+      if (!genreLower) {
+        rouletteState.genres.clear();
+      } else if (rouletteState.genres.has(genreLower)) {
+        rouletteState.genres.delete(genreLower);
+      } else {
+        rouletteState.genres.add(genreLower);
+      }
+      renderRouletteModal();
+    }
+
+    function setRouletteFriend(val) {
+      if (rouletteState.spinning) return;
+      rouletteState.friend = val || "Все";
+      renderRouletteModal();
+    }
+
+    function setRouletteWatchedMode(mode) {
+      if (rouletteState.spinning) return;
+      rouletteState.watchedMode = mode;
+      renderRouletteModal();
+    }
+
+    function setRouletteMinWorld(val) {
+      if (rouletteState.spinning) return;
+      rouletteState.minWorld = Number(val) || 0;
+      renderRouletteModal();
+    }
+
+    function setRouletteWeightMode(mode) {
+      if (rouletteState.spinning) return;
+      rouletteState.weightMode = mode;
+      renderRouletteModal();
+    }
+
+    function toggleRouletteSound() {
+      rouletteState.sound = !rouletteState.sound;
+      if (rouletteState.sound) playRouletteTick(false);
+      renderRouletteModal();
+    }
+
+    function resetRouletteExclusions() {
+      if (rouletteState.spinning) return;
+      rouletteState.excludedIds.clear();
+      renderRouletteModal();
+      showToast("Исключённые фильмы возвращены в барабан");
+    }
+
+    function renderRouletteReelItemHtml(m, isWinner = false) {
+      const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+      const img = hasPoster
+        ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" draggable="false" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+           <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)}; padding:10px;"><div class="poster-fallback-title" style="font-size:12px;">${escapeHtml(m.title)}</div></div>`
+        : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:10px;"><div class="poster-fallback-title" style="font-size:12px;">${escapeHtml(m.title)}</div></div>`;
+      return `
+        <div class="roulette-reel-item ${isWinner ? "is-winner" : ""}" data-movie-id="${escapeHtml(m.id)}">
+          ${img}
+          <div class="roulette-reel-caption">${escapeHtml(m.title)}</div>
+        </div>
+      `;
+    }
+
+    function renderRouletteWinnerHtml(m) {
+      if (!m) return "";
+      const hasPoster = Boolean(m.poster_url && m.poster_url.trim());
+      const poster = hasPoster
+        ? `<img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+           <div class="poster-fallback" style="display:none; background:${getFallbackGradient(m.title)}; padding:12px;"><div class="poster-fallback-title">${escapeHtml(m.title)}</div></div>`
+        : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)}; padding:12px;"><div class="poster-fallback-title">${escapeHtml(m.title)}</div></div>`;
+      const genres = getMovieGenres(m);
+      const author = resolveCanonicalMemberName(m.suggested_by, null);
+      const isOnHero = m.status === "watching";
+      const badges = buildDetailRatingsBadgesHtml(m);
+
+      return `
+        <div class="roulette-winner-card">
+          <div class="roulette-winner-poster">${poster}</div>
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">ВЫБОР КИНОРУЛЕТКИ</div>
+              <h4 style="font-size:21px; font-weight:800; color:#fff; line-height:1.2;">${escapeHtml(m.title)} ${m.year ? `<span style="font-size:15px; color:var(--text-secondary); font-weight:600;">(${escapeHtml(m.year)})</span>` : ""}</h4>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                ${badges}
+                ${author ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">От: ${escapeHtml(author)}</span>` : ""}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                ${genres.length ? genres.map(g => `<span class="genre-chip-readonly" style="font-size:11.5px; padding:2px 9px;">${escapeHtml(g)}</span>`).join("") : ""}
+              </div>
+            </div>
+            ${m.suggest_comment ? `<div class="suggest-comment-box" style="padding:9px 12px; font-size:13px;"><strong style="color:#7dd3fc;">Почему стоит глянуть:</strong> ${escapeHtml(m.suggest_comment)}</div>` : ""}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:4px;">
+              <button type="button" class="btn-primary btn-sm" onclick="closeRouletteModal(); openDetailModal('${escapeJsAttr(m.id)}')">Открыть карточку</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="excludeAndRespinRoulette('${escapeJsAttr(m.id)}')">✕ Исключить и перекрутить</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="copyRouletteWinnerForChat('${escapeJsAttr(m.id)}')">📋 Для чата</button>
+              ${isAdmin() ? (
+                isOnHero
+                  ? `<span class="genre-chip-readonly" style="height:34px; padding:0 12px;">✓ Уже на афише</span>`
+                  : `<button type="button" class="btn-ghost btn-sm" style="border-color:rgba(250,204,21,0.55); color:#fde68a;" onclick="roulettePromoteToHero('${escapeJsAttr(m.id)}')">▶ На афишу</button>`
+              ) : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRouletteModal() {
+      const host = document.getElementById("roulette-modal-content");
+      if (!host) return;
+      const availGenres = getRouletteAvailableGenres();
+      const availSet = new Set(availGenres.map(g => g.toLowerCase()));
+      Array.from(rouletteState.genres).forEach(g => {
+        if (!availSet.has(g)) rouletteState.genres.delete(g);
+      });
+
+      const pool = getRoulettePool(false);
+      const friends = ["Все", ...getAllFriends()];
+      if (!friends.includes(rouletteState.friend)) rouletteState.friend = "Все";
+
+      const previewItems = pool.length ? pool.slice(0, 12) : [];
+      const winnerMovie = rouletteState.winnerId ? movies.find(m => m.id === rouletteState.winnerId) : null;
+      const historyMovies = rouletteState.historyIds
+        .map(id => movies.find(m => m.id === id))
+        .filter(Boolean);
+
+      host.innerHTML = `
+        <div class="roulette-head-row">
+          <div>
+            <div class="eyebrow" style="margin-bottom:5px;"><span class="pulse-dot"></span> СЛУЧАЙНЫЙ ВЫБОР ВЕЧЕРА</div>
+            <h3 style="font-size:23px; font-weight:800; color:#fff;">Кинорулетка</h3>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge-pill" id="roulette-pool-badge">В барабане: ${pluralizeFilms(pool.length)}</span>
+            <button type="button" class="roulette-chip ${rouletteState.sound ? "active" : ""}" onclick="toggleRouletteSound()" title="Тихий звук тика при прокрутке">
+              ${rouletteState.sound ? "🔊 Тик вкл" : "🔇 Без звука"}
+            </button>
+          </div>
+        </div>
+
+        <div class="roulette-controls-grid">
+          <div class="roulette-ctrl-block">
+            <span class="roulette-ctrl-label">Откуда брать фильмы</span>
+            <div class="roulette-inline-row">
+              <button type="button" class="roulette-chip ${rouletteState.statuses.has("planned") ? "active" : ""}" onclick="toggleRouletteStatus('planned')">В планах</button>
+              <button type="button" class="roulette-chip ${rouletteState.statuses.has("suggested") ? "active" : ""}" onclick="toggleRouletteStatus('suggested')">Предложенные</button>
+              <button type="button" class="roulette-chip ${rouletteState.onlyVoted ? "fire-active" : ""}" onclick="toggleRouletteOnlyVoted()">Только с 🔥</button>
+            </div>
+          </div>
+
+          <div class="roulette-ctrl-block">
+            <span class="roulette-ctrl-label">Режим шансов</span>
+            <div class="roulette-inline-row">
+              <button type="button" class="roulette-chip ${rouletteState.weightMode === "fair" ? "active" : ""}" onclick="setRouletteWeightMode('fair')">Честный рандом</button>
+              <button type="button" class="roulette-chip ${rouletteState.weightMode === "votes" ? "fire-active" : ""}" onclick="setRouletteWeightMode('votes')" title="Шанс пропорционален 1 + количество голосов 🔥">Вес по 🔥</button>
+            </div>
+          </div>
+
+          <div class="roulette-ctrl-block">
+            <span class="roulette-ctrl-label">Просмотр</span>
+            <div class="roulette-inline-row">
+              <button type="button" class="roulette-chip ${rouletteState.watchedMode === "all" ? "active" : ""}" onclick="setRouletteWatchedMode('all')">Все</button>
+              <button type="button" class="roulette-chip ${rouletteState.watchedMode === "unwatched_me" ? "active" : ""}" onclick="setRouletteWatchedMode('unwatched_me')">Я не смотрел</button>
+              <button type="button" class="roulette-chip ${rouletteState.watchedMode === "unwatched_all" ? "active" : ""}" onclick="setRouletteWatchedMode('unwatched_all')">Никто не смотрел</button>
+            </div>
+          </div>
+
+          <div class="roulette-ctrl-block">
+            <span class="roulette-ctrl-label">Предложил и мин. рейтинг</span>
+            <div class="roulette-inline-row">
+              <select class="sort-select" style="height:32px; font-size:12.5px; flex:1; min-width:120px;" onchange="setRouletteFriend(this.value)">
+                ${friends.map(f => `<option value="${escapeHtml(f)}" ${rouletteState.friend === f ? "selected" : ""}>${f === "Все" ? "Любой автор" : escapeHtml(f)}</option>`).join("")}
+              </select>
+              <select class="sort-select" style="height:32px; font-size:12.5px; min-width:105px;" onchange="setRouletteMinWorld(this.value)">
+                <option value="0" ${rouletteState.minWorld === 0 ? "selected" : ""}>Рейтинг: любой</option>
+                <option value="6" ${rouletteState.minWorld === 6 ? "selected" : ""}>6.0+</option>
+                <option value="7" ${rouletteState.minWorld === 7 ? "selected" : ""}>7.0+</option>
+                <option value="8" ${rouletteState.minWorld === 8 ? "selected" : ""}>8.0+</option>
+              </select>
+            </div>
+          </div>
+
+          ${availGenres.length ? `
+          <div class="roulette-ctrl-block full">
+            <span class="roulette-ctrl-label">Жанр (опционально)</span>
+            <div class="roulette-inline-row">
+              <button type="button" class="roulette-chip ${rouletteState.genres.size === 0 ? "active" : ""}" onclick="toggleRouletteGenre('')">Любой</button>
+              ${availGenres.map(g => {
+                const gl = g.toLowerCase();
+                return `<button type="button" class="roulette-chip ${rouletteState.genres.has(gl) ? "active" : ""}" onclick="toggleRouletteGenre('${escapeJsAttr(gl)}')">${escapeHtml(g)}</button>`;
+              }).join("")}
+            </div>
+          </div>` : ""}
+        </div>
+
+        <div class="roulette-reel-box">
+          <div class="roulette-center-pin"></div>
+          <div class="roulette-reel-viewport" id="roulette-reel-viewport">
+            <div class="roulette-reel-track" id="roulette-reel-track">
+              ${previewItems.length
+                ? previewItems.map(m => renderRouletteReelItemHtml(m, winnerMovie && winnerMovie.id === m.id)).join("")
+                : `<div style="width:100%; padding:42px 20px; text-align:center; color:var(--text-muted); font-size:14px;">Нет фильмов под выбранные фильтры — ослабь условия или сбрось исключения.</div>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="roulette-action-bar">
+          <button type="button" class="btn-primary roulette-spin-btn" id="roulette-spin-btn" onclick="spinMovieRoulette()" ${!pool.length || rouletteState.spinning ? "disabled" : ""}>
+            ${rouletteState.spinning ? "Крутим ленту..." : (winnerMovie ? "🎲 Крутить ещё" : "🎲 Крутить рулетку")}
+          </button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${rouletteState.excludedIds.size > 0 ? `<button type="button" class="btn-ghost btn-sm" onclick="resetRouletteExclusions()">Сбросить исключённые (${rouletteState.excludedIds.size})</button>` : ""}
+          </div>
+        </div>
+
+        <div id="roulette-winner-host">${winnerMovie && !rouletteState.spinning ? renderRouletteWinnerHtml(winnerMovie) : ""}</div>
+
+        ${historyMovies.length ? `
+        <div class="roulette-history-row">
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Недавно выпадали:</span>
+          ${historyMovies.map(m => `<button type="button" class="roulette-history-pill" onclick="closeRouletteModal(); openDetailModal('${escapeJsAttr(m.id)}')">${escapeHtml(m.title)}</button>`).join("")}
+        </div>` : ""}
+      `;
+    }
+
+    function pickRouletteWinner(pool) {
+      if (pool.length <= 1) return pool[0] || null;
+      if (rouletteState.weightMode === "votes") {
+        const weights = pool.map(m => 1 + getMovieVotesList(m.id).length);
+        const total = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i];
+          if (r <= 0) return pool[i];
+        }
+        return pool[pool.length - 1];
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function spinMovieRoulette() {
+      if (rouletteState.spinning) return;
+      const pool = getRoulettePool(false);
+      if (!pool.length) {
+        showToast("Нет фильмов под выбранные фильтры", true);
+        return;
+      }
+
+      const winner = pickRouletteWinner(pool);
+      if (!winner) return;
+
+      clearRouletteTimers();
+      rouletteState.spinning = true;
+      rouletteState.winnerId = null;
+
+      const spinBtn = document.getElementById("roulette-spin-btn");
+      if (spinBtn) {
+        spinBtn.disabled = true;
+        spinBtn.textContent = "Крутим ленту...";
+      }
+      const winnerHost = document.getElementById("roulette-winner-host");
+      if (winnerHost) winnerHost.innerHTML = "";
+
+      const viewport = document.getElementById("roulette-reel-viewport");
+      const track = document.getElementById("roulette-reel-track");
+      if (!viewport || !track) {
+        rouletteState.spinning = false;
+        return;
+      }
+
+      const REEL_LEN = 42;
+      const TARGET_IDX = 34;
+      const reelMovies = [];
+      for (let i = 0; i < REEL_LEN; i++) {
+        if (i === TARGET_IDX) {
+          reelMovies.push(winner);
+        } else {
+          let cand = pool[Math.floor(Math.random() * pool.length)];
+          if (pool.length > 1 && i > 0 && reelMovies[i - 1].id === cand.id) {
+            cand = pool[(pool.indexOf(cand) + 1) % pool.length];
+          }
+          reelMovies.push(cand);
+        }
+      }
+
+      track.style.transition = "none";
+      track.style.transform = "translate3d(0, 0, 0)";
+      track.innerHTML = reelMovies.map(m => renderRouletteReelItemHtml(m, false)).join("");
+
+      const firstItem = track.querySelector(".roulette-reel-item");
+      const cardWidth = firstItem ? firstItem.offsetWidth : 132;
+      const styleGap = parseFloat(getComputedStyle(track).gap || "14") || 14;
+      const step = cardWidth + styleGap;
+      const viewportWidth = viewport.clientWidth || 640;
+      const jitter = Math.round((Math.random() - 0.5) * cardWidth * 0.26);
+      const targetCenter = TARGET_IDX * step + cardWidth / 2 + jitter;
+      const targetX = Math.round(viewportWidth / 2 - targetCenter);
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const durationMs = reduced ? 140 : 3800;
+
+      // Force initial layout once for crisp CSS transition start
+      track.getBoundingClientRect();
+      track.style.transition = `transform ${durationMs}ms cubic-bezier(0.12, 0.85, 0.14, 1)`;
+      track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+
+      if (rouletteState.sound && !reduced) {
+        const tickCount = 24;
+        for (let k = 0; k < tickCount; k++) {
+          const p = k / (tickCount - 1);
+          const tMs = Math.round(Math.pow(p, 2.2) * (durationMs - 140));
+          rouletteTickTimers.push(setTimeout(() => playRouletteTick(false), tMs));
+        }
+      }
+
+      rouletteSpinTimer = setTimeout(() => {
+        rouletteState.spinning = false;
+        rouletteState.winnerId = winner.id;
+        rouletteState.historyIds = [winner.id, ...rouletteState.historyIds.filter(id => id !== winner.id)].slice(0, 5);
+
+        const items = track.querySelectorAll(".roulette-reel-item");
+        if (items[TARGET_IDX]) items[TARGET_IDX].classList.add("is-winner");
+        if (rouletteState.sound) playRouletteTick(true);
+
+        if (winnerHost) winnerHost.innerHTML = renderRouletteWinnerHtml(winner);
+        if (spinBtn) {
+          spinBtn.disabled = false;
+          spinBtn.textContent = "🎲 Крутить ещё";
+        }
+        const histHost = document.querySelector("#roulette-modal-content .roulette-history-row");
+        const histHtml = rouletteState.historyIds
+          .map(id => movies.find(m => m.id === id))
+          .filter(Boolean)
+          .map(m => `<button type="button" class="roulette-history-pill" onclick="closeRouletteModal(); openDetailModal('${escapeJsAttr(m.id)}')">${escapeHtml(m.title)}</button>`)
+          .join("");
+        if (histHost) {
+          histHost.innerHTML = `<span style="font-size:11.5px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Недавно выпадали:</span>${histHtml}`;
+        } else if (winnerHost && histHtml) {
+          winnerHost.insertAdjacentHTML("afterend", `<div class="roulette-history-row"><span style="font-size:11.5px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Недавно выпадали:</span>${histHtml}</div>`);
+        }
+      }, durationMs + 60);
+    }
+
+    function excludeAndRespinRoulette(movieId) {
+      if (rouletteState.spinning) return;
+      rouletteState.excludedIds.add(movieId);
+      rouletteState.winnerId = null;
+      renderRouletteModal();
+      const nextPool = getRoulettePool(false);
+      if (nextPool.length > 0) {
+        spinMovieRoulette();
+      } else {
+        showToast("Больше фильмов в барабане не осталось — можно сбросить исключения", true);
+      }
+    }
+
+    async function copyRouletteWinnerForChat(movieId) {
+      const m = movies.find(x => x.id === movieId);
+      if (!m) return;
+      const worldMeta = getWorldRatingMeta(m);
+      const club = getEffectiveClubRating(m);
+      const votes = getMovieVotesList(m.id).length;
+      const parts = [
+        `🎲 Кинорулетка MOVIEFRIENDS выбрала фильм на вечер:`,
+        `🎬 ${m.title}${m.year ? ` (${m.year})` : ""}`,
+        `🎭 ${formatGenresCompact(m, 4)}`
+      ];
+      const statsParts = [];
+      if (club) statsParts.push(`★ Клуб: ${club.text}`);
+      if (worldMeta) statsParts.push(`${worldMeta.source}: ${worldMeta.text}`);
+      if (votes > 0) statsParts.push(`🔥 Голосов: ${votes}`);
+      if (statsParts.length) parts.push(`📊 ${statsParts.join(" • ")}`);
+      if (m.suggest_comment) parts.push(`💬 ${m.suggest_comment}`);
+      const text = parts.join("
+    ");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Анонс скопирован для чата!");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Анонс скопирован для чата!");
+      }
+    }
+
+    async function roulettePromoteToHero(movieId) {
+      if (!isAdmin()) return showToast("Только для администратора", true);
+      await adminSetMovieStatus(movieId, "watching", false);
+      const winnerHost = document.getElementById("roulette-winner-host");
+      const m = movies.find(x => x.id === movieId);
+      if (winnerHost && m) winnerHost.innerHTML = renderRouletteWinnerHtml(m);
+    }
+
+    window.addEventListener("resize", () => {
+      if (shelfArrowResizeTimer) clearTimeout(shelfArrowResizeTimer);
+      shelfArrowResizeTimer = setTimeout(updateAllShelfArrows, 140);
+    }, { passive: true });
     window.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeDetailModal();
@@ -6398,6 +7645,7 @@
         closeSettingsModal();
         closeAuthModal();
         toggleSearchBar(false);
+        closeRouletteModal();
       } else if (currentView === "home" && !document.querySelector(".modal-backdrop.open") && !document.getElementById("live-search-bar").classList.contains("open")) {
         if (e.key === "ArrowLeft") stepHero(-1);
         if (e.key === "ArrowRight") stepHero(1);
@@ -6414,6 +7662,7 @@
       bindSafeBackdropClose("propose-modal", closeProposeModal);
       bindSafeBackdropClose("settings-modal", closeSettingsModal);
       bindSafeBackdropClose("auth-modal", closeAuthModal);
+      bindSafeBackdropClose("roulette-modal", closeRouletteModal);
       renderBottomBaubles();
       applyAppearance();
       initAmbientCanvas();
