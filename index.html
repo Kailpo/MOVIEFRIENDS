@@ -7607,8 +7607,8 @@
       if (votes > 0) statsParts.push(`🔥 Голосов: ${votes}`);
       if (statsParts.length) parts.push(`📊 ${statsParts.join(" • ")}`);
       if (m.suggest_comment) parts.push(`💬 ${m.suggest_comment}`);
-      const text = parts.join("
-    ");
+      /* PATCH_V2_3_1_ROULETTE_SYNTAX_FIX */
+      const text = parts.join("\n");
 
       try {
         await navigator.clipboard.writeText(text);
