@@ -2727,6 +2727,221 @@
       padding: 92px 12px 72px;
     }
   }
+  /* PATCH_V2_3_2_HEADER_ROULETTE_RATING_COLORS */
+  /* 1. Header pill expansion + anti-overflow layout */
+  .pill-header {
+    max-width: 1260px;
+    padding: 4px 12px 4px 14px;
+    gap: 12px;
+  }
+  .nav-links {
+    gap: clamp(14px, 1.8vw, 24px);
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 14.5px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .cta-pill {
+    padding: 0 22px;
+    white-space: nowrap;
+  }
+  @media (max-width: 1180px) {
+    .pill-header {
+      gap: 10px;
+      padding: 4px 10px 4px 12px;
+    }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+    }
+    .brand-title {
+      font-size: 16px;
+      letter-spacing: 0.13em;
+    }
+    .brand-sub {
+      font-size: 7.5px;
+      letter-spacing: 0.16em;
+    }
+    .nav-links {
+      gap: 13px;
+    }
+    .nav-item {
+      font-size: 13.5px;
+    }
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+    }
+    .cta-pill {
+      height: 40px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+  }
+  @media (max-width: 960px) {
+    .nav-links {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+    .mobile-drawer {
+      display: flex;
+    }
+  }
+
+  /* 2. Scaled-up Movie Roulette modal & posters */
+  .roulette-modal-card {
+    max-width: min(1240px, 95vw);
+  }
+  .roulette-reel-box {
+    padding: 22px 0;
+  }
+  .roulette-reel-viewport {
+    padding: 10px 0;
+  }
+  .roulette-reel-track {
+    gap: 18px;
+  }
+  .roulette-reel-item {
+    flex: 0 0 185px;
+    width: 185px;
+    border-radius: 16px;
+  }
+  .roulette-reel-caption {
+    padding: 26px 10px 9px;
+    font-size: 13px;
+  }
+  .roulette-winner-card {
+    grid-template-columns: 205px 1fr;
+    gap: 24px;
+    padding: 22px;
+  }
+  @media (max-width: 1080px) {
+    .roulette-reel-item {
+      flex: 0 0 156px;
+      width: 156px;
+    }
+    .roulette-winner-card {
+      grid-template-columns: 175px 1fr;
+      gap: 18px;
+    }
+  }
+  @media (max-width: 860px) {
+    .roulette-reel-box {
+      padding: 16px 0;
+    }
+    .roulette-reel-track {
+      gap: 12px;
+    }
+    .roulette-reel-item {
+      flex: 0 0 126px;
+      width: 126px;
+      border-radius: 14px;
+    }
+    .roulette-reel-caption {
+      padding: 20px 8px 7px;
+      font-size: 11.5px;
+    }
+    .roulette-winner-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 16px;
+    }
+    .roulette-winner-poster {
+      max-width: 190px;
+    }
+  }
+
+  /* 3. Unified 5-tier rating colors (1-5 red, 5-7 gray, 7-8 green, 8-9 purple, 9-10 gold) */
+  .rating-badge.gold,
+  .badge-pill.rating-pill.tier-gold,
+  .friend-score-pill.gold,
+  .score-btn.active.tier-gold {
+    background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+    border-color: rgba(254, 240, 138, 0.65);
+    color: #1c1002;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+  }
+  .rating-badge.purple,
+  .badge-pill.rating-pill.tier-purple,
+  .friend-score-pill.purple,
+  .score-btn.active.tier-purple {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    border-color: rgba(216, 180, 254, 0.62);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.42);
+  }
+  .rating-badge.emerald,
+  .badge-pill.rating-pill.tier-emerald,
+  .friend-score-pill.emerald,
+  .score-btn.active.tier-emerald {
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    border-color: rgba(134, 239, 172, 0.55);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.36);
+  }
+  .rating-badge.neutral,
+  .badge-pill.rating-pill.tier-neutral,
+  .friend-score-pill.neutral,
+  .score-btn.active.tier-neutral {
+    background: rgba(51, 65, 85, 0.92);
+    border-color: rgba(148, 163, 184, 0.45);
+    color: #e2e8f0;
+    box-shadow: 0 4px 12px rgba(2, 6, 18, 0.42);
+  }
+  .rating-badge.red,
+  .badge-pill.rating-pill.tier-red,
+  .friend-score-pill.red,
+  .score-btn.active.tier-red {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    border-color: rgba(252, 165, 165, 0.55);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+  }
+
+  /* External ratings (KP / IMDb) — matching 5 tiers with dark tinted glass */
+  .rating-badge.world-pill.world-tier-gold,
+  .badge-pill.world-inline-pill.world-tier-gold {
+    background: linear-gradient(135deg, rgba(120, 53, 15, 0.92), rgba(69, 26, 3, 0.94));
+    border: 1px solid rgba(250, 204, 21, 0.72);
+    color: #fde68a;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(254, 240, 138, 0.16);
+  }
+  .rating-badge.world-pill.world-tier-purple,
+  .badge-pill.world-inline-pill.world-tier-purple {
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(46, 16, 101, 0.94));
+    border: 1px solid rgba(192, 132, 252, 0.72);
+    color: #e9d5ff;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(233, 213, 255, 0.14);
+  }
+  .rating-badge.world-pill.world-tier-emerald,
+  .badge-pill.world-inline-pill.world-tier-emerald {
+    background: linear-gradient(135deg, rgba(20, 83, 45, 0.92), rgba(6, 54, 34, 0.94));
+    border: 1px solid rgba(74, 222, 128, 0.65);
+    color: #bbf7d0;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.24), inset 0 1px 0 rgba(187, 247, 208, 0.14);
+  }
+  .rating-badge.world-pill.world-tier-neutral,
+  .badge-pill.world-inline-pill.world-tier-neutral {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.44);
+    color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(2, 6, 18, 0.45);
+  }
+  .rating-badge.world-pill.world-tier-red,
+  .badge-pill.world-inline-pill.world-tier-red {
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.92), rgba(69, 10, 10, 0.94));
+    border: 1px solid rgba(248, 113, 113, 0.68);
+    color: #fecaca;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.26), inset 0 1px 0 rgba(254, 202, 202, 0.14);
+  }
   </style>
 </head>
 <body>
@@ -4411,7 +4626,7 @@
             : `<div class="poster-fallback" style="background:${getFallbackGradient(m.title)};"></div>`;
 
           const ratingPills = [
-            club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
+            club ? `<span class="badge-pill rating-pill tier-${getRatingTier(club.value)}" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : "",
             renderWorldRatingBadge(m, "pill")
           ].filter(Boolean).join("");
 
@@ -4875,14 +5090,19 @@
       showToast(nextScore !== null ? `Ваша клубная оценка: ${nextScore}/10` : "Оценка сброшена (отметка просмотра сохранена)");
     }
 
+    function getRatingTier(val) {
+      const num = typeof val === "number" ? val : parseRatingValue(val);
+      if (isNaN(num) || num <= 0) return "neutral";
+      if (num >= 9.0) return "gold";
+      if (num >= 8.0) return "purple";
+      if (num >= 7.0) return "emerald";
+      if (num >= 5.0) return "neutral";
+      return "red";
+    }
+
     function renderRatingBadge(rating, count = 0) {
       if (!rating) return "";
-      const num = parseRatingValue(rating);
-      let cls = "neutral";
-      if (!isNaN(num)) {
-        if (num >= 8.5) cls = "gold";
-        else if (num >= 7.0) cls = "emerald";
-      }
+      const cls = getRatingTier(rating);
       const cntHtml = count > 0 ? `<span class="rating-cnt">(${count})</span>` : "";
       return `<span class="rating-badge ${cls}" title="Клубный рейтинг друзей">★ ${escapeHtml(rating)}${cntHtml}</span>`;
     }
@@ -4903,14 +5123,9 @@
         const wr = parseRatingValue(m && m.world_rating);
         if (!isNaN(wr) && wr > 0) source = "МИР";
       }
-      let tier = "neutral";
-      if (!isNaN(num)) {
-        if (num >= 8.0) tier = "gold";
-        else if (num >= 7.0) tier = "emerald";
-      }
+      const tier = getRatingTier(num);
       return { value: num, text, source, tier };
     }
-
     function renderWorldRatingBadge(m, variant = "card") {
       const meta = getWorldRatingMeta(m);
       if (!meta) return "";
@@ -5681,7 +5896,7 @@
               <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
               <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">${[m.year, formatGenresCompact(m, 2)].filter(Boolean).map(escapeHtml).join(" • ")}</div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                ${club ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:12px;" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : ""}
+                ${club ? `<span class="badge-pill rating-pill tier-${getRatingTier(club.value)}" style="padding:3px 9px; font-size:12px;" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : ""}
                 ${renderWorldRatingBadge(m, "compact")}
                 ${m.suggested_by ? `<span class="badge-pill" style="padding:3px 9px; font-size:11.5px;">${escapeHtml(m.suggested_by)}</span>` : ""}
               </div>
@@ -5707,7 +5922,7 @@
               <div style="font-size:12.5px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-              ${club ? `<span class="badge-pill rating-pill" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : `<span class="badge-pill">—</span>`}
+              ${club ? `<span class="badge-pill rating-pill tier-${getRatingTier(club.value)}" title="Клубный рейтинг">★ ${escapeHtml(club.text)}${club.count ? ` (${club.count})` : ""}</span>` : `<span class="badge-pill">—</span>`}
               ${renderWorldRatingBadge(m, "compact")}
             </div>
           </div>
@@ -5842,7 +6057,7 @@
               <div style="font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}${m.status === "pending" ? " [Модерация]" : ""}</div>
               <div style="font-size:12px; color:var(--text-secondary);">${[m.year, formatGenresCompact(m, 3), m.suggested_by ? `От: ${m.suggested_by}` : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
             </div>
-            ${dispRating ? `<span class="badge-pill rating-pill" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(dispRating)}</span>` : ""}
+            ${dispRating ? `<span class="badge-pill rating-pill tier-${getRatingTier(dispRating)}" style="padding:3px 9px; font-size:11.5px;">★ ${escapeHtml(dispRating)}</span>` : ""}
           </div>
         `;
       }).join("");
@@ -5931,7 +6146,7 @@
       const showVotes = m.status !== "watched";
       const votesCount = showVotes ? getMovieVotesList(m.id).length : 0;
       return [
-        club ? `<span class="badge-pill rating-pill" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)} (${club.count})</span>` : "",
+        club ? `<span class="badge-pill rating-pill tier-${getRatingTier(club.value)}" style="padding:3px 10px; font-size:12px;">★ Клуб: ${escapeHtml(club.text)} (${club.count})</span>` : "",
         worldBadge,
         (m.imdb_rating && m.kp_rating) ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px;">IMDb ${escapeHtml(m.imdb_rating)} • КП ${escapeHtml(m.kp_rating)}</span>` : "",
         votesCount > 0 ? `<span class="badge-pill" style="padding:3px 10px; font-size:12px; color:#fde68a;">🔥 Голосов: ${votesCount}</span>` : "",
@@ -6004,7 +6219,7 @@
         <div class="score-picker">
           ${Array.from({ length: 10 }, (_, i) => i + 1).map(n => {
             const isAct = myScore !== null && Math.round(myScore) === n;
-            return `<button type="button" class="score-btn ${isAct ? "active" : ""} ${isAct && n >= 8 ? "high" : ""}" onclick="setMyMovieScore('${escapeJsAttr(m.id)}', ${n})">${n}</button>`;
+            return `<button type="button" class="score-btn ${isAct ? `active tier-${getRatingTier(n)}` : ""}" onclick="setMyMovieScore(\'${escapeJsAttr(m.id)}\', ${n})">${n}</button>`;
           }).join("")}
         </div>
       ` : `
@@ -6033,7 +6248,7 @@
               const sc = r.score !== null && r.score !== undefined && !isNaN(Number(r.score)) && Number(r.score) > 0 ? Number(r.score) : null;
               let pillHtml = `<span class="friend-score-pill watched-only">✓ Смотрел</span>`;
               if (sc !== null) {
-                const cls = sc >= 8.5 ? "gold" : (sc >= 7.0 ? "emerald" : "");
+                const cls = getRatingTier(sc);
                 pillHtml = `<span class="friend-score-pill ${cls}">★ ${Number.isInteger(sc) ? sc : sc.toFixed(1)}/10</span>`;
               }
               return `
@@ -7354,7 +7569,11 @@
       const friends = ["Все", ...getAllFriends()];
       if (!friends.includes(rouletteState.friend)) rouletteState.friend = "Все";
 
-      const previewItems = pool.length ? pool.slice(0, 12) : [];
+      const previewItems = [];
+      if (pool.length) {
+        const targetPreview = Math.min(Math.max(pool.length, 10), 14);
+        for (let i = 0; i < targetPreview; i++) previewItems.push(pool[i % pool.length]);
+      }
       const winnerMovie = rouletteState.winnerId ? movies.find(m => m.id === rouletteState.winnerId) : null;
       const historyMovies = rouletteState.historyIds
         .map(id => movies.find(m => m.id === id))
